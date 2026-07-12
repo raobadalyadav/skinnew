@@ -3,8 +3,14 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, ShoppingBag, Menu, X } from "lucide-react";
+import Link from "next/link";
 
-const navLinks = ["HOME", "ABOUT", "NEW TO INJECTIONS?", "SERVICES"];
+const navLinks = [
+  { name: "HOME", href: "/" },
+  { name: "ABOUT", href: "#" },
+  { name: "JOURNAL", href: "/blog" },
+  { name: "SERVICES", href: "#" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,13 +41,13 @@ export default function Navbar() {
           className="hidden lg:flex items-center gap-10"
         >
           {navLinks.map((link, i) => (
-            <a
-              key={link}
-              href="#"
+            <Link
+              key={link.name}
+              href={link.href}
               className={`text-[11px] font-bold tracking-[0.18em] text-white no-underline whitespace-nowrap transition-opacity hover:opacity-100 ${i === 0 ? "border-b border-white pb-0.5 opacity-100" : "opacity-85"}`}
             >
-              {link}
-            </a>
+              {link.name}
+            </Link>
           ))}
         </motion.div>
 
@@ -83,17 +89,20 @@ export default function Navbar() {
 
             <div className="flex flex-col items-center gap-10">
               {navLinks.map((link, i) => (
-                <motion.a
-                  key={link}
-                  href="#"
+                <motion.div
+                  key={link.name}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * i + 0.2, duration: 0.4 }}
-                  onClick={() => setIsOpen(false)}
-                  className="font-serif text-2xl tracking-widest text-center"
                 >
-                  {link}
-                </motion.a>
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="font-serif text-2xl tracking-widest text-center"
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
               ))}
             </div>
 

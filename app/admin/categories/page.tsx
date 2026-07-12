@@ -1,70 +1,54 @@
-import dbConnect from "@/lib/db";
-import Category from "@/models/Category";
+"use client";
+
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import CategoryManager from "@/components/admin/CategoryManager";
 
-export const dynamic = "force-dynamic";
+export default function CategoriesPage() {
+  const { status } = useSession();
+  const router = useRouter();
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Recursive helper: build a nested tree from the flat MongoDB list (server-side)
-// ──────────────────────────────────────────────────────────────────────────────
-function buildTree(items: any[], parentId: string | null = null): any[] {
-  return items
-    .filter((item) => {
-      const p = item.parent?._id?.toString() || item.parent?.toString() || null;
-      return p === parentId;
-    })
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .map((item) => ({
-      id: item._id.toString(),
-      name: item.name,
-      slug: item.slug,
-      description: item.description,
-      image: item.image,
-      isActive: item.isActive,
-      order: item.order,
-      parent: item.parent
-        ? { id: item.parent._id?.toString() ?? item.parent.toString(), name: item.parent.name ?? "" }
-        : null,
-      children: buildTree(items, item._id.toString()),
-    }));
-}
+  // Auth guard
+  useEffect(() => {
+    if (status === "unauthenticated") router.replace("/login");
+  }, [status, router]);
 
-export default async function CategoriesPage() {
-  await dbConnect();
-
-  const rawCategories = await Category.find({}).sort({ order: 1 }).lean();
-
-  // Serialize for the client component
-  const tree = buildTree(rawCategories as any[]);
+  if (status === "loading") {
+    return (
+      <div className="flex items-center justify-center h-64 text-sm text-gray-400 dark:text-gray-500">
+        Loading…
+      </div>
+    );
+  }
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-2xl font-serif text-gray-900">Categories</h1>
-          <p className="text-xs text-gray-500 uppercase tracking-widest mt-1">
-            Hierarchical content taxonomy
-          </p>
-        </div>
+      <div className="mb-8">
+        <h1 className="text-2xl font-serif text-gray-900 dark:text-white">Categories</h1>
+        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">
+          Hierarchical content taxonomy
+        </p>
       </div>
 
       {/* Visual legend */}
-      <div className="flex flex-wrap gap-4 mb-6 text-xs text-gray-500">
+      <div className="flex flex-wrap gap-4 mb-6 text-xs text-gray-500 dark:text-gray-400">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#2dd4bf] inline-block" />
-          Click <b className="text-[#2dd4bf]">+</b> on any row to add a sub-category inside it
+          <span className="w-2 h-2 rounded-full bg-[#2dd4bf] inline-block" />
+          Hover any row to add sub-categories or edit
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-400 inline-block" />
-          Unlimited nesting depth supported
+          <span className="w-2 h-2 rounded-full bg-blue-400 inline-block" />
+          Unlimited nesting depth
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-red-400 inline-block" />
-          Deleting a parent promotes its children to root
+          <span className="w-2 h-2 rounded-full bg-red-400 inline-block" />
+          Deleting promotes children to root
         </span>
       </div>
 
-      <CategoryManager initialTree={tree} />
+      {/* CategoryManager fetches its own data via GraphQL — no DB imports here */}
+      <CategoryManager />
     </div>
   );
 }

@@ -15,9 +15,9 @@ const photos = [
     midTop: "12%", midLeft: "18%", midWidth: "26%", midRot: -6,
     finalTop: "5%", finalLeft: "5%", finalWidth: "22%", finalRot: -2,
     // Mobile
-    mInitTop: "22%", mInitLeft: "5%", mInitWidth: "45%",
-    mMidTop: "12%", mMidLeft: "0%", mMidWidth: "48%",
-    mFinalTop: "8%", mFinalLeft: "-5%", mFinalWidth: "45%",
+    mInitTop: "15%", mInitLeft: "5%", mInitWidth: "65%",
+    mMidTop: "5%", mMidLeft: "0%", mMidWidth: "70%",
+    mFinalTop: "5%", mFinalLeft: "-5%", mFinalWidth: "60%",
   },
   {
     src: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=1200&auto=format&fit=crop",
@@ -27,9 +27,9 @@ const photos = [
     midTop: "55%", midLeft: "20%", midWidth: "22%", midRot: 5,
     finalTop: "40%", finalLeft: "22%", finalWidth: "28%", finalRot: 4,
     // Mobile
-    mInitTop: "35%", mInitLeft: "45%", mInitWidth: "48%",
-    mMidTop: "45%", mMidLeft: "45%", mMidWidth: "52%",
-    mFinalTop: "50%", mFinalLeft: "40%", mFinalWidth: "60%",
+    mInitTop: "25%", mInitLeft: "30%", mInitWidth: "60%",
+    mMidTop: "35%", mMidLeft: "25%", mMidWidth: "75%",
+    mFinalTop: "45%", mFinalLeft: "30%", mFinalWidth: "80%",
   },
   {
     src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop",
@@ -39,9 +39,9 @@ const photos = [
     midTop: "10%", midLeft: "55%", midWidth: "26%", midRot: 3,
     finalTop: "80%", finalLeft: "15%", finalWidth: "20%", finalRot: -6,
     // Mobile
-    mInitTop: "48%", mInitLeft: "10%", mInitWidth: "45%",
-    mMidTop: "65%", mMidLeft: "5%", mMidWidth: "50%",
-    mFinalTop: "75%", mFinalLeft: "-2%", mFinalWidth: "45%",
+    mInitTop: "45%", mInitLeft: "15%", mInitWidth: "55%",
+    mMidTop: "60%", mMidLeft: "10%", mMidWidth: "60%",
+    mFinalTop: "75%", mFinalLeft: "-2%", mFinalWidth: "55%",
   },
   {
     src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
@@ -51,9 +51,9 @@ const photos = [
     midTop: "45%", midLeft: "58%", midWidth: "28%", midRot: -3,
     finalTop: "35%", finalLeft: "65%", finalWidth: "30%", finalRot: 2,
     // Mobile
-    mInitTop: "15%", mInitLeft: "50%", mInitWidth: "45%",
-    mMidTop: "8%", mMidLeft: "55%", mMidWidth: "45%",
-    mFinalTop: "20%", mFinalLeft: "60%", mFinalWidth: "45%",
+    mInitTop: "10%", mInitLeft: "45%", mInitWidth: "50%",
+    mMidTop: "5%", mMidLeft: "50%", mMidWidth: "55%",
+    mFinalTop: "15%", mFinalLeft: "55%", mFinalWidth: "50%",
   },
 ];
 

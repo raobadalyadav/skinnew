@@ -1,5 +1,6 @@
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
+import Category from "@/models/Category";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -33,14 +34,14 @@ export default async function BlogListingPage() {
         </div>
 
         {blogs.length === 0 ? (
-          <div className="text-gray-500 py-20 text-center text-sm tracking-widest uppercase">
+          <div className="text-gray-500 py-20 text-center text-sm tracking-widest uppercase border border-white/10 rounded-lg">
             No articles published yet.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
             {blogs.map((blog) => (
               <Link href={`/blog/${blog.slug}`} key={blog._id.toString()} className="group flex flex-col gap-4">
-                <div className="w-full aspect-[4/3] rounded-lg overflow-hidden bg-[#111]">
+                <div className="w-full aspect-[4/3] rounded-lg overflow-hidden bg-[#111] relative">
                   {blog.coverImage ? (
                     <img 
                       src={blog.coverImage} 
@@ -57,9 +58,14 @@ export default async function BlogListingPage() {
                   <p className="text-[10px] text-[#2dd4bf] uppercase tracking-widest font-bold mb-2">
                     {new Date(blog.createdAt).toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" })}
                   </p>
-                  <h2 className="font-serif text-2xl md:text-3xl leading-[1.2] group-hover:text-gray-300 transition-colors">
+                  <h2 className="font-serif text-2xl leading-[1.2] group-hover:text-gray-300 transition-colors">
                     {blog.title}
                   </h2>
+                  {blog.excerpt && (
+                    <p className="text-gray-400 text-sm mt-3 line-clamp-2 leading-relaxed">
+                      {blog.excerpt}
+                    </p>
+                  )}
                 </div>
               </Link>
             ))}

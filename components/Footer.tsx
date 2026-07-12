@@ -35,21 +35,18 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      style={{ position: "relative", width: "100%", backgroundColor: "#080808", color: "#fff", padding: "112px 64px", display: "flex", flexDirection: "column", alignItems: "center", overflow: "hidden" }}
+      className="relative w-full bg-[#080808] text-white py-16 md:py-28 px-6 md:px-16 flex flex-col items-center overflow-hidden"
     >
       {/* Warm glow */}
-      <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: "700px", height: "300px", background: "radial-gradient(ellipse, rgba(120,60,20,0.12) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[700px] h-[200px] md:h-[300px] bg-[radial-gradient(ellipse,rgba(120,60,20,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-      <div style={{ maxWidth: "1400px", margin: "0 auto", width: "100%", position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
 
         {/* Massive title with image mask */}
-        <div ref={textRef} style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", marginBottom: "64px" }}>
+        <div ref={textRef} className="flex items-end justify-center mb-12 md:mb-16">
           <h1
+            className="font-serif text-[clamp(72px,14vw,210px)] leading-[0.82] tracking-tight"
             style={{
-              fontFamily: "Georgia, serif",
-              fontSize: "clamp(72px, 14vw, 210px)",
-              lineHeight: 0.82,
-              letterSpacing: "-0.02em",
               backgroundImage: "url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2600&auto=format&fit=crop')",
               backgroundSize: "cover",
               backgroundPosition: "center 30%",
@@ -62,31 +59,20 @@ export default function Footer() {
             YOUR<br />MOVE
           </h1>
           <span
-            style={{
-              width: "clamp(18px, 2.2vw, 46px)",
-              height: "clamp(18px, 2.2vw, 46px)",
-              backgroundColor: "#2dd4bf",
-              borderRadius: "50%",
-              flexShrink: 0,
-              marginLeft: "clamp(6px, 1vw, 14px)",
-              marginBottom: "clamp(4px, 1vw, 12px)",
-              display: "inline-block",
-            }}
+            className="w-[clamp(18px,2.2vw,46px)] h-[clamp(18px,2.2vw,46px)] bg-[#2dd4bf] rounded-full shrink-0 ml-[clamp(6px,1vw,14px)] mb-[clamp(4px,1vw,12px)] inline-block"
           />
         </div>
 
         {/* Nav links */}
         <div
           ref={linksRef}
-          style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "32px 40px", marginBottom: "56px", maxWidth: "900px" }}
+          className="flex flex-wrap justify-center gap-x-6 md:gap-x-10 gap-y-6 mb-12 md:mb-14 max-w-[900px]"
         >
           {footerLinks.map((link) => (
             <a
               key={link}
               href="#"
-              style={{ fontSize: "10px", letterSpacing: "0.22em", fontWeight: 700, textTransform: "uppercase", color: "#fff", textDecoration: "none", transition: "color 0.3s" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "#2dd4bf"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "#fff"; }}
+              className="text-[9px] md:text-[10px] tracking-[0.22em] font-bold uppercase text-white no-underline transition-colors hover:text-[#2dd4bf]"
             >
               {link}
             </a>
@@ -96,29 +82,39 @@ export default function Footer() {
         {/* Contact info */}
         <div
           ref={infoRef}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", marginBottom: "56px", fontSize: "10px", letterSpacing: "0.18em", color: "#4b5563", textTransform: "uppercase", fontWeight: 600, lineHeight: 1.8 }}
+          className="flex flex-col items-center gap-2 mb-12 md:mb-14 text-[8px] md:text-[10px] tracking-[0.18em] text-gray-600 uppercase font-semibold leading-[1.8]"
         >
-          <p>INFO@SHRISHTISAESTHETICS.COM &nbsp;—&nbsp; 01308 040 331 &nbsp;—&nbsp; @SHRISHTIS_AESTHETICS_</p>
+          <p className="flex flex-wrap justify-center gap-x-3">
+            <span>INFO@SHRISHTISAESTHETICS.COM</span>
+            <span className="hidden sm:inline">—</span>
+            <span>01308 040 331</span>
+            <span className="hidden sm:inline">—</span>
+            <span>@SHRISHTIS_AESTHETICS_</span>
+          </p>
           <p>851 SOUTH FIFTH STREET, FORTUNA HOUSE, MILTON KEYNES MK9 2PQ</p>
-          <p>MON–FRI 10AM–6PM &nbsp;—&nbsp; SAT 11AM–3PM &nbsp;—&nbsp; SUN CLOSED</p>
+          <p className="flex flex-wrap justify-center gap-x-3">
+            <span>MON–FRI 10AM–6PM</span>
+            <span className="hidden sm:inline">—</span>
+            <span>SAT 11AM–3PM</span>
+            <span className="hidden sm:inline">—</span>
+            <span>SUN CLOSED</span>
+          </p>
         </div>
 
-        <div style={{ width: "100%", maxWidth: "900px", height: "1px", backgroundColor: "rgba(255,255,255,0.08)", marginBottom: "32px" }} />
+        <div className="w-full max-w-[900px] h-[1px] bg-white/5 mb-8" />
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "9px", letterSpacing: "0.1em", color: "#374151", textTransform: "uppercase" }}>
+        <div className="flex flex-col items-center gap-2 text-[8px] md:text-[9px] tracking-[0.1em] text-gray-700 uppercase">
           <p>Nurse-Led Clinic in Central Milton Keynes · Est. 2019</p>
-          <p style={{ textTransform: "none" }}>&copy; 2024 Shrishti&apos;s Aesthetics. Designed with care.</p>
+          <p className="normal-case">&copy; 2024 Shrishti&apos;s Aesthetics. Designed with care.</p>
         </div>
       </div>
 
       {/* Fixed floating chat button */}
-      <div style={{ position: "fixed", bottom: "32px", right: "32px", zIndex: 9999 }}>
+      <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999]">
         <button
-          style={{ width: "60px", height: "60px", borderRadius: "50%", backgroundColor: "#151515", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 10px 40px rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.3s" }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.backgroundColor = "#2dd4bf"; }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.backgroundColor = "#151515"; }}
+          className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#151515] border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.4)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-[#2dd4bf]"
         >
-          <span style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.15em", color: "#fff", textAlign: "center", lineHeight: 1.3, textTransform: "uppercase" }}>
+          <span className="text-[8px] md:text-[9px] font-bold tracking-[0.15em] text-white text-center leading-[1.3] uppercase">
             ASK<br />US.
           </span>
         </button>

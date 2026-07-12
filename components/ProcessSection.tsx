@@ -54,40 +54,38 @@ export default function ProcessSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ position: "relative", width: "100%", minHeight: "100vh", display: "flex", alignItems: "center", overflow: "hidden", padding: "120px 0 80px" }}
+      className="relative w-full min-h-screen flex items-center overflow-hidden py-24 md:py-32"
     >
       {/* Background */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+      <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2400&auto=format&fit=crop"
           alt="Clinic interior"
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          className="w-full h-full object-cover block"
         />
-        <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.45)" }} />
+        <div className="absolute inset-0 bg-black/45" />
       </div>
 
-      <div style={{ maxWidth: "1400px", margin: "0 auto", width: "100%", padding: "0 64px", position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div className="max-w-[1400px] mx-auto w-full px-6 md:px-16 relative z-10 flex flex-col items-center">
         {/* Cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", width: "100%", marginBottom: "0" }}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
           {processSteps.map((step, index) => (
             <div
               key={index}
               ref={(el) => { cardRefs.current[index] = el; }}
-              style={{ backgroundColor: "#111", color: "#fff", padding: "40px", display: "flex", flexDirection: "column", height: "460px", justifyContent: "space-between", boxShadow: "0 20px 60px rgba(0,0,0,0.5)", transition: "transform 0.5s" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-8px)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
+              className="bg-[#111] text-white p-8 md:p-10 flex flex-col h-[320px] sm:h-[360px] md:h-[460px] justify-between shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:-translate-y-2"
             >
-              <div style={{ fontFamily: "Georgia, serif", fontSize: "24px", color: "#2dd4bf" }}>{step.number}</div>
-              <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end", textAlign: "right", padding: "40px 0" }}>
-                <p style={{ fontFamily: "Georgia, serif", fontSize: "clamp(16px, 1.8vw, 22px)", lineHeight: 1.35, textTransform: "uppercase", letterSpacing: "0.03em", maxWidth: "280px" }}>
+              <div className="font-serif text-2xl text-[#2dd4bf]">{step.number}</div>
+              <div className="flex-1 flex items-center justify-end text-right py-6 md:py-10">
+                <p className="font-serif text-[clamp(15px,1.8vw,22px)] leading-[1.35] uppercase tracking-[0.03em] max-w-[280px]">
                   {step.description}
                 </p>
               </div>
               <div>
-                <div style={{ width: "100%", height: "1px", backgroundColor: "rgba(255,255,255,0.12)", marginBottom: "16px" }} />
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, color: "#9ca3af" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ width: "6px", height: "6px", border: "1px solid #2dd4bf", display: "inline-block" }} />
+                <div className="w-full h-[1px] bg-white/10 mb-4" />
+                <div className="flex items-center justify-between text-[9px] md:text-[11px] tracking-[0.18em] uppercase font-bold text-gray-400">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 border border-[#2dd4bf] inline-block" />
                     <span>{step.title}</span>
                   </div>
                   <span>{step.price}</span>
@@ -101,11 +99,9 @@ export default function ProcessSection() {
         <a
           ref={btnRef}
           href="#"
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "120px", height: "120px", borderRadius: "50%", backgroundColor: "#2dd4bf", color: "#fff", textDecoration: "none", marginTop: "-60px", zIndex: 20, boxShadow: "0 20px 50px rgba(45,212,191,0.3)", transition: "all 0.3s", flexShrink: 0 }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1.1)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#5eead4"; }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2dd4bf"; }}
+          className="flex items-center justify-center w-[100px] h-[100px] md:w-[120px] md:h-[120px] rounded-full bg-[#2dd4bf] text-white no-underline -mt-8 md:-mt-[60px] z-20 shadow-[0_20px_50px_rgba(45,212,191,0.3)] transition-all duration-300 hover:scale-110 hover:bg-[#5eead4] shrink-0"
         >
-          <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", textAlign: "center", lineHeight: 1.3 }}>
+          <span className="text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase text-center leading-[1.3]">
             SERVICES
           </span>
         </a>

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Heart } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,46 +29,46 @@ export default function FounderSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ position: "relative", width: "100%", backgroundColor: "#f9f6f4", padding: "96px 64px", overflow: "hidden" }}
+      className="relative w-full bg-[#f9f6f4] py-16 md:py-24 px-6 md:px-16 overflow-hidden"
     >
-      <div style={{ maxWidth: "1400px", margin: "0 auto", display: "flex", alignItems: "center", gap: "0" }}>
+      <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center gap-0">
         {/* Photo */}
         <div
           ref={imgRef}
-          style={{ width: "42%", height: "660px", borderRadius: "4px", overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.2)", flexShrink: 0 }}
+          className="w-full lg:w-[42%] h-[400px] sm:h-[500px] lg:h-[660px] rounded overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.2)] shrink-0"
         >
           <img
             src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1400&auto=format&fit=crop"
             alt="Georgina Sexton Founder"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
+            className="w-full h-full object-cover object-top block"
           />
         </div>
 
         {/* Content card overlapping */}
         <div
           ref={cardRef}
-          style={{ width: "56%", marginLeft: "-80px", position: "relative", zIndex: 10 }}
+          className="w-full lg:w-[56%] -mt-10 lg:mt-0 lg:-ml-20 relative z-10"
         >
-          <div style={{ backgroundColor: "rgba(255,255,255,0.97)", backdropFilter: "blur(12px)", padding: "64px", boxShadow: "0 30px 80px rgba(0,0,0,0.12)", borderRadius: "4px", border: "1px solid rgba(0,0,0,0.06)" }}>
-            <span style={{ fontSize: "10px", letterSpacing: "0.25em", color: "#9ca3af", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "20px" }}>
+          <div className="bg-white/95 backdrop-blur-md p-8 sm:p-12 md:p-16 shadow-[0_30px_80px_rgba(0,0,0,0.12)] rounded border border-black/5">
+            <span className="text-[9px] md:text-[10px] tracking-[0.25em] text-gray-400 uppercase font-bold block mb-4 md:mb-5">
               THE FOUNDER
             </span>
-            <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(36px, 4vw, 58px)", color: "#1a1a1a", letterSpacing: "-0.02em", lineHeight: 1.05, marginBottom: "28px" }}>
+            <h2 className="font-serif text-[clamp(36px,4vw,58px)] text-[#1a1a1a] tracking-tight leading-[1.05] mb-5 md:mb-7">
               Led by<br />Georgina Sexton.
             </h2>
-            <p style={{ color: "#6b7280", fontSize: "15px", lineHeight: 1.7, marginBottom: "40px", maxWidth: "420px" }}>
+            <p className="text-gray-500 text-sm md:text-[15px] leading-[1.7] mb-8 md:mb-10 max-w-[420px]">
               NHS medical background. Trained internationally — Russia, the US, Europe. Founded 2019. Known for natural, full-face rejuvenation and clinical precision.
             </p>
-            <div style={{ width: "100%", height: "1px", backgroundColor: "#e5e7eb", marginBottom: "40px" }} />
-            <h3 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(24px, 2.5vw, 36px)", fontStyle: "italic", color: "#1a1a1a", lineHeight: 1.3, marginBottom: "48px" }}>
+            <div className="w-full h-[1px] bg-gray-200 mb-8 md:mb-10" />
+            <h3 className="font-serif text-[clamp(24px,2.5vw,36px)] italic text-[#1a1a1a] leading-[1.3] mb-10 md:mb-12">
               &ldquo;We genuinely care about your results.&rdquo;
             </h3>
-            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <div className="flex justify-start sm:justify-end">
               <a
                 href="#"
-                style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#2dd4bf", color: "#fff", padding: "16px 36px", borderRadius: "999px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textDecoration: "none", textTransform: "uppercase", boxShadow: "0 8px 30px rgba(45,212,191,0.35)", transition: "all 0.3s" }}
+                className="inline-flex items-center gap-2 bg-[#2dd4bf] text-white px-7 md:px-9 py-3.5 md:py-4 rounded-full text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase no-underline transition-all duration-300 shadow-[0_8px_30px_rgba(45,212,191,0.35)] hover:bg-[#5eead4] hover:scale-105"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <Heart size={15} className="fill-white" />
                 READ HER STORY
               </a>
             </div>

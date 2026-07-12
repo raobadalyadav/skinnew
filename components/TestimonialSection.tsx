@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Star } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,52 +55,50 @@ export default function TestimonialSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ position: "relative", width: "100%", backgroundColor: "#f9f6f4", padding: "112px 64px", overflow: "hidden" }}
+      className="relative w-full bg-[#f9f6f4] py-16 md:py-28 px-6 md:px-16 overflow-hidden"
     >
       {/* Soft glows */}
-      <div style={{ position: "absolute", top: "50%", left: "25%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(251,207,232,0.25) 0%, transparent 70%)", transform: "translateY(-50%)", pointerEvents: "none" }} />
-      <div style={{ position: "absolute", top: "50%", right: "25%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(254,243,199,0.35) 0%, transparent 70%)", transform: "translateY(-50%)", pointerEvents: "none" }} />
+      <div className="absolute top-1/2 left-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-rose-200/25 rounded-full blur-[80px] md:blur-[130px] -translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 w-[250px] md:w-[400px] h-[250px] md:h-[400px] bg-orange-100/35 rounded-full blur-[80px] md:blur-[120px] -translate-y-1/2 pointer-events-none" />
 
-      <div style={{ maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <div className="max-w-[1400px] mx-auto relative z-10">
         {/* Header */}
-        <div style={{ display: "flex", flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "64px", flexWrap: "wrap", gap: "16px" }}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4">
           <h2
             ref={headingRef}
-            style={{ fontFamily: "Georgia, serif", fontSize: "clamp(40px, 6vw, 72px)", color: "#1a1a1a", letterSpacing: "-0.02em", lineHeight: 1 }}
+            className="font-serif text-[clamp(40px,6vw,72px)] text-[#1a1a1a] tracking-tight leading-none"
           >
             In their words.
           </h2>
-          <p style={{ fontSize: "10px", letterSpacing: "0.22em", color: "#9ca3af", fontWeight: 700, textTransform: "uppercase", paddingBottom: "4px" }}>
+          <p className="text-[9px] md:text-[10px] tracking-[0.22em] text-gray-400 font-bold uppercase pb-1 md:pb-2">
             OVER 500+ REVIEWS ON GOOGLE
           </p>
         </div>
 
         {/* Cards grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "24px", marginBottom: "64px" }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 md:mb-16">
           {testimonials.map((t, i) => (
             <div
               key={i}
               ref={(el) => { cardRefs.current[i] = el; }}
-              style={{ position: "relative", borderRadius: "16px", overflow: "hidden", aspectRatio: "3/4", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "32px", boxShadow: "0 4px 24px rgba(0,0,0,0.1)", transition: "transform 0.5s, box-shadow 0.5s", cursor: "pointer" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-8px)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 20px 60px rgba(0,0,0,0.2)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.1)"; }}
+              className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-between p-6 md:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.1)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)] cursor-pointer"
             >
               {/* Photo background */}
-              <img src={t.img} alt={t.label} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0 }} />
+              <img src={t.img} alt={t.label} className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 group-hover:scale-105" />
               {/* Gradient overlay */}
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, transparent 40%, rgba(0,0,0,0.75) 100%)", zIndex: 1 }} />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/75 z-10" />
               {/* Stars */}
-              <div style={{ position: "relative", zIndex: 2, display: "flex", gap: "3px" }}>
+              <div className="relative z-20 flex gap-1">
                 {[1,2,3,4,5].map((s) => (
-                  <svg key={s} width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <Star key={s} size={13} className="fill-white text-white" />
                 ))}
               </div>
               {/* Quote */}
-              <div style={{ position: "relative", zIndex: 2, marginTop: "auto" }}>
-                <p style={{ fontFamily: "Georgia, serif", fontSize: "20px", fontStyle: "italic", color: "#fff", lineHeight: 1.35, marginBottom: "20px" }}>
+              <div className="relative z-20 mt-auto">
+                <p className="font-serif text-lg md:text-[20px] italic text-white leading-[1.35] mb-4 md:mb-5">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <p style={{ fontSize: "10px", letterSpacing: "0.18em", fontWeight: 700, color: "rgba(255,255,255,0.65)", textTransform: "uppercase" }}>
+                <p className="text-[9px] md:text-[10px] tracking-[0.18em] font-bold text-white/65 uppercase">
                   {t.label}
                 </p>
               </div>
@@ -108,12 +107,12 @@ export default function TestimonialSection() {
         </div>
 
         {/* CTA */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div className="flex justify-center">
           <a
             href="#"
-            style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#2dd4bf", color: "#fff", padding: "16px 36px", borderRadius: "999px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textDecoration: "none", textTransform: "uppercase", boxShadow: "0 8px 30px rgba(45,212,191,0.35)", transition: "all 0.3s" }}
+            className="inline-flex items-center gap-2 bg-[#2dd4bf] text-white px-8 md:px-9 py-3.5 md:py-4 rounded-full text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_8px_30px_rgba(45,212,191,0.35)] hover:scale-105 hover:bg-[#5eead4]"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <Star size={15} className="fill-white" />
             READ GOOGLE REVIEWS
           </a>
         </div>

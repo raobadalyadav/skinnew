@@ -10,7 +10,7 @@ const testimonials = [
   {
     quote: "I flew in from Dubai specifically for Georgina. Worth every mile.",
     label: "INTERNATIONAL VISITOR",
-    img: "https://images.unsplash.com/photo-1552699611-41a00f56ccbf?q=80&w=800&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop",
   },
   {
     quote: "Three years and counting. She delivers exactly what she promises, every time.",

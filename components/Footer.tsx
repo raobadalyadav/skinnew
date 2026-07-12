@@ -44,7 +44,7 @@ export default function Footer() {
 
         {/* Massive title with image mask */}
         <div ref={textRef} style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", marginBottom: "64px" }}>
-          <h2
+          <h1
             style={{
               fontFamily: "Georgia, serif",
               fontSize: "clamp(72px, 14vw, 210px)",
@@ -60,7 +60,7 @@ export default function Footer() {
             }}
           >
             YOUR<br />MOVE
-          </h2>
+          </h1>
           <span
             style={{
               width: "clamp(18px, 2.2vw, 46px)",

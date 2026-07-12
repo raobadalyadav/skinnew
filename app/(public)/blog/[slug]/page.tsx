@@ -1,7 +1,5 @@
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
@@ -47,7 +45,6 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <main className="bg-black min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
-      <Navbar />
 
       <article className="flex-1 w-full max-w-[800px] mx-auto px-6 md:px-12 py-12 md:py-20 text-white">
         
@@ -80,7 +77,6 @@ export default async function BlogDetailPage({ params }: Props) {
 
       </article>
 
-      <Footer />
     </main>
   );
 }

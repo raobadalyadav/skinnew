@@ -92,7 +92,7 @@ export default function AdminDashboard() {
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <Link
-            href="/admin/blog/new"
+            href="/wp-admin/blog/new"
             className="flex items-center gap-2 bg-[#2dd4bf] hover:bg-[#5eead4] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-colors"
           >
             <Plus size={14} />
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
                 <tr>
                   <td colSpan={4} className="px-5 py-12 text-center text-gray-400 dark:text-gray-500 text-sm">
                     No blogs yet.{" "}
-                    <Link href="/admin/blog/new" className="text-[#2dd4bf] underline">
+                    <Link href="/wp-admin/blog/new" className="text-[#2dd4bf] underline">
                       Create your first post
                     </Link>
                   </td>
@@ -162,7 +162,7 @@ export default function AdminDashboard() {
                     <td className="px-5 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <Link
-                          href={`/admin/blog/edit/${blog.id}`}
+                          href={`/wp-admin/blog/edit/${blog.id}`}
                           className="p-1.5 rounded text-gray-400 hover:text-[#2dd4bf] hover:bg-[#2dd4bf]/10 transition-colors"
                           title="Edit"
                         >

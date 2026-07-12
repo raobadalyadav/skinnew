@@ -61,7 +61,7 @@ export default function EditBlogPage() {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-4">
         <p className="text-gray-500 dark:text-gray-400">Blog not found.</p>
-        <button onClick={() => router.push("/admin")} className="text-[#2dd4bf] underline text-sm">
+        <button onClick={() => router.push("/wp-admin")} className="text-[#2dd4bf] underline text-sm">
           Back to dashboard
         </button>
       </div>

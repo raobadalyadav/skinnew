@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const navLinks = [
   { name: "HOME", href: "/" },
-  { name: "ABOUT", href: "#" },
+  { name: "ABOUT", href: "/about" },
   { name: "JOURNAL", href: "/blog" },
   { name: "SERVICES", href: "#" },
 ];

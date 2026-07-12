@@ -23,7 +23,7 @@ export default function AdminLogin() {
     if (res?.error) {
       setError(res.error);
     } else {
-      router.push("/admin");
+      router.push("/wp-admin");
     }
   };
 

@@ -18,9 +18,9 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { href: "/admin", label: "Blogs", icon: FileText },
-  { href: "/admin/categories", label: "Categories", icon: Layers },
-  { href: "/admin/blog/new", label: "New Blog", icon: Plus, accent: true },
+  { href: "/wp-admin", label: "Blogs", icon: FileText },
+  { href: "/wp-admin/categories", label: "Categories", icon: Layers },
+  { href: "/wp-admin/blog/new", label: "New Blog", icon: Plus, accent: true },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

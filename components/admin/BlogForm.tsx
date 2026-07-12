@@ -188,7 +188,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
       if (data.errors) {
         alert("Error saving blog: " + data.errors[0].message);
       } else {
-        router.push("/admin");
+        router.push("/wp-admin");
         router.refresh();
       }
     } catch {
@@ -255,7 +255,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
         {categoryTree.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-6">
             No categories yet.{" "}
-            <a href="/admin/categories" target="_blank" className="text-[#2dd4bf] underline">Create categories first</a>.
+            <a href="/wp-admin/categories" target="_blank" className="text-[#2dd4bf] underline">Create categories first</a>.
           </p>
         ) : (
           <div className="max-h-64 overflow-y-auto border border-gray-100 rounded-lg p-2">
@@ -306,7 +306,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
 
       {/* ── Actions ─────────────────────────────────────────────────────────── */}
       <div className="flex justify-end gap-4">
-        <button type="button" onClick={() => router.push("/admin")} className="px-6 py-3 text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors uppercase tracking-widest">
+        <button type="button" onClick={() => router.push("/wp-admin")} className="px-6 py-3 text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors uppercase tracking-widest">
           Cancel
         </button>
         <button type="submit" disabled={loading} className="px-8 py-3 bg-[#2dd4bf] hover:bg-[#5eead4] text-white rounded-lg text-sm font-bold transition-colors uppercase tracking-widest disabled:opacity-50">

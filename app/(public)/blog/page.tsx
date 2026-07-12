@@ -2,8 +2,6 @@ import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import Category from "@/models/Category";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +19,7 @@ export default async function BlogListingPage() {
 
   return (
     <main className="bg-black min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
-      <Navbar />
+
 
       <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 md:px-16 py-12 md:py-20 text-white">
         <div className="mb-16 md:mb-24">
@@ -73,7 +71,6 @@ export default async function BlogListingPage() {
         )}
       </div>
 
-      <Footer />
     </main>
   );
 }

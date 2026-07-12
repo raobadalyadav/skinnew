@@ -1,0 +1,337 @@
+import { createYoga, createSchema } from "graphql-yoga";
+import dbConnect from "@/lib/db";
+import Blog from "@/models/Blog";
+import Category from "@/models/Category";
+
+// ✅ Pure server-side GraphQL — no client code, no direct imports of UI
+
+const typeDefs = `
+  # ─── Category ────────────────────────────────────────────────────────────────
+  type Category {
+    id: ID!
+    name: String!
+    slug: String!
+    description: String
+    image: String
+    parent: Category          # null for root categories; nested for children
+    children: [Category!]!   # resolved dynamically
+    isActive: Boolean!
+    order: Int!
+    createdAt: String
+    updatedAt: String
+  }
+
+  input CategoryInput {
+    name: String!
+    slug: String!
+    description: String
+    image: String
+    parentId: String          # null = root category
+    isActive: Boolean
+    order: Int
+  }
+
+  # ─── Blog ────────────────────────────────────────────────────────────────────
+  type Blog {
+    id: ID!
+    title: String!
+    slug: String!
+    excerpt: String
+    content: String!
+    coverImage: String
+    coverImageAlt: String
+    tags: [String]
+    categories: [Category]   # populated with full category objects
+    status: String!
+    seoTitle: String
+    seoDescription: String
+    keywords: [String]
+    geoRegion: String
+    geoPlacename: String
+    geoPosition: String
+    views: Int
+    publishedAt: String
+    createdAt: String
+    updatedAt: String
+  }
+
+  input BlogInput {
+    title: String!
+    slug: String!
+    excerpt: String
+    content: String!
+    coverImage: String
+    coverImageAlt: String
+    tags: [String]
+    categoryIds: [String]    # array of Category ObjectId strings
+    status: String
+    seoTitle: String
+    seoDescription: String
+    keywords: [String]
+    geoRegion: String
+    geoPlacename: String
+    geoPosition: String
+  }
+
+  # ─── Queries ─────────────────────────────────────────────────────────────────
+  type Query {
+    # Category queries
+    getCategories: [Category!]!           # all root categories (parent = null)
+    getCategoryTree: [Category!]!         # full nested tree
+    getCategory(id: ID!): Category
+    getCategoryBySlug(slug: String!): Category
+    getSubcategories(parentId: ID!): [Category!]!
+    getCategoryAncestors(id: ID!): [Category!]!  # breadcrumb chain
+
+    # Blog queries
+    getBlogs(status: String, categoryId: ID): [Blog!]!
+    getBlogBySlug(slug: String!): Blog
+    getBlogById(id: ID!): Blog
+  }
+
+  # ─── Mutations ───────────────────────────────────────────────────────────────
+  type Mutation {
+    # Category mutations
+    createCategory(input: CategoryInput!): Category!
+    updateCategory(id: ID!, input: CategoryInput!): Category!
+    deleteCategory(id: ID!): Boolean!
+    reorderCategories(ids: [ID!]!): Boolean!   # bulk reorder
+
+    # Blog mutations
+    createBlog(input: BlogInput!, authorId: String!): Blog!
+    updateBlog(id: ID!, input: BlogInput!): Blog!
+    deleteBlog(id: ID!): Boolean!
+    incrementViews(id: ID!): Blog!
+  }
+`;
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Helpers
+// ──────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Recursively builds a nested category tree from a flat list.
+ * Each category gets a `children` array populated with its direct children.
+ */
+function buildCategoryTree(categories: any[], parentId: string | null = null): any[] {
+  return categories
+    .filter((cat) => {
+      const catParent = cat.parent?._id?.toString() || cat.parent?.toString() || null;
+      return catParent === parentId;
+    })
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((cat) => ({
+      ...cat.toObject?.() ?? cat,
+      id: cat._id.toString(),
+      children: buildCategoryTree(categories, cat._id.toString()),
+    }));
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Resolvers
+// ──────────────────────────────────────────────────────────────────────────────
+
+const resolvers = {
+  // ─── Category Field Resolvers ──────────────────────────────────────────────
+  Category: {
+    id: (cat: any) => cat._id?.toString() ?? cat.id,
+    parent: async (cat: any) => {
+      if (!cat.parent) return null;
+      await dbConnect();
+      const parentId = cat.parent._id ?? cat.parent;
+      return Category.findById(parentId);
+    },
+    children: async (cat: any) => {
+      await dbConnect();
+      const id = cat._id ?? cat.id;
+      return Category.find({ parent: id, isActive: true }).sort({ order: 1 });
+    },
+  },
+
+  // ─── Blog Field Resolvers ──────────────────────────────────────────────────
+  Blog: {
+    id: (blog: any) => blog._id?.toString() ?? blog.id,
+    categories: async (blog: any) => {
+      if (!blog.categories?.length) return [];
+      await dbConnect();
+      return Category.find({ _id: { $in: blog.categories } });
+    },
+  },
+
+  // ─── Query Resolvers ───────────────────────────────────────────────────────
+  Query: {
+    // Return only root categories (those with no parent)
+    getCategories: async () => {
+      await dbConnect();
+      return Category.find({ parent: null, isActive: true }).sort({ order: 1 });
+    },
+
+    // Return the full nested tree
+    getCategoryTree: async () => {
+      await dbConnect();
+      const all = await Category.find({ isActive: true }).sort({ order: 1 });
+      return buildCategoryTree(all);
+    },
+
+    getCategory: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Category.findById(id);
+    },
+
+    getCategoryBySlug: async (_: any, { slug }: any) => {
+      await dbConnect();
+      return Category.findOne({ slug, isActive: true });
+    },
+
+    getSubcategories: async (_: any, { parentId }: any) => {
+      await dbConnect();
+      return Category.find({ parent: parentId, isActive: true }).sort({ order: 1 });
+    },
+
+    getCategoryAncestors: async (_: any, { id }: any) => {
+      await dbConnect();
+      const ancestors: any[] = [];
+      let current = await Category.findById(id);
+
+      while (current?.parent) {
+        const parent = await Category.findById(current.parent);
+        if (!parent) break;
+        ancestors.unshift(parent);
+        current = parent;
+      }
+
+      return ancestors;
+    },
+
+    // Blog queries
+    getBlogs: async (_: any, { status, categoryId }: any) => {
+      await dbConnect();
+      const filter: any = {};
+      if (status) filter.status = status;
+      // Filter blogs that belong to a category OR any of its descendants
+      if (categoryId) {
+        // Get the category and all its descendants via $graphLookup
+        const result = await Category.aggregate([
+          { $match: { _id: new (await import("mongoose")).default.Types.ObjectId(categoryId) } },
+          {
+            $graphLookup: {
+              from: "categories",
+              startWith: "$_id",
+              connectFromField: "_id",
+              connectToField: "parent",
+              as: "descendants",
+            },
+          },
+          {
+            $project: {
+              ids: { $concatArrays: [["$_id"], "$descendants._id"] },
+            },
+          },
+        ]);
+        const categoryIds = result[0]?.ids ?? [categoryId];
+        filter.categories = { $in: categoryIds };
+      }
+      return Blog.find(filter)
+        .sort({ createdAt: -1 })
+        .populate("author", "name email")
+        .populate("categories");
+    },
+
+    getBlogBySlug: async (_: any, { slug }: any) => {
+      await dbConnect();
+      return Blog.findOne({ slug })
+        .populate("author", "name email")
+        .populate("categories");
+    },
+
+    getBlogById: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Blog.findById(id)
+        .populate("author", "name email")
+        .populate("categories");
+    },
+  },
+
+  // ─── Mutation Resolvers ────────────────────────────────────────────────────
+  Mutation: {
+    createCategory: async (_: any, { input }: any) => {
+      await dbConnect();
+      const cat = new Category({
+        ...input,
+        parent: input.parentId || null,
+      });
+      await cat.save();
+      return cat;
+    },
+
+    updateCategory: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      const update: any = { ...input };
+      update.parent = input.parentId || null;
+      delete update.parentId;
+      return Category.findByIdAndUpdate(id, { $set: update }, { new: true, runValidators: true });
+    },
+
+    deleteCategory: async (_: any, { id }: any) => {
+      await dbConnect();
+      // Cascade: unset parent for all direct children before deleting
+      await Category.updateMany({ parent: id }, { $set: { parent: null } });
+      await Category.findByIdAndDelete(id);
+      return true;
+    },
+
+    reorderCategories: async (_: any, { ids }: any) => {
+      await dbConnect();
+      const ops = ids.map((id: string, index: number) => ({
+        updateOne: {
+          filter: { _id: id },
+          update: { $set: { order: index } },
+        },
+      }));
+      await Category.bulkWrite(ops);
+      return true;
+    },
+
+    createBlog: async (_: any, { input, authorId }: any) => {
+      await dbConnect();
+      const { categoryIds, ...rest } = input;
+      const blog = new Blog({ ...rest, author: authorId, categories: categoryIds || [] });
+      await blog.save();
+      return blog;
+    },
+
+    updateBlog: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      const { categoryIds, ...rest } = input;
+      const update = { ...rest, categories: categoryIds || [] };
+      return Blog.findByIdAndUpdate(id, { $set: update }, { new: true, runValidators: true });
+    },
+
+    deleteBlog: async (_: any, { id }: any) => {
+      await dbConnect();
+      await Blog.findByIdAndDelete(id);
+      return true;
+    },
+
+    incrementViews: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Blog.findByIdAndUpdate(id, { $inc: { views: 1 } }, { new: true });
+    },
+  },
+};
+
+const schema = createSchema({ typeDefs, resolvers });
+
+const { handleRequest } = createYoga({
+  schema,
+  graphqlEndpoint: "/api/graphql",
+  fetchAPI: { Response },
+});
+
+export async function GET(request: Request) {
+  return handleRequest(request, {});
+}
+
+export async function POST(request: Request) {
+  return handleRequest(request, {});
+}

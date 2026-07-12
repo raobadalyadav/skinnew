@@ -16,18 +16,18 @@ export default function NewBlogPage() {
 
   if (status === "loading") {
     return (
-      <div className="flex items-center justify-center h-64 text-sm text-gray-400 dark:text-gray-500">
+      <div className="flex items-center justify-center h-64 text-sm text-muted-foreground font-medium">
         Loading…
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="space-y-8 animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="text-2xl font-serif text-gray-900 dark:text-white">Create New Blog</h1>
-        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">
-          Draft a new post
+        <h1 className="text-3xl font-serif text-foreground tracking-tight">Create New Blog</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Draft and publish a new post.
         </p>
       </div>
       <BlogForm authorId={(session?.user as any)?.id ?? ""} />

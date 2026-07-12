@@ -5,7 +5,7 @@ import FounderSection from "@/components/FounderSection";
 import ProcessSection from "@/components/ProcessSection";
 export default function Home() {
   return (
-    <main className="bg-black min-h-screen overflow-x-hidden">
+    <main className="min-h-screen overflow-x-hidden">
       <Hero />
       <SignatureSection />
       <TestimonialSection />

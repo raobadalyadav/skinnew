@@ -3,6 +3,10 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,12 +62,13 @@ export default function ProcessSection() {
     >
       {/* Background */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2400&auto=format&fit=crop"
           alt="Clinic interior"
-          className="w-full h-full object-cover block"
+          fill
+          className="object-cover block"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-background/70" />
       </div>
 
       <div className="max-w-[1400px] mx-auto w-full px-6 md:px-16 relative z-10 flex flex-col items-center">
@@ -73,19 +78,19 @@ export default function ProcessSection() {
             <div
               key={index}
               ref={(el) => { cardRefs.current[index] = el; }}
-              className="bg-[#111] text-white p-8 md:p-10 flex flex-col h-[320px] sm:h-[360px] md:h-[460px] justify-between shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:-translate-y-2"
+              className="bg-card text-foreground p-8 md:p-10 flex flex-col h-[320px] sm:h-[360px] md:h-[460px] justify-between shadow-[0_20px_60px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:-translate-y-2"
             >
-              <div className="font-serif text-2xl text-[#2dd4bf]">{step.number}</div>
+              <div className="font-serif text-2xl text-primary">{step.number}</div>
               <div className="flex-1 flex items-center justify-end text-right py-6 md:py-10">
                 <p className="font-serif text-[clamp(15px,1.8vw,22px)] leading-[1.35] uppercase tracking-[0.03em] max-w-[280px]">
                   {step.description}
                 </p>
               </div>
               <div>
-                <div className="w-full h-[1px] bg-white/10 mb-4" />
-                <div className="flex items-center justify-between text-[9px] md:text-[11px] tracking-[0.18em] uppercase font-bold text-gray-400">
+                <div className="w-full h-[1px] bg-border mb-4" />
+                <div className="flex items-center justify-between text-[9px] md:text-[11px] tracking-[0.18em] uppercase font-bold text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 border border-[#2dd4bf] inline-block" />
+                    <span className="w-1.5 h-1.5 border border-primary inline-block" />
                     <span>{step.title}</span>
                   </div>
                   <span>{step.price}</span>
@@ -96,15 +101,15 @@ export default function ProcessSection() {
         </div>
 
         {/* Floating circle button */}
-        <a
+        <Link
           ref={btnRef}
           href="#"
-          className="flex items-center justify-center w-[100px] h-[100px] md:w-[120px] md:h-[120px] rounded-full bg-[#2dd4bf] text-white no-underline -mt-8 md:-mt-[60px] z-20 shadow-[0_20px_50px_rgba(45,212,191,0.3)] transition-all duration-300 hover:scale-110 hover:bg-[#5eead4] shrink-0"
+          className={cn(buttonVariants({ variant: "default" }), "flex items-center justify-center w-[100px] h-[100px] md:w-[120px] md:h-[120px] rounded-full bg-primary text-primary-foreground no-underline -mt-8 md:-mt-[60px] z-20 shadow-[0_20px_50px_rgba(45,212,191,0.3)] transition-all duration-300 hover:scale-110 hover:bg-primary/90 shrink-0")}
         >
           <span className="text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase text-center leading-[1.3]">
             SERVICES
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );

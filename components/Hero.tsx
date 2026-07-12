@@ -4,6 +4,9 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import gsap from "gsap";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
@@ -19,7 +22,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <div className="relative min-h-[100vh] w-full bg-black overflow-hidden flex flex-col pt-[100px]">
+    <div className="relative min-h-[100vh] w-full bg-background overflow-hidden flex flex-col pt-[100px]">
       {/* Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div
@@ -32,8 +35,8 @@ export default function Hero() {
             backgroundRepeat: "no-repeat",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/50 to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
       </div>
 
       {/* Hero Copy */}
@@ -42,7 +45,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
-          className="text-[9px] md:text-[10px] tracking-[0.3em] text-white/55 font-semibold uppercase mb-4"
+          className="text-[9px] md:text-[10px] tracking-[0.3em] text-foreground/55 font-semibold uppercase mb-4"
         >
           Nurse-Led Aesthetic Clinic · Milton Keynes
         </motion.p>
@@ -50,7 +53,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-          className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-8 md:mb-10"
+          className="font-serif text-[clamp(48px,10vw,110px)] text-foreground leading-[0.95] tracking-tight mb-8 md:mb-10"
         >
           Beauty,<br />Refined.
         </motion.h1>
@@ -59,19 +62,16 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.3 }}
         >
-          <a
-            href="#"
-            className="inline-block border border-white/40 text-white text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 rounded-full no-underline transition-all hover:bg-white hover:text-black"
-          >
+          <Link href="#" className={cn(buttonVariants({ variant: "outline" }), "border-foreground/40 text-foreground text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-foreground hover:text-background")}>
             EXPLORE SERVICES
-          </a>
+          </Link>
         </motion.div>
       </div>
 
       {/* Scroll Chevron */}
       <div
         ref={chevronRef}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/35 flex flex-col items-center"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-foreground/35 flex flex-col items-center"
       >
         <ChevronDown size={22} />
       </div>

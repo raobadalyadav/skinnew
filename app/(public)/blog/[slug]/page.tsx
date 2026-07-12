@@ -2,6 +2,7 @@ import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
@@ -44,13 +45,13 @@ export default async function BlogDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="bg-black min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
+    <main className="min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
 
-      <article className="flex-1 w-full max-w-[800px] mx-auto px-6 md:px-12 py-12 md:py-20 text-white">
+      <article className="flex-1 w-full max-w-[800px] mx-auto px-6 md:px-12 py-12 md:py-20 text-foreground">
         
         {/* Header */}
         <div className="mb-12">
-          <p className="text-[10px] text-[#2dd4bf] uppercase tracking-widest font-bold mb-6 text-center">
+          <p className="text-[10px] text-primary uppercase tracking-widest font-bold mb-6 text-center">
             {new Date(blog.createdAt).toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" })}
           </p>
           <h1 className="font-serif text-[clamp(40px,6vw,72px)] leading-[1.1] tracking-tight mb-8 text-center">
@@ -58,20 +59,20 @@ export default async function BlogDetailPage({ params }: Props) {
           </h1>
           
           {blog.coverImage && (
-            <div className="w-full aspect-video rounded-lg overflow-hidden mt-10 shadow-2xl">
-              <img src={blog.coverImage} alt={blog.title} className="w-full h-full object-cover" />
+            <div className="w-full aspect-video rounded-lg overflow-hidden mt-10 shadow-2xl relative">
+              <Image src={blog.coverImage} alt={blog.title} fill className="object-cover" />
             </div>
           )}
         </div>
 
         {/* Rich Text Content from Tiptap */}
         <div 
-          className="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:text-[#2dd4bf] prose-img:rounded-lg"
+          className="prose dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:text-primary prose-img:rounded-lg"
           dangerouslySetInnerHTML={{ __html: blog.content }}
         />
 
-        <div className="mt-20 pt-10 border-t border-white/10 flex flex-col items-center">
-          <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-2">Written By</p>
+        <div className="mt-20 pt-10 border-t border-border flex flex-col items-center">
+          <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold mb-2">Written By</p>
           <p className="font-serif text-xl">{blog.author?.name || "Georgina Sexton"}</p>
         </div>
 

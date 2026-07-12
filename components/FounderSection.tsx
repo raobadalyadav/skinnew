@@ -4,6 +4,10 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Heart } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,18 +33,19 @@ export default function FounderSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#f9f6f4] py-16 md:py-24 px-6 md:px-16 overflow-hidden"
+      className="relative w-full bg-muted py-16 md:py-24 px-6 md:px-16 overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center gap-0">
         {/* Photo */}
         <div
           ref={imgRef}
-          className="w-full lg:w-[42%] h-[400px] sm:h-[500px] lg:h-[660px] rounded overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.2)] shrink-0"
+          className="w-full lg:w-[42%] h-[400px] sm:h-[500px] lg:h-[660px] rounded overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.2)] shrink-0 relative"
         >
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1400&auto=format&fit=crop"
             alt="Georgina Sexton Founder"
-            className="w-full h-full object-cover object-top block"
+            fill
+            className="object-cover object-top block"
           />
         </div>
 
@@ -49,28 +54,25 @@ export default function FounderSection() {
           ref={cardRef}
           className="w-full lg:w-[56%] -mt-10 lg:mt-0 lg:-ml-20 relative z-10"
         >
-          <div className="bg-white/95 backdrop-blur-md p-8 sm:p-12 md:p-16 shadow-[0_30px_80px_rgba(0,0,0,0.12)] rounded border border-black/5">
-            <span className="text-[9px] md:text-[10px] tracking-[0.25em] text-gray-400 uppercase font-bold block mb-4 md:mb-5">
+          <div className="bg-card/95 backdrop-blur-md p-8 sm:p-12 md:p-16 shadow-[0_30px_80px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_80px_rgba(0,0,0,0.5)] rounded border border-border/50">
+            <span className="text-[9px] md:text-[10px] tracking-[0.25em] text-muted-foreground uppercase font-bold block mb-4 md:mb-5">
               THE FOUNDER
             </span>
-            <h2 className="font-serif text-[clamp(36px,4vw,58px)] text-[#1a1a1a] tracking-tight leading-[1.05] mb-5 md:mb-7">
+            <h2 className="font-serif text-[clamp(36px,4vw,58px)] text-foreground tracking-tight leading-[1.05] mb-5 md:mb-7">
               Led by<br />Georgina Sexton.
             </h2>
-            <p className="text-gray-500 text-sm md:text-[15px] leading-[1.7] mb-8 md:mb-10 max-w-[420px]">
+            <p className="text-muted-foreground text-sm md:text-[15px] leading-[1.7] mb-8 md:mb-10 max-w-[420px]">
               NHS medical background. Trained internationally — Russia, the US, Europe. Founded 2019. Known for natural, full-face rejuvenation and clinical precision.
             </p>
-            <div className="w-full h-[1px] bg-gray-200 mb-8 md:mb-10" />
-            <h3 className="font-serif text-[clamp(24px,2.5vw,36px)] italic text-[#1a1a1a] leading-[1.3] mb-10 md:mb-12">
+            <div className="w-full h-[1px] bg-border mb-8 md:mb-10" />
+            <h3 className="font-serif text-[clamp(24px,2.5vw,36px)] italic text-foreground leading-[1.3] mb-10 md:mb-12">
               &ldquo;We genuinely care about your results.&rdquo;
             </h3>
             <div className="flex justify-start sm:justify-end">
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 bg-[#2dd4bf] text-white px-7 md:px-9 py-3.5 md:py-4 rounded-full text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase no-underline transition-all duration-300 shadow-[0_8px_30px_rgba(45,212,191,0.35)] hover:bg-[#5eead4] hover:scale-105"
-              >
-                <Heart size={15} className="fill-white" />
+              <Link href="#" className={cn(buttonVariants({ variant: "default" }), "gap-2 bg-primary text-primary-foreground px-7 md:px-9 py-3.5 md:py-4 h-auto rounded-full text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase no-underline transition-all duration-300 shadow-[0_8px_30px_rgba(45,212,191,0.35)] hover:bg-primary/90 hover:scale-105")}>
+                <Heart size={15} className="fill-current" />
                 READ HER STORY
-              </a>
+              </Link>
             </div>
           </div>
         </div>

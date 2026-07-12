@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -186,22 +187,22 @@ export default function SignatureSection() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full bg-black h-[100svh] min-h-[600px] md:h-[100vh] md:min-h-[700px] overflow-hidden">
+    <section ref={containerRef} className="relative w-full bg-background h-[100svh] min-h-[600px] md:h-[100vh] md:min-h-[700px] overflow-hidden">
       
       {/* Background texts */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
         <span
           ref={sigTextRef}
-          className="font-serif text-[clamp(48px,14vw,180px)] font-bold tracking-tight absolute select-none whitespace-nowrap text-white/5"
-          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}
+          className="font-serif text-[clamp(48px,14vw,180px)] font-bold tracking-tight absolute select-none whitespace-nowrap text-foreground/5"
+          style={{ WebkitTextStroke: "1px var(--stroke-color)" }}
         >
           SIGNATURE
         </span>
         
         <span
           ref={natTextRef}
-          className="font-serif text-[clamp(40px,12vw,150px)] font-bold tracking-tight absolute select-none whitespace-nowrap text-center leading-[0.9] text-white/5"
-          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}
+          className="font-serif text-[clamp(40px,12vw,150px)] font-bold tracking-tight absolute select-none whitespace-nowrap text-center leading-[0.9] text-foreground/5"
+          style={{ WebkitTextStroke: "1px var(--stroke-color)" }}
         >
           NATURAL<br/>PRECISION
         </span>
@@ -211,8 +212,8 @@ export default function SignatureSection() {
       <div className="absolute inset-0 flex items-start justify-center pt-[12vh] md:pt-[15vh] z-10 pointer-events-none px-4">
         <h2
           ref={proofTextRef}
-          className="font-serif text-[clamp(32px,8vw,60px)] md:text-[clamp(32px,4.5vw,60px)] italic text-white text-center max-w-[480px] leading-[1.2]"
-          style={{ textShadow: "0 4px 40px rgba(0,0,0,0.8)" }}
+          className="font-serif text-[clamp(32px,8vw,60px)] md:text-[clamp(32px,4.5vw,60px)] italic text-foreground text-center max-w-[480px] leading-[1.2]"
+          style={{ textShadow: "0 4px 40px var(--shadow-color)" }}
         >
           The proof is<br />in the results.
         </h2>
@@ -233,7 +234,7 @@ export default function SignatureSection() {
             width: p.initWidth,
           }}
         >
-          <img src={p.src} alt={p.alt} className="w-full h-full object-cover block" />
+          <Image src={p.src} alt={p.alt} fill className="object-cover block" sizes="(max-width: 640px) 50vw, 35vw" />
         </div>
       ))}
 

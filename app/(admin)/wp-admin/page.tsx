@@ -4,8 +4,23 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Edit, Trash2, Plus, Sun, Moon, Layers, FileText } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Edit, Trash2, Plus, Layers, FileText, MoreHorizontal } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Blog {
   id: string;
@@ -41,7 +56,6 @@ async function deleteBlog(id: string) {
 export default function AdminDashboard() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -67,122 +81,109 @@ export default function AdminDashboard() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-sm text-gray-400">
+      <div className="flex items-center justify-center h-64 text-sm text-muted-foreground font-medium">
         Loading…
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="space-y-8 animate-in fade-in duration-500">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-serif text-gray-900 dark:text-white">Blogs</h1>
-          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">
-            Manage your content
+          <h1 className="text-3xl font-serif text-foreground tracking-tight">Blogs</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Manage and organize your content.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            title="Toggle theme"
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-          <Link
-            href="/wp-admin/blog/new"
-            className="flex items-center gap-2 bg-[#2dd4bf] hover:bg-[#5eead4] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-colors"
-          >
-            <Plus size={14} />
-            Create Blog
+          <Link href="/wp-admin/blog/new">
+            <Button className="gap-2 shadow-sm uppercase tracking-wider font-bold text-xs h-10 px-5">
+              <Plus size={16} />
+              Create Blog
+            </Button>
           </Link>
         </div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total", value: blogs.length, icon: <FileText size={18} /> },
+          { label: "Total Posts", value: blogs.length, icon: <FileText size={18} /> },
           { label: "Published", value: blogs.filter((b) => b.status === "PUBLISHED").length, icon: <Layers size={18} /> },
           { label: "Drafts", value: blogs.filter((b) => b.status === "DRAFT").length, icon: <Layers size={18} /> },
         ].map((stat) => (
-          <div key={stat.label} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 flex items-center gap-3 shadow-sm">
-            <div className="text-[#2dd4bf]">{stat.icon}</div>
+          <div key={stat.label} className="bg-card border border-border rounded-xl p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+            <div className="text-primary bg-primary/10 p-3 rounded-full">{stat.icon}</div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">{stat.label}</p>
-              <p className="text-2xl font-serif text-gray-900 dark:text-white">{stat.value}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{stat.label}</p>
+              <p className="text-2xl font-serif text-foreground mt-0.5">{stat.value}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-                <th className="px-5 py-3 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Title</th>
-                <th className="px-5 py-3 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden sm:table-cell">Status</th>
-                <th className="px-5 py-3 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden md:table-cell">Date</th>
-                <th className="px-5 py-3 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-              {blogs.length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="px-5 py-12 text-center text-gray-400 dark:text-gray-500 text-sm">
-                    No blogs yet.{" "}
-                    <Link href="/wp-admin/blog/new" className="text-[#2dd4bf] underline">
-                      Create your first post
-                    </Link>
-                  </td>
-                </tr>
-              ) : (
-                blogs.map((blog) => (
-                  <tr key={blog.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                    <td className="px-5 py-4">
-                      <div className="font-medium text-gray-900 dark:text-white text-sm">{blog.title}</div>
-                      <div className="text-[11px] text-gray-400 mt-0.5 font-mono">/{blog.slug}</div>
-                    </td>
-                    <td className="px-5 py-4 hidden sm:table-cell">
-                      <span className={`px-2 py-1 text-[10px] uppercase font-bold rounded-full ${
-                        blog.status === "PUBLISHED"
-                          ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
-                          : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-                      }`}>
-                        {blog.status}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 text-sm text-gray-500 dark:text-gray-400 hidden md:table-cell">
-                      {new Date(blog.createdAt).toLocaleDateString("en-GB")}
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <Link
-                          href={`/wp-admin/blog/edit/${blog.id}`}
-                          className="p-1.5 rounded text-gray-400 hover:text-[#2dd4bf] hover:bg-[#2dd4bf]/10 transition-colors"
-                          title="Edit"
-                        >
-                          <Edit size={16} />
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(blog.id, blog.title)}
-                          className="p-1.5 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                          title="Delete"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+        <Table>
+          <TableHeader className="bg-muted/50">
+            <TableRow>
+              <TableHead className="font-semibold">Title</TableHead>
+              <TableHead className="font-semibold hidden sm:table-cell">Status</TableHead>
+              <TableHead className="font-semibold hidden md:table-cell">Date</TableHead>
+              <TableHead className="font-semibold text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {blogs.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={4} className="h-32 text-center text-muted-foreground text-sm">
+                  No blogs yet.{" "}
+                  <Link href="/wp-admin/blog/new" className="text-primary underline font-medium underline-offset-4">
+                    Create your first post
+                  </Link>
+                </TableCell>
+              </TableRow>
+            ) : (
+              blogs.map((blog) => (
+                <TableRow key={blog.id} className="hover:bg-muted/50 transition-colors">
+                  <TableCell>
+                    <div className="font-medium text-foreground text-sm">{blog.title}</div>
+                    <div className="text-xs text-muted-foreground mt-1 font-mono tracking-tight truncate max-w-[200px] sm:max-w-none">/{blog.slug}</div>
+                  </TableCell>
+                  <TableCell className="hidden sm:table-cell">
+                    <Badge variant={blog.status === "PUBLISHED" ? "default" : "secondary"} className="text-[10px] uppercase tracking-wider px-2 py-0.5">
+                      {blog.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground hidden md:table-cell">
+                    {new Date(blog.createdAt).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent">
+                          <MoreHorizontal size={16} />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-40">
+                        <DropdownMenuItem onClick={() => router.push(`/wp-admin/blog/edit/${blog.id}`)} className="cursor-pointer flex items-center gap-2">
+                          <Edit size={14} className="text-muted-foreground" />
+                          <span>Edit Post</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDelete(blog.id, blog.title)} className="cursor-pointer text-destructive focus:text-destructive flex items-center gap-2">
+                          <Trash2 size={14} />
+                          <span>Delete Post</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
       </div>
     </div>
   );

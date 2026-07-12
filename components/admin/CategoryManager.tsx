@@ -36,53 +36,53 @@ function CategoryTreeNode({
   return (
     <div>
       <div
-        className="flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 group transition-colors"
-        style={{ paddingLeft: `${depth * 20 + 12}px` }}
+        className="flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-muted/50 group transition-colors"
+        style={{ paddingLeft: `${depth * 24 + 12}px` }}
       >
         <button
           onClick={() => setExpanded((p) => !p)}
-          className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 w-5 h-5 flex items-center justify-center shrink-0"
+          className="text-muted-foreground hover:text-foreground w-5 h-5 flex items-center justify-center shrink-0 transition-colors"
         >
           {hasChildren ? (
             expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />
           ) : (
-            <span className="w-2.5 h-2.5 rounded-full border border-gray-300 dark:border-gray-600 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full border border-border inline-block" />
           )}
         </button>
 
-        <span className={`flex-1 text-sm font-medium truncate ${category.isActive ? "text-gray-800 dark:text-gray-200" : "text-gray-400 dark:text-gray-500 line-through"}`}>
+        <span className={`flex-1 text-sm font-medium truncate ${category.isActive ? "text-foreground" : "text-muted-foreground line-through opacity-70"}`}>
           {category.name}
         </span>
-        <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono hidden sm:block">/{category.slug}</span>
+        <span className="text-xs text-muted-foreground font-mono hidden sm:block opacity-70">/{category.slug}</span>
 
-        <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase hidden sm:block ${category.isActive ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400" : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"}`}>
-          {category.isActive ? "On" : "Off"}
+        <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider hidden sm:block ${category.isActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+          {category.isActive ? "Active" : "Inactive"}
         </span>
 
         {hasChildren && (
-          <span className="text-[9px] text-[#2dd4bf] font-bold hidden md:block">
+          <span className="text-[10px] text-primary font-bold hidden md:block px-2 bg-primary/5 rounded-full">
             {category.children.length} sub
           </span>
         )}
 
-        <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-2">
           <button onClick={() => onAdd(category.id)} title="Add sub-category"
-            className="p-1.5 rounded text-[#2dd4bf] hover:bg-[#2dd4bf]/10 transition-colors">
-            <Plus size={13} />
+            className="p-1.5 rounded-md text-primary hover:bg-primary/10 transition-colors">
+            <Plus size={14} />
           </button>
           <button onClick={() => onEdit(category)} title="Edit"
-            className="p-1.5 rounded text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
-            <Edit2 size={13} />
+            className="p-1.5 rounded-md text-blue-500 hover:bg-blue-500/10 transition-colors">
+            <Edit2 size={14} />
           </button>
           <button onClick={() => onDelete(category.id, category.name)} title="Delete"
-            className="p-1.5 rounded text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
-            <Trash2 size={13} />
+            className="p-1.5 rounded-md text-destructive hover:bg-destructive/10 transition-colors">
+            <Trash2 size={14} />
           </button>
         </div>
       </div>
 
       {expanded && hasChildren && (
-        <div className="border-l border-gray-100 dark:border-gray-700 ml-[22px]">
+        <div className="border-l border-border ml-[22px] mt-1 space-y-1">
           {category.children.map((child) => (
             <CategoryTreeNode key={child.id} category={child} depth={depth + 1} onAdd={onAdd} onEdit={onEdit} onDelete={onDelete} />
           ))}
@@ -134,28 +134,28 @@ function CategoryForm({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700">
-        <div className="p-5 border-b border-gray-100 dark:border-gray-700">
-          <h2 className="font-serif text-xl text-gray-900 dark:text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-card rounded-xl shadow-lg w-full max-w-md border border-border">
+        <div className="p-5 border-b border-border">
+          <h2 className="font-serif text-xl tracking-tight text-foreground">
             {editData ? "Edit Category" : parentId ? "Add Sub-Category" : "Add Root Category"}
           </h2>
         </div>
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4">
-          <div>
-            <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-1">Name *</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Name *</label>
             <input required type="text" value={form.name} onChange={handleNameChange}
-              className="w-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" />
           </div>
-          <div>
-            <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-1">Slug *</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Slug *</label>
             <input required type="text" value={form.slug} onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value }))}
-              className="w-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
           </div>
-          <div>
-            <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-1">Parent</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Parent</label>
             <select value={form.parentId} onChange={(e) => setForm((p) => ({ ...p, parentId: e.target.value }))}
-              className="w-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]">
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
               <option value="">— None (Root) —</option>
               {allFlat.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -164,27 +164,27 @@ function CategoryForm({
               ))}
             </select>
           </div>
-          <div>
-            <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-1">Description</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Description</label>
             <textarea value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-              className="w-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm h-16 resize-none focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+              className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 resize-none" />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest block mb-1">Sort Order</label>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Sort Order</label>
               <input type="number" value={form.order} onChange={(e) => setForm((p) => ({ ...p, order: Number(e.target.value) }))}
-                className="w-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
             </div>
-            <div className="flex items-end pb-1">
+            <div className="flex items-center pt-6">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))} className="w-4 h-4 accent-[#2dd4bf]" />
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Active</span>
+                <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))} className="w-4 h-4 rounded border-primary text-primary focus:ring-primary" />
+                <span className="text-sm font-medium text-foreground">Active</span>
               </label>
             </div>
           </div>
-          <div className="flex justify-end gap-3 pt-2 border-t border-gray-100 dark:border-gray-700">
-            <button type="button" onClick={onCancel} className="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Cancel</button>
-            <button type="submit" disabled={loading} className="px-6 py-2 bg-[#2dd4bf] hover:bg-[#5eead4] text-white rounded-lg text-sm font-bold transition-colors disabled:opacity-50">
+          <div className="flex justify-end gap-3 pt-4 border-t border-border mt-2">
+            <button type="button" onClick={onCancel} className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Cancel</button>
+            <button type="submit" disabled={loading} className="px-5 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md text-sm font-semibold transition-colors disabled:opacity-50">
               {loading ? "Saving…" : editData ? "Update" : "Create"}
             </button>
           </div>
@@ -293,29 +293,29 @@ export default function CategoryManager() {
         />
       )}
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-gray-100 dark:border-gray-700">
-          <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 uppercase tracking-widest">
+      <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-border bg-muted/30">
+          <h3 className="text-sm font-bold text-foreground uppercase tracking-widest">
             Category Hierarchy
           </h3>
           <button
             onClick={() => handleAdd(null)}
-            className="flex items-center gap-1.5 bg-[#2dd4bf] hover:bg-[#5eead4] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-colors w-full sm:w-auto justify-center sm:justify-start"
+            className="flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors w-full sm:w-auto justify-center sm:justify-start shadow-sm"
           >
-            <Plus size={13} />
+            <Plus size={14} />
             Add Root Category
           </button>
         </div>
 
-        <div className="p-3 min-h-[200px]">
+        <div className="p-4 min-h-[200px] space-y-1">
           {fetching ? (
-            <div className="flex items-center justify-center h-32 text-gray-400 dark:text-gray-500 text-sm">
+            <div className="flex items-center justify-center h-32 text-muted-foreground text-sm font-medium">
               Loading categories…
             </div>
           ) : tree.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-32 text-gray-400 dark:text-gray-500 text-sm gap-2">
+            <div className="flex flex-col items-center justify-center h-32 text-muted-foreground text-sm gap-3">
               <p>No categories yet.</p>
-              <button onClick={() => handleAdd(null)} className="text-[#2dd4bf] underline">
+              <button onClick={() => handleAdd(null)} className="text-primary underline underline-offset-4 font-medium hover:text-primary/80">
                 Create your first category
               </button>
             </div>

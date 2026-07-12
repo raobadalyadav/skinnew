@@ -4,6 +4,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import TiptapEditor from "@/components/admin/TiptapEditor";
 import { ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Category {
   id: string;
@@ -33,7 +37,7 @@ function CategoryCheckboxTree({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   return (
-    <div>
+    <div className="space-y-1">
       {categories.map((cat) => {
         const isChecked = selected.includes(cat.id);
         const hasChildren = cat.children?.length > 0;
@@ -42,16 +46,16 @@ function CategoryCheckboxTree({
         return (
           <div key={cat.id}>
             <div
-              className="flex items-center gap-2 py-1.5 hover:bg-gray-50 rounded px-2 transition-colors"
+              className="flex items-center gap-2 py-1.5 hover:bg-accent rounded-md px-2 transition-colors"
               style={{ paddingLeft: `${depth * 16 + 8}px` }}
             >
               {hasChildren ? (
                 <button
                   type="button"
                   onClick={() => setExpanded((p) => ({ ...p, [cat.id]: !isExpanded }))}
-                  className="text-gray-400 w-4 h-4 flex items-center justify-center shrink-0"
+                  className="text-muted-foreground hover:text-foreground w-4 h-4 flex items-center justify-center shrink-0 transition-colors"
                 >
-                  <ChevronRight size={12} className={`transition-transform ${isExpanded ? "rotate-90" : ""}`} />
+                  <ChevronRight size={14} className={`transition-transform ${isExpanded ? "rotate-90" : ""}`} />
                 </button>
               ) : (
                 <span className="w-4" />
@@ -61,9 +65,9 @@ function CategoryCheckboxTree({
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => onToggle(cat.id)}
-                  className="w-3.5 h-3.5 accent-[#2dd4bf] rounded"
+                  className="w-3.5 h-3.5 rounded border-primary text-primary focus:ring-primary"
                 />
-                <span className={`text-sm ${isChecked ? "text-[#2dd4bf] font-medium" : "text-gray-700"}`}>
+                <span className={`text-sm ${isChecked ? "text-primary font-medium" : "text-foreground"}`}>
                   {cat.name}
                 </span>
               </label>
@@ -199,119 +203,124 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-8 max-w-4xl">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6 max-w-5xl pb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        {/* Main Content Column */}
+        <div className="lg:col-span-2 space-y-6">
+          <div className="bg-card p-6 rounded-xl border border-border shadow-sm flex flex-col gap-5">
+            <h2 className="font-serif text-xl border-b border-border pb-3 text-foreground">Core Content</h2>
 
-      {/* ── Core Content ─────────────────────────────────────────────────────── */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col gap-4">
-        <h2 className="font-serif text-xl border-b pb-2 mb-2">Core Content</h2>
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Title *</Label>
+              <Input required type="text" name="title" value={formData.title} onChange={handleTitleChange} className="text-base" />
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="col-span-2 md:col-span-1">
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Title *</label>
-            <input required type="text" name="title" value={formData.title} onChange={handleTitleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Content *</Label>
+              <TiptapEditor content={formData.content} onChange={(html) => setFormData((prev) => ({ ...prev, content: html }))} />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Excerpt</Label>
+              <textarea name="excerpt" value={formData.excerpt} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 h-20 resize-none" placeholder="Short summary shown in blog listings (max 300 chars)" />
+            </div>
           </div>
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">URL Slug *</label>
-            <input required type="text" name="slug" value={formData.slug} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
-          </div>
-        </div>
 
-        <div>
-          <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Excerpt</label>
-          <textarea name="excerpt" value={formData.excerpt} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm h-16 resize-none focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" placeholder="Short summary shown in blog listings (max 300 chars)" />
-        </div>
+          <div className="bg-card p-6 rounded-xl border border-border shadow-sm flex flex-col gap-5">
+            <h2 className="font-serif text-xl border-b border-border pb-3 text-foreground">SEO & Geo Targeting</h2>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Cover Image URL</label>
-            <input type="text" name="coverImage" value={formData.coverImage} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" placeholder="https://res.cloudinary.com/..." />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Status</label>
-            <select name="status" value={formData.status} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]">
-              <option value="DRAFT">Draft</option>
-              <option value="PUBLISHED">Published</option>
-            </select>
-          </div>
-        </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">SEO Title <span className="font-normal opacity-70">(max 70 chars)</span></Label>
+                <Input type="text" name="seoTitle" value={formData.seoTitle} onChange={handleChange} maxLength={70} />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Keywords <span className="font-normal opacity-70">(comma separated)</span></Label>
+                <Input type="text" name="keywords" value={formData.keywords} onChange={handleChange} />
+              </div>
+            </div>
 
-        <div>
-          <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Content *</label>
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <TiptapEditor content={formData.content} onChange={(html) => setFormData((prev) => ({ ...prev, content: html }))} />
-          </div>
-        </div>
-      </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">SEO Description <span className="font-normal opacity-70">(max 160 chars)</span></Label>
+              <textarea name="seoDescription" value={formData.seoDescription} onChange={handleChange} maxLength={160} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 h-24 resize-none" />
+            </div>
 
-      {/* ── Categories ───────────────────────────────────────────────────────── */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col gap-3">
-        <div className="flex items-center justify-between border-b pb-2 mb-2">
-          <h2 className="font-serif text-xl">Categories</h2>
-          {selectedCategoryIds.length > 0 && (
-            <span className="text-xs text-[#2dd4bf] font-bold">{selectedCategoryIds.length} selected</span>
-          )}
-        </div>
-
-        {categoryTree.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-6">
-            No categories yet.{" "}
-            <a href="/wp-admin/categories" target="_blank" className="text-[#2dd4bf] underline">Create categories first</a>.
-          </p>
-        ) : (
-          <div className="max-h-64 overflow-y-auto border border-gray-100 rounded-lg p-2">
-            <CategoryCheckboxTree
-              categories={categoryTree}
-              selected={selectedCategoryIds}
-              onToggle={toggleCategory}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* ── SEO & Geo ────────────────────────────────────────────────────────── */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col gap-4">
-        <h2 className="font-serif text-xl border-b pb-2 mb-2">SEO & Geo Targeting</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">SEO Title <span className="font-normal text-gray-300">(max 70 chars)</span></label>
-            <input type="text" name="seoTitle" value={formData.seoTitle} onChange={handleChange} maxLength={70} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Keywords <span className="font-normal text-gray-300">(comma separated)</span></label>
-            <input type="text" name="keywords" value={formData.keywords} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Geo Region</Label>
+                <Input type="text" name="geoRegion" value={formData.geoRegion} onChange={handleChange} placeholder="e.g. GB-BKM" />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Geo Placename</Label>
+                <Input type="text" name="geoPlacename" value={formData.geoPlacename} onChange={handleChange} />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Geo Position</Label>
+                <Input type="text" name="geoPosition" value={formData.geoPosition} onChange={handleChange} className="font-mono text-xs" placeholder="lat;lng" />
+              </div>
+            </div>
           </div>
         </div>
 
-        <div>
-          <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">SEO Description <span className="font-normal text-gray-300">(max 160 chars)</span></label>
-          <textarea name="seoDescription" value={formData.seoDescription} onChange={handleChange} maxLength={160} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm h-20 resize-none focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
+        {/* Sidebar Column */}
+        <div className="space-y-6">
+          <div className="bg-card p-6 rounded-xl border border-border shadow-sm flex flex-col gap-5">
+            <h2 className="font-serif text-xl border-b border-border pb-3 text-foreground">Publishing</h2>
+            
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Status</Label>
+              <select name="status" value={formData.status} onChange={handleChange} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <option value="DRAFT">Draft</option>
+                <option value="PUBLISHED">Published</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug *</Label>
+              <Input required type="text" name="slug" value={formData.slug} onChange={handleChange} className="font-mono text-xs" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Cover Image URL</Label>
+              <Input type="text" name="coverImage" value={formData.coverImage} onChange={handleChange} placeholder="https://res.cloudinary.com/..." />
+            </div>
+          </div>
+
+          <div className="bg-card p-6 rounded-xl border border-border shadow-sm flex flex-col gap-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h2 className="font-serif text-xl text-foreground">Categories</h2>
+              {selectedCategoryIds.length > 0 && (
+                <span className="text-xs text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-full">{selectedCategoryIds.length}</span>
+              )}
+            </div>
+
+            {categoryTree.length === 0 ? (
+              <p className="text-sm text-muted-foreground text-center py-6">
+                No categories yet.{" "}
+                <a href="/wp-admin/categories" target="_blank" className="text-primary underline underline-offset-4">Create categories first</a>.
+              </p>
+            ) : (
+              <ScrollArea className="h-64 border border-border rounded-md p-3">
+                <CategoryCheckboxTree
+                  categories={categoryTree}
+                  selected={selectedCategoryIds}
+                  onToggle={toggleCategory}
+                />
+              </ScrollArea>
+            )}
+          </div>
+
+          <div className="flex gap-3">
+            <Button type="button" variant="outline" className="flex-1" onClick={() => router.push("/wp-admin")}>
+              CANCEL
+            </Button>
+            <Button type="submit" disabled={loading} className="flex-1 shadow-sm font-bold">
+              {loading ? "SAVING..." : "SAVE BLOG"}
+            </Button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Geo Region</label>
-            <input type="text" name="geoRegion" value={formData.geoRegion} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" placeholder="e.g. GB-BKM" />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Geo Placename</label>
-            <input type="text" name="geoPlacename" value={formData.geoPlacename} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">Geo Position</label>
-            <input type="text" name="geoPosition" value={formData.geoPosition} onChange={handleChange} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]" placeholder="lat;lng" />
-          </div>
-        </div>
-      </div>
-
-      {/* ── Actions ─────────────────────────────────────────────────────────── */}
-      <div className="flex justify-end gap-4">
-        <button type="button" onClick={() => router.push("/wp-admin")} className="px-6 py-3 text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors uppercase tracking-widest">
-          Cancel
-        </button>
-        <button type="submit" disabled={loading} className="px-8 py-3 bg-[#2dd4bf] hover:bg-[#5eead4] text-white rounded-lg text-sm font-bold transition-colors uppercase tracking-widest disabled:opacity-50">
-          {loading ? "Saving..." : "Save Blog"}
-        </button>
       </div>
     </form>
   );

@@ -51,7 +51,7 @@ export default function EditBlogPage() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-sm text-gray-400 dark:text-gray-500">
+      <div className="flex items-center justify-center h-64 text-sm text-muted-foreground font-medium">
         Loading…
       </div>
     );
@@ -59,9 +59,9 @@ export default function EditBlogPage() {
 
   if (notFound) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 gap-4">
-        <p className="text-gray-500 dark:text-gray-400">Blog not found.</p>
-        <button onClick={() => router.push("/wp-admin")} className="text-[#2dd4bf] underline text-sm">
+      <div className="flex flex-col items-center justify-center h-64 gap-4 animate-in fade-in zoom-in-95 duration-500">
+        <p className="text-muted-foreground text-lg">Blog not found.</p>
+        <button onClick={() => router.push("/wp-admin")} className="text-primary underline underline-offset-4 font-medium">
           Back to dashboard
         </button>
       </div>
@@ -69,10 +69,10 @@ export default function EditBlogPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-8 animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="text-2xl font-serif text-gray-900 dark:text-white">Edit Blog</h1>
-        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Updating post</p>
+        <h1 className="text-3xl font-serif text-foreground tracking-tight">Edit Blog</h1>
+        <p className="text-sm text-muted-foreground mt-1">Make changes and update your post.</p>
       </div>
       {blog && (
         <BlogForm initialData={blog} authorId={(session?.user as any)?.id ?? ""} />

@@ -1,125 +1,200 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
 import Link from "next/link";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const footerLinks = ["CONTACT", "Q&A", "BLOG", "MEET THE TEAM", "PRIVACY", "COOKIES", "TERMS"];
-
+import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle } from "lucide-react";
+import { FaFacebook, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa";
+import Image from "next/image";
 export default function Footer() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const linksRef = useRef<HTMLDivElement>(null);
-  const infoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(textRef.current, { opacity: 0, y: 80 }, {
-        opacity: 1, y: 0, duration: 1.4, ease: "power4.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 80%", toggleActions: "play none none none" },
-      });
-      gsap.fromTo(linksRef.current, { opacity: 0, y: 20 }, {
-        opacity: 1, y: 0, duration: 0.9, delay: 0.4, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none none" },
-      });
-      gsap.fromTo(infoRef.current, { opacity: 0 }, {
-        opacity: 1, duration: 0.9, delay: 0.7, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 60%", toggleActions: "play none none none" },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <footer
-      ref={sectionRef}
-      className="relative w-full bg-background text-foreground py-16 md:py-28 px-6 md:px-16 flex flex-col items-center overflow-hidden"
-    >
-      {/* Warm glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[700px] h-[200px] md:h-[300px] bg-[radial-gradient(ellipse,rgba(120,60,20,0.12)_0%,transparent_70%)] pointer-events-none" />
+    <>
+      <footer className="w-full bg-background border-t border-border/40 text-foreground pt-16 md:pt-24 pb-8 px-6 md:px-16 overflow-hidden">
+        <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col gap-16">
 
-      <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
+          {/* Newsletter Section */}
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 border-b border-border/20 pb-16">
+            <div className="flex flex-col gap-2 max-w-xl">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                Stay in the glow
+              </span>
+              <h2 className="font-serif text-3xl font-medium text-foreground mt-1">
+                Exclusive offers & wellness insights
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                New treatments, skin tips & members-only deals — delivered monthly.
+              </p>
+            </div>
 
-        {/* Massive title with image mask */}
-        <div ref={textRef} className="flex items-end justify-center mb-12 md:mb-16">
-          <h1
-            className="font-serif text-[clamp(72px,14vw,210px)] leading-[0.82] tracking-tight"
-            style={{
-              backgroundImage: "url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2600&auto=format&fit=crop')",
-              backgroundSize: "cover",
-              backgroundPosition: "center 30%",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center w-full lg:w-auto">
+              <div className="relative flex-1 sm:w-[350px]">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  className="w-full bg-transparent border border-border border-b-border sm:border-r-0 px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                />
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                  <MailOpen size={16} />
+                </div>
+              </div>
+              <button className="bg-primary text-primary-foreground font-bold uppercase tracking-widest text-[11px] px-8 py-3.5 border border-primary hover:bg-transparent hover:text-primary transition-colors flex items-center justify-center gap-3 whitespace-nowrap mt-4 sm:mt-0">
+                Subscribe <span>›</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Main Links Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+
+            {/* Column 1: Brand & Socials */}
+            <div className="lg:col-span-4 flex flex-col gap-8">
+              <Link href="/" className="flex items-center gap-4 group w-fit">
+                <Image src="/logo.png" alt="Logo" width={200} height={200} />
+              </Link>
+
+              <div className="space-y-4 text-sm text-muted-foreground leading-[1.8] max-w-sm">
+                <p>
+                  Advanced regenerative aesthetics and wellness — rooted in science, delivered with precision.
+                </p>
+                <p className="font-serif italic text-xs text-foreground/70">
+                  “Timeless beauty begins with wellness.”
+                </p>
+              </div>
+
+              <div className="flex gap-3">
+                {[
+                  { icon: FaInstagram, href: "#" },
+                  { icon: FaFacebook, href: "#" },
+                  { icon: FaYoutube, href: "#" },
+                  { icon: FaTwitter, href: "#" },
+                ].map((social, i) => (
+                  <Link
+                    key={i}
+                    href={social.href}
+                    className="w-10 h-10 flex items-center justify-center border border-border/60 text-muted-foreground hover:text-primary hover:border-primary transition-all rounded-sm"
+                  >
+                    <social.icon size={16} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2: Navigation */}
+            <div className="lg:col-span-2 lg:col-start-5">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
+                Navigation
+              </h3>
+              <ul className="flex flex-col gap-4">
+                {["Home", "Services", "About Srishti", "Her Journey", "Certifications", "Blogs", "Book Appointment"].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group"
+                    >
+                      <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Treatments */}
+            <div className="lg:col-span-3">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
+                Treatments
+              </h3>
+              <ul className="flex flex-col gap-4">
+                {[
+                  "Vegan Stem Cell IV Drip",
+                  "Anti-Ageing IV Therapy",
+                  "GFC Hair Treatment",
+                  "PRP Hair & Face",
+                  "Carbon Laser Anti-Ageing",
+                  "Body Contouring (HIFU)",
+                  "Skin Brightening IV Drip"
+                ].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group"
+                    >
+                      <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 4: Contact */}
+            <div className="lg:col-span-3">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
+                Get in Touch
+              </h3>
+
+              <div className="flex flex-col gap-8 text-sm text-muted-foreground">
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-sm border border-border/60 flex items-center justify-center shrink-0 text-muted-foreground mt-0.5">
+                    <Phone size={14} />
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase tracking-[0.15em] text-[9px] text-foreground mb-1.5 opacity-80">Call / WhatsApp</p>
+                    <a href="tel:+919773579126" className="hover:text-primary transition-colors block leading-none">+91 97735 79126</a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-sm border border-border/60 flex items-center justify-center shrink-0 text-muted-foreground mt-0.5">
+                    <Mail size={14} />
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase tracking-[0.15em] text-[9px] text-foreground mb-1.5 opacity-80">Email</p>
+                    <a href="mailto:info@skinsbysrishti.com" className="block hover:text-primary transition-colors mb-1.5 leading-none">info@skinsbysrishti.com</a>
+                    <a href="mailto:service@skinsbysrishti.com" className="block hover:text-primary transition-colors leading-none">service@skinsbysrishti.com</a>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <Link
+                    href="#"
+                    className="inline-flex items-center gap-3 border border-border/60 hover:border-primary text-foreground hover:text-primary px-6 py-3.5 text-[10px] font-bold uppercase tracking-widest transition-all w-full sm:w-auto justify-between group"
+                  >
+                    Reserve Consultation
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] tracking-wider text-muted-foreground border-t border-border/20 pt-8 pb-4 mt-4">
+            <p className="order-2 md:order-1 text-center md:text-left">
+              &copy; 2026 Skins By Srishti. All rights reserved.
+            </p>
+            <div className="order-1 md:order-2 flex flex-wrap justify-center gap-x-8 gap-y-4">
+              <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link href="#" className="hover:text-primary transition-colors">Terms of Use</Link>
+              <Link href="#" className="hover:text-primary transition-colors">Refund Policy</Link>
+            </div>
+            <p className="order-3 flex items-center gap-2">
+              Made with <span className="text-destructive text-sm">♥</span> in India
+            </p>
+          </div>
+        </div>
+
+        {/* Fixed floating WhatsApp button */}
+        <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999]">
+          <a
+            href="https://wa.me/919773579126"
+            target="_blank"
+            rel="noreferrer"
+            className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_40px_rgba(37,211,102,0.3)] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110"
           >
-            YOUR<br />MOVE
-          </h1>
-          <span
-            className="w-[clamp(18px,2.2vw,46px)] h-[clamp(18px,2.2vw,46px)] bg-primary rounded-full shrink-0 ml-[clamp(6px,1vw,14px)] mb-[clamp(4px,1vw,12px)] inline-block"
-          />
+            <MessageCircle size={28} />
+          </a>
         </div>
-
-        {/* Nav links */}
-        <div
-          ref={linksRef}
-          className="flex flex-wrap justify-center gap-x-6 md:gap-x-10 gap-y-6 mb-12 md:mb-14 max-w-[900px]"
-        >
-          {footerLinks.map((link) => (
-            <Link
-              key={link}
-              href="#"
-              className="text-[9px] md:text-[10px] tracking-[0.22em] font-bold uppercase text-foreground no-underline transition-colors hover:text-primary"
-            >
-              {link}
-            </Link>
-          ))}
-        </div>
-
-        {/* Contact info */}
-        <div
-          ref={infoRef}
-          className="flex flex-col items-center gap-2 mb-12 md:mb-14 text-[8px] md:text-[10px] tracking-[0.18em] text-muted-foreground uppercase font-semibold leading-[1.8]"
-        >
-          <p className="flex flex-wrap justify-center gap-x-3">
-            <span>INFO@SHRISHTISAESTHETICS.COM</span>
-            <span className="hidden sm:inline">—</span>
-            <span>01308 040 331</span>
-            <span className="hidden sm:inline">—</span>
-            <span>@SHRISHTIS_AESTHETICS_</span>
-          </p>
-          <p>851 SOUTH FIFTH STREET, FORTUNA HOUSE, MILTON KEYNES MK9 2PQ</p>
-          <p className="flex flex-wrap justify-center gap-x-3">
-            <span>MON–FRI 10AM–6PM</span>
-            <span className="hidden sm:inline">—</span>
-            <span>SAT 11AM–3PM</span>
-            <span className="hidden sm:inline">—</span>
-            <span>SUN CLOSED</span>
-          </p>
-        </div>
-
-        <div className="w-full max-w-[900px] h-[1px] bg-border mb-8" />
-
-        <div className="flex flex-col items-center gap-2 text-[8px] md:text-[9px] tracking-[0.1em] text-muted-foreground uppercase">
-          <p>Nurse-Led Clinic in Central Milton Keynes · Est. 2019</p>
-          <p className="normal-case">&copy; 2024 Shrishti&apos;s Aesthetics. Designed with care.</p>
-        </div>
-      </div>
-
-      {/* Fixed floating chat button */}
-      <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999]">
-        <button
-          className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-card border border-border shadow-[0_10px_40px_rgba(0,0,0,0.1)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-primary group"
-        >
-          <span className="text-[8px] md:text-[9px] font-bold tracking-[0.15em] text-foreground group-hover:text-primary-foreground text-center leading-[1.3] uppercase">
-            ASK<br />US.
-          </span>
-        </button>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

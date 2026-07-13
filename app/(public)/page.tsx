@@ -1,16 +1,20 @@
 import Hero from "@/components/Hero";
 import SignatureSection from "@/components/SignatureSection";
-import TestimonialSection from "@/components/TestimonialSection";
 import FounderSection from "@/components/FounderSection";
-import ProcessSection from "@/components/ProcessSection";
+import NewsSection from "@/components/News";
+import YourMoveBanner from "@/components/YourMoveBanner";
+import StatsBar from "@/components/StatusBar";
+import TransFormation from "@/components/TransFormation";
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden">
       <Hero />
+      <StatsBar />
       <SignatureSection />
-      <TestimonialSection />
       <FounderSection />
-      <ProcessSection />
+      <TransFormation />
+      <NewsSection />
+      <YourMoveBanner />
     </main>
   );
 }

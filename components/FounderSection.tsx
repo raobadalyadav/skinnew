@@ -42,7 +42,7 @@ export default function FounderSection() {
           className="w-full lg:w-[42%] h-[400px] sm:h-[500px] lg:h-[660px] rounded overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.2)] shrink-0 relative"
         >
           <Image
-            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1400&auto=format&fit=crop"
+            src="/founder.png"
             alt="Georgina Sexton Founder"
             fill
             className="object-cover object-top block"

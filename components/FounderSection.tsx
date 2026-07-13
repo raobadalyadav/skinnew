@@ -59,7 +59,7 @@ export default function FounderSection() {
               THE FOUNDER
             </span>
             <h2 className="font-serif text-[clamp(36px,4vw,58px)] text-foreground tracking-tight leading-[1.05] mb-5 md:mb-7">
-              Led by<br />Georgina Sexton.
+              Led by<br />Srishti.
             </h2>
             <p className="text-muted-foreground text-sm md:text-[15px] leading-[1.7] mb-8 md:mb-10 max-w-[420px]">
               NHS medical background. Trained internationally — Russia, the US, Europe. Founded 2019. Known for natural, full-face rejuvenation and clinical precision.

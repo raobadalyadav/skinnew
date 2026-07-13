@@ -6,20 +6,24 @@ const defaultTransformations = [
   {
     name: "Srishti's Journey",
     title: "From battling PCOD, Diabetes, Thyroid & more to complete transformation.",
-    beforeImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=600",
-    afterImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600",
+    beforeImage: "https://res.cloudinary.com/dajj6sld5/image/upload/v1783977507/skinbysristy/xymdqkjebxgrteshu1mb.png",
+    afterImage: "https://res.cloudinary.com/dajj6sld5/image/upload/v1783798468/skinbysristy/ozkwmopmklowbtbuf7pa.jpg",
   },
   {
     name: "Anamika's Journey",
     title: "Overcame perimenopausal challenges, reclaiming her confidence & radiance.",
-    beforeImage: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=600",
-    afterImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600",
+    beforeImage: "https://res.cloudinary.com/dajj6sld5/image/upload/v1783808126/skinbysristy/nannes0sxh84whuxod23.jpg",
+    afterImage: "https://res.cloudinary.com/dajj6sld5/image/upload/v1783798521/skinbysristy/fapjheruemp6gvtrndin.jpg",
   }
 ];
 
 export async function GET() {
   try {
     await connectDB();
+    
+    // Purge old schema documents that don't match the new model
+    await Transformation.deleteMany({ name: { $exists: false } });
+
     let transformations = await Transformation.find().sort({ createdAt: 1 });
     
     // Fallback seed if DB is empty

@@ -1,11 +1,45 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle } from "lucide-react";
+import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle, Loader2 } from "lucide-react";
 import { FaFacebook, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa";
 import Image from "next/image";
+
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState({ text: "", type: "" });
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setLoading(true);
+    setMessage({ text: "", type: "" });
+
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        setMessage({ text: data.message, type: "success" });
+        setEmail("");
+      } else {
+        setMessage({ text: data.message, type: "error" });
+      }
+    } catch (error) {
+      setMessage({ text: "Something went wrong. Please try again.", type: "error" });
+    } finally {
+      setLoading(false);
+      setTimeout(() => setMessage({ text: "", type: "" }), 5000);
+    }
+  };
+
   return (
     <>
       <footer className="w-full bg-background border-t border-border/40 text-foreground pt-16 md:pt-24 pb-8 px-6 md:px-16 overflow-hidden">
@@ -25,21 +59,35 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center w-full lg:w-auto">
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-stretch sm:items-center w-full lg:w-auto relative">
               <div className="relative flex-1 sm:w-[350px]">
                 <input
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
                   className="w-full bg-transparent border border-border border-b-border sm:border-r-0 px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                  required
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
                   <MailOpen size={16} />
                 </div>
               </div>
-              <button className="bg-primary text-primary-foreground font-bold uppercase tracking-widest text-[11px] px-8 py-3.5 border border-primary hover:bg-transparent hover:text-primary transition-colors flex items-center justify-center gap-3 whitespace-nowrap mt-4 sm:mt-0">
-                Subscribe <span>›</span>
+              <button 
+                type="submit"
+                disabled={loading}
+                className="bg-primary text-primary-foreground font-bold uppercase tracking-widest text-[11px] px-8 py-3.5 border border-primary hover:bg-transparent hover:text-primary transition-colors flex items-center justify-center gap-3 whitespace-nowrap mt-4 sm:mt-0 disabled:opacity-50"
+              >
+                {loading ? <Loader2 size={16} className="animate-spin" /> : <>Subscribe <span>›</span></>}
               </button>
-            </div>
+              
+              {/* Message Toast inside footer */}
+              {message.text && (
+                <div className={`absolute -bottom-8 left-0 text-xs font-medium ${message.type === 'success' ? 'text-green-500' : 'text-red-500'}`}>
+                  {message.text}
+                </div>
+              )}
+            </form>
           </div>
 
           {/* Main Links Section */}
@@ -84,14 +132,22 @@ export default function Footer() {
                 Navigation
               </h3>
               <ul className="flex flex-col gap-4">
-                {["Home", "Services", "About Srishti", "Her Journey", "Certifications", "Blogs", "Book Appointment"].map((item) => (
-                  <li key={item}>
+                {[
+                  { name: "Home", href: "/" },
+                  { name: "Services", href: "/services" },
+                  { name: "About Srishti", href: "/about" },
+                  { name: "Her Journey", href: "/about" },
+                  { name: "Certifications", href: "/about" },
+                  { name: "Blogs", href: "/blog" },
+                  { name: "Book Appointment", href: "/book" }
+                ].map((item) => (
+                  <li key={item.name}>
                     <Link
-                      href="#"
+                      href={item.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group"
                     >
                       <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
-                      {item}
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -105,21 +161,21 @@ export default function Footer() {
               </h3>
               <ul className="flex flex-col gap-4">
                 {[
-                  "Vegan Stem Cell IV Drip",
-                  "Anti-Ageing IV Therapy",
-                  "GFC Hair Treatment",
-                  "PRP Hair & Face",
-                  "Carbon Laser Anti-Ageing",
-                  "Body Contouring (HIFU)",
-                  "Skin Brightening IV Drip"
+                  { name: "Vegan Stem Cell IV Drip", href: "/services/vegan-stem-cell-iv-drip" },
+                  { name: "Anti-Ageing IV Therapy", href: "/services/anti-ageing-iv-therapy" },
+                  { name: "GFC Hair Treatment", href: "/services/gfc-hair-treatment" },
+                  { name: "PRP Hair & Face", href: "/services/prp-face-rejuvenation" },
+                  { name: "Carbon Laser Anti-Ageing", href: "/services/carbon-laser-anti-ageing" },
+                  { name: "Body Contouring (HIFU)", href: "/services/body-contouring-hifu" },
+                  { name: "Skin Brightening IV Drip", href: "/services/skin-brightening-iv-drip" }
                 ].map((item) => (
-                  <li key={item}>
+                  <li key={item.name}>
                     <Link
-                      href="#"
+                      href={item.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group"
                     >
                       <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />
-                      {item}
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -173,9 +229,9 @@ export default function Footer() {
               &copy; 2026 Skins By Srishti. All rights reserved.
             </p>
             <div className="order-1 md:order-2 flex flex-wrap justify-center gap-x-8 gap-y-4">
-              <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
-              <Link href="#" className="hover:text-primary transition-colors">Terms of Use</Link>
-              <Link href="#" className="hover:text-primary transition-colors">Refund Policy</Link>
+              <Link href="/pages/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link href="/pages/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
+              <Link href="/pages/refund-policy" className="hover:text-primary transition-colors">Refund Policy</Link>
             </div>
             <p className="order-3 flex items-center gap-2">
               Made with <span className="text-destructive text-sm">♥</span> in India

@@ -101,67 +101,68 @@ export default function Hero() {
         ref={containerRef}
         className="relative h-[100vh] w-full flex flex-col pt-[100px] overflow-hidden bg-background"
       >
-      {/* Canvas Video Background */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {/* Dark overlay to make text pop in both dark/light modes */}
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
-
-      {/* Hero Copy */}
-      <div
-        ref={textRef}
-        className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 pb-20 md:pb-24 pointer-events-none"
-      >
-        <div className="pointer-events-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
-            className="text-[9px] md:text-[10px] tracking-[0.3em] text-white/80 font-semibold uppercase mb-4"
-          >
-            Nurse-Led Aesthetic Clinic · Milton Keynes
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-            className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-8 md:mb-10"
-          >
-            Beauty,<br />Refined.
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.3 }}
-          >
-            <Link
-              href="/services"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-white hover:text-black"
-              )}
-            >
-              EXPLORE SERVICES
-            </Link>
-          </motion.div>
+        {/* Canvas Video Background (Starts below Navbar) */}
+        {/*       <div className="absolute inset-0 z-0 overflow-hidden"> */}
+        <div className="absolute top-[80px] md:top-[110px] inset-x-0 bottom-0 z-0 overflow-hidden">
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/* Dark overlay to make text pop in both dark/light modes */}
+          <div className="absolute inset-0 bg-black/40" />
         </div>
-      </div>
 
-      {/* Scroll Chevron */}
-      <motion.div
-        ref={chevronRef}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-12 md:bottom-16 left-1/2 -translate-x-1/2 z-10 text-white/50 flex flex-col items-center pointer-events-none"
-      >
-        <ChevronDown size={22} className="animate-bounce" />
-      </motion.div>
-    </div>
+        {/* Hero Copy */}
+        <div
+          ref={textRef}
+          className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 pb-20 md:pb-24 pointer-events-none"
+        >
+          <div className="pointer-events-auto">
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
+              className="text-[9px] md:text-[10px] tracking-[0.3em] text-white/80 font-semibold uppercase mb-4"
+            >
+              Nurse-Led Aesthetic Clinic · Milton Keynes
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
+              className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-8 md:mb-10"
+            >
+              Beauty,<br />Refined.
+            </motion.h1>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 1.3 }}
+            >
+              <Link
+                href="/services"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-white hover:text-black"
+                )}
+              >
+                EXPLORE SERVICES
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Scroll Chevron */}
+        <motion.div
+          ref={chevronRef}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 2 }}
+          className="absolute bottom-12 md:bottom-16 left-1/2 -translate-x-1/2 z-10 text-white/50 flex flex-col items-center pointer-events-none"
+        >
+          <ChevronDown size={22} className="animate-bounce" />
+        </motion.div>
+      </div>
     </div>
   );
 }

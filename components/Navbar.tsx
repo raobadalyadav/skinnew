@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="absolute top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-16 py-6 md:py-8 text-foreground">
+      <nav className="absolute top-0 left-0 w-full h-[80px] md:h-[110px] z-50 bg-background flex items-center justify-between px-6 md:px-16 py-4 md:py-6 text-foreground">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, y: -24 }}
@@ -34,9 +34,15 @@ export default function Navbar() {
           className="flex flex-col items-center cursor-pointer"
         >
           <Link href={"/"}>
-            <Image src="/logo.png" alt="logo" width={200} height={200} />
+            <Image 
+              src="/logo.png" 
+              alt="Shrishti's Aesthetics Logo" 
+              width={400} 
+              height={400} 
+              className="w-auto h-[40px] md:h-[50px] lg:h-[60px] object-contain transition-transform duration-300 hover:scale-105"
+              priority
+            />
           </Link>
-
         </motion.div>
 
         {/* Centre Nav (Desktop) */}
@@ -50,7 +56,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`text-[11px] font-bold tracking-[0.18em] text-foreground no-underline whitespace-nowrap transition-opacity hover:opacity-100 ${i === 0 ? "border-b border-foreground pb-0.5 opacity-100" : "opacity-85"}`}
+              className={`text-[10px] lg:text-[11px] font-bold tracking-[0.2em] no-underline whitespace-nowrap transition-all duration-300 hover:text-primary hover:opacity-100 ${i === 0 ? "text-primary opacity-100" : "text-foreground opacity-80"}`}
             >
               {link.name}
             </Link>
@@ -65,7 +71,7 @@ export default function Navbar() {
           className="flex items-center gap-3 md:gap-5"
         >
           {/* BOOK NOW visible on ALL devices */}
-          <Button className="rounded-full text-[9px] md:text-[11px] font-bold tracking-[0.18em] px-4 md:px-6 py-2 md:py-2.5 h-auto transition-transform hover:scale-105">
+          <Button className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-5 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]">
             BOOK NOW
           </Button>
 
@@ -90,15 +96,15 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9999] bg-background flex flex-col items-center justify-center text-foreground"
+            className="fixed inset-0 z-[9999] bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center text-foreground"
           >
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 md:top-8 md:right-16 text-foreground/70 hover:text-foreground bg-transparent border-none"
+              className="absolute top-6 right-6 md:top-8 md:right-16 text-foreground/70 hover:text-primary hover:rotate-90 transition-all duration-300 bg-transparent border-none"
             >
               <X size={32} strokeWidth={1.5} />
             </button>
@@ -109,12 +115,12 @@ export default function Navbar() {
                   key={link.name}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * i + 0.2, duration: 0.4 }}
+                  transition={{ delay: 0.1 * i + 0.1, duration: 0.5, ease: "easeOut" }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="font-serif text-2xl tracking-widest text-center"
+                    className="font-serif text-4xl md:text-5xl tracking-widest text-center hover:text-primary transition-colors block"
                   >
                     {link.name}
                   </Link>

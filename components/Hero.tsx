@@ -4,77 +4,164 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Hero() {
-  const bgRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const chevronRef = useRef<HTMLDivElement>(null);
 
+  const frameCount = 240; // 240 frames extracted via FFmpeg
+
   useEffect(() => {
-    if (bgRef.current) {
-      gsap.fromTo(bgRef.current, { scale: 1.08 }, { scale: 1, duration: 3, ease: "power3.out" });
+    if (typeof window === "undefined" || !canvasRef.current || !containerRef.current) return;
+
+    const canvas = canvasRef.current;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    // Native resolution of the extracted frames
+    canvas.width = 1280;
+    canvas.height = 720;
+
+    const images: HTMLImageElement[] = [];
+    const state = { frame: 0 };
+
+    // Helper to format frame numbers like frame_0001.jpg
+    const currentFrame = (index: number) =>
+      `/hero-frames/frame_${(index + 1).toString().padStart(4, "0")}.jpg`;
+
+    // Preload images
+    for (let i = 0; i < frameCount; i++) {
+      const img = new Image();
+      img.src = currentFrame(i);
+      images.push(img);
     }
-    if (chevronRef.current) {
-      gsap.to(chevronRef.current, { y: 8, duration: 1.2, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+    const render = () => {
+      if (images[state.frame] && images[state.frame].complete) {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(images[state.frame], 0, 0, canvas.width, canvas.height);
+      }
+    };
+
+    // Render first frame as soon as it loads
+    images[0].onload = render;
+
+    // Create GSAP Timeline for the scroll-bound scrub
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current, // Outer container triggers the scroll
+        start: "top top",
+        end: "+=500%",
+        scrub: 0.5,
+        pin: true, // Pin the outer container
+        pinSpacing: true,
+      },
+    });
+
+    // 1. Scrub the canvas frames
+    tl.to(state, {
+      frame: frameCount - 1,
+      snap: "frame",
+      ease: "none",
+      onUpdate: render,
+      duration: 1, // Timeline relative duration
+    }, 0);
+
+    // 2. Fade out the text & chevron slightly as you scroll down
+    if (textRef.current && chevronRef.current) {
+      tl.to(
+        [textRef.current, chevronRef.current],
+        {
+          opacity: 0,
+          y: -40,
+          ease: "power2.inOut",
+          duration: 0.3, // Fade out during the first 30% of the scroll
+        },
+        0
+      );
     }
+
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+    };
   }, []);
 
   return (
-    <div className="relative min-h-[100vh] w-full bg-background overflow-hidden flex flex-col pt-[100px]">
-      {/* Background */}
+    <div className="relative w-full overflow-hidden bg-background z-0">
+      <div
+        ref={containerRef}
+        className="relative h-[100vh] w-full flex flex-col pt-[100px] overflow-hidden bg-background"
+      >
+      {/* Canvas Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <div
-          ref={bgRef}
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2600&auto=format&fit=crop')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/50 to-background/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+        {/* Dark overlay to make text pop in both dark/light modes */}
+        <div className="absolute inset-0 bg-black/40" />
       </div>
 
       {/* Hero Copy */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 pb-20 md:pb-24">
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
-          className="text-[9px] md:text-[10px] tracking-[0.3em] text-foreground/55 font-semibold uppercase mb-4"
-        >
-          Nurse-Led Aesthetic Clinic · Milton Keynes
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-          className="font-serif text-[clamp(48px,10vw,110px)] text-foreground leading-[0.95] tracking-tight mb-8 md:mb-10"
-        >
-          Beauty,<br />Refined.
-        </motion.h1>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.3 }}
-        >
-          <Link href="#" className={cn(buttonVariants({ variant: "outline" }), "border-foreground/40 text-foreground text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-foreground hover:text-background")}>
-            EXPLORE SERVICES
-          </Link>
-        </motion.div>
+      <div
+        ref={textRef}
+        className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 pb-20 md:pb-24 pointer-events-none"
+      >
+        <div className="pointer-events-auto">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
+            className="text-[9px] md:text-[10px] tracking-[0.3em] text-white/80 font-semibold uppercase mb-4"
+          >
+            Nurse-Led Aesthetic Clinic · Milton Keynes
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
+            className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-8 md:mb-10"
+          >
+            Beauty,<br />Refined.
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.3 }}
+          >
+            <Link
+              href="/services"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-white hover:text-black"
+              )}
+            >
+              EXPLORE SERVICES
+            </Link>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll Chevron */}
-      <div
+      <motion.div
         ref={chevronRef}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-foreground/35 flex flex-col items-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 2 }}
+        className="absolute bottom-12 md:bottom-16 left-1/2 -translate-x-1/2 z-10 text-white/50 flex flex-col items-center pointer-events-none"
       >
-        <ChevronDown size={22} />
-      </div>
+        <ChevronDown size={22} className="animate-bounce" />
+      </motion.div>
+    </div>
     </div>
   );
 }

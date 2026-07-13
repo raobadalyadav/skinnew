@@ -6,7 +6,7 @@ import { Heart, ShoppingBag, Menu, X, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-
+import Image from "next/image";
 const navLinks = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
@@ -33,12 +33,10 @@ export default function Navbar() {
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="flex flex-col items-center cursor-pointer"
         >
-          <span className="text-base md:text-lg tracking-[0.25em] font-semibold border-b border-foreground pb-1">
-            SHRISHTI&apos;S
-          </span>
-          <span className="text-[8px] md:text-[10px] tracking-[0.4em] mt-1.5 font-light opacity-80">
-            AESTHETICS
-          </span>
+          <Link href={"/"}>
+            <Image src="/logo.png" alt="logo" width={200} height={200} />
+          </Link>
+
         </motion.div>
 
         {/* Centre Nav (Desktop) */}

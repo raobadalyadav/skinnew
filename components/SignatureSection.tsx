@@ -3,8 +3,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,15 +27,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "iv-therapy": "IV Therapy",
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "face": "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300",
-  "skin": "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
-  "hair": "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
-  "body": "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
-  "iv-therapy": "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
-};
-
-// ─── GSAP photo layout data (desktop + mobile positions/rotations) ───────
+// ─── GSAP scattered photo layout positions ──────────────────────────────────
 const PHOTO_LAYOUTS = [
   {
     initTop: "25%", initLeft: "15%", initWidth: "22%", initRot: -4, zIndex: 11,
@@ -79,33 +71,19 @@ const PHOTO_LAYOUTS = [
   },
 ];
 
-// ─── Framer Motion zigzag grid variants ──────────────────────────────────
-const gridVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.16 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 48, scale: 0.95 },
-  show: {
-    opacity: 1, y: 0, scale: 1,
-    transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-// ─────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
 export default function SignatureSection() {
   const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   // GSAP refs
   const containerRef = useRef<HTMLElement>(null);
   const sigTextRef = useRef<HTMLSpanElement>(null);
   const natTextRef = useRef<HTMLSpanElement>(null);
   const proofTextRef = useRef<HTMLHeadingElement>(null);
-  const photoRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const photoRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  // ── Fetch signature services ──────────────────────────────────────────
+  // ── Fetch signature services ─────────────────────────────────────────────
   useEffect(() => {
     async function fetchSignature() {
       try {
@@ -121,20 +99,20 @@ export default function SignatureSection() {
     fetchSignature();
   }, []);
 
-  // ── GSAP pinned scroll animation (runs after images are available) ───
+  // ── GSAP pinned scroll animation ────────────────────────────────────────
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // ── MOBILE ────────────────────────────────────────────────────────
+      // MOBILE
       mm.add("(max-width: 767px)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top top",
-            end: "+=200%",
+            end: "+=400%", // Longer scroll for sequence
             scrub: 1,
             pin: true,
           },
@@ -143,37 +121,34 @@ export default function SignatureSection() {
         gsap.set(natTextRef.current, { opacity: 0, scale: 0.9, y: 30 });
         gsap.set(proofTextRef.current, { opacity: 0, y: 50 });
 
+        // Hide all cards initially below the screen
         PHOTO_LAYOUTS.forEach((p, i) => {
-          gsap.set(photoRefs.current[i], {
-            top: p.mInitTop,
-            left: p.mInitLeft,
-            width: p.mInitWidth,
+          gsap.set(photoRefs.current[i], { 
+            top: "150%", 
+            left: p.mInitLeft, 
+            width: p.mMidWidth,
+            rotation: 0 
           });
         });
 
         tl.to(sigTextRef.current, { opacity: 0, scale: 1.1, duration: 1 }, 0);
         tl.to(natTextRef.current, { opacity: 1, scale: 1, y: 0, duration: 1 }, 0);
 
+        // Sequentially slide in cards
         PHOTO_LAYOUTS.forEach((p, i) => {
           tl.to(photoRefs.current[i], {
-            top: p.mMidTop, left: p.mMidLeft, width: p.mMidWidth,
-            rotation: p.midRot, duration: 1, ease: "power1.inOut",
-          }, 0);
+            top: p.mMidTop,
+            left: p.mMidLeft,
+            rotation: p.midRot,
+            duration: 1.5,
+            ease: "back.out(1.2)",
+          }, i * 1.5 + 0.5); // Stagger their entrance
         });
 
-        tl.to({}, { duration: 0.5 }, 1);
-        tl.to(natTextRef.current, { opacity: 0, scale: 1.1, duration: 1 }, 1.5);
-        tl.to(proofTextRef.current, { opacity: 1, y: 0, duration: 1 }, 1.5);
-
-        PHOTO_LAYOUTS.forEach((p, i) => {
-          tl.to(photoRefs.current[i], {
-            top: p.mFinalTop, left: p.mFinalLeft, width: p.mFinalWidth,
-            rotation: p.finalRot, duration: 1, ease: "power1.inOut",
-          }, 1.5);
-        });
+        tl.to({}, { duration: 1 }); // Padding at the end
       });
 
-      // ── DESKTOP ───────────────────────────────────────────────────────
+      // DESKTOP
       mm.add("(min-width: 768px)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -189,9 +164,7 @@ export default function SignatureSection() {
         gsap.set(proofTextRef.current, { opacity: 0, y: 50 });
 
         PHOTO_LAYOUTS.forEach((p, i) => {
-          gsap.set(photoRefs.current[i], {
-            top: p.initTop, left: p.initLeft, width: p.initWidth,
-          });
+          gsap.set(photoRefs.current[i], { top: p.initTop, left: p.initLeft, width: p.initWidth });
         });
 
         tl.to(sigTextRef.current, { opacity: 0, scale: 1.1, duration: 1 }, 0);
@@ -218,24 +191,20 @@ export default function SignatureSection() {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [services]); // re-run once services load so images are in DOM
+  }, [services]);
 
-  // ── Utility: fallback images if service has no image yet ──────────────
-  const getImage = (idx: number) => {
-    if (services[idx]?.image) return services[idx].image;
-    return null;
-  };
+  const getImage = (idx: number) => services[idx]?.image || null;
 
   return (
     <>
-      {/* ──────────────────────────────────────────────────────────────
-          PART 1 — GSAP Cinematic Pin Section (original animation)
-         ────────────────────────────────────────────────────────────── */}
+      {/* ══════════════════════════════════════════════════════════════════
+          PART 1 — GSAP Cinematic Pinned Section (original animation)
+         ══════════════════════════════════════════════════════════════════ */}
       <section
         ref={containerRef}
         className="relative w-full bg-background h-[100svh] min-h-[600px] md:h-[100vh] md:min-h-[700px] overflow-hidden"
       >
-        {/* Background ghost text */}
+        {/* Ghost background text */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
           <span
             ref={sigTextRef}
@@ -253,7 +222,7 @@ export default function SignatureSection() {
           </span>
         </div>
 
-        {/* Proof Text */}
+        {/* "The proof is in the results." text */}
         <div className="absolute inset-0 flex items-start justify-center pt-[12vh] md:pt-[15vh] z-10 pointer-events-none px-4">
           <h2
             ref={proofTextRef}
@@ -264,14 +233,18 @@ export default function SignatureSection() {
           </h2>
         </div>
 
-        {/* Scattered service photos (GSAP-controlled) */}
+        {/* Scattered service photos — GSAP controlled */}
         {PHOTO_LAYOUTS.map((layout, i) => {
           const imgSrc = getImage(i);
+          const service = services[i];
+          const href = service ? `/services/${service.slug}` : "#";
+
           return (
-            <div
+            <Link
+              href={href}
               key={i}
-              ref={(el) => { photoRefs.current[i] = el; }}
-              className="absolute aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] origin-center"
+              ref={(el) => { photoRefs.current[i] = el as HTMLAnchorElement; }}
+              className="absolute aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] origin-center group block"
               style={{
                 zIndex: layout.zIndex,
                 transform: `rotate(${layout.initRot}deg)`,
@@ -283,23 +256,30 @@ export default function SignatureSection() {
               {imgSrc ? (
                 <Image
                   src={imgSrc}
-                  alt={services[i]?.name || `Treatment ${i + 1}`}
+                  alt={service?.name || `Treatment ${i + 1}`}
                   fill
-                  className="object-cover block"
+                  className="object-cover block transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 640px) 50vw, 35vw"
                 />
               ) : (
                 <div className="w-full h-full bg-muted animate-pulse" />
               )}
-              {/* Service name label on photo */}
-              {services[i] && (
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-3">
+              
+              {/* Dark hover overlay */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 z-10" />
+
+              {/* Service name label on each photo */}
+              {service && (
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-3 z-20">
+                  <p className="text-white/60 text-[8px] uppercase tracking-[0.2em] font-bold mb-0.5">
+                    {CATEGORY_LABELS[service.category] || service.category}
+                  </p>
                   <span className="text-white text-[10px] font-bold uppercase tracking-widest leading-tight block">
-                    {services[i].name}
+                    {service.name}
                   </span>
                 </div>
               )}
-            </div>
+            </Link>
           );
         })}
       </section>

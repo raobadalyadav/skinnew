@@ -67,7 +67,7 @@ export default function TransFormation() {
 
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 md:mb-16">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
@@ -78,7 +78,7 @@ export default function TransFormation() {
                             Real People. Real Transformations.
                         </h2>
                     </motion.div>
-                    
+
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -108,7 +108,7 @@ export default function TransFormation() {
                     </div>
                 ) : (
                     /* Horizontal Scroll Container (Mobile) / Side-by-Side (Desktop) */
-                    <motion.div 
+                    <motion.div
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="show"
@@ -120,7 +120,7 @@ export default function TransFormation() {
                         {stories.map((story, idx) => {
                             const storyName = story?.name || "Patient";
                             const formattedName = storyName.replace("'s Journey", "").replace(" Journey", "") + "'S JOURNEY";
-                            
+
                             return (
                                 <React.Fragment key={story._id || idx}>
                                     {idx > 0 && (
@@ -132,7 +132,7 @@ export default function TransFormation() {
                                     )}
 
                                     <motion.div variants={itemVariants} className="snap-center shrink-0 w-[85vw] sm:w-[500px] lg:w-full lg:flex-1 bg-card rounded-md overflow-hidden flex flex-col md:flex-row h-auto md:h-[350px] xl:h-[380px] shadow-md border border-border">
-                                        
+
                                         {/* Text Content */}
                                         <div className="p-6 md:p-8 xl:p-10 md:w-[35%] flex flex-col justify-center text-left">
                                             <h4 className="text-[11px] tracking-widest font-bold uppercase text-foreground mb-3">
@@ -171,7 +171,7 @@ export function DraggableBeforeAfter({
     afterImage,
 }: DraggableBeforeAfterProps) {
     const [sliderPosition, setSliderPosition] = useState<number>(50); // percentage (0 to 100)
-    const [containerWidth, setContainerWidth] = useState<number>(500); 
+    const [containerWidth, setContainerWidth] = useState<number>(500);
     const [isDragging, setIsDragging] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -238,7 +238,7 @@ export function DraggableBeforeAfter({
                 style={{ objectPosition: 'center' }}
             />
             <div className="absolute bottom-4 right-4 bg-[#1b4332] text-emerald-400 text-[10px] tracking-widest font-mono font-medium px-4 py-1.5 rounded-full uppercase shadow-md pointer-events-none">
-                RESTORATIVE OUTCOME
+                AFTER
             </div>
 
             {/* Before Image (Clipped Overlay) */}
@@ -254,7 +254,7 @@ export function DraggableBeforeAfter({
                     referrerPolicy="no-referrer"
                 />
                 <div className="absolute bottom-4 left-4 bg-[#4a3623] text-amber-400 text-[10px] tracking-widest font-mono font-medium px-4 py-1.5 rounded-full uppercase shadow-md pointer-events-none">
-                    BEFORE TRANSFORMATION
+                    BEFORE
                 </div>
             </div>
 
@@ -265,11 +265,11 @@ export function DraggableBeforeAfter({
             >
                 {/* Thin dividing line */}
                 <div className="absolute top-0 bottom-0 w-[1px] bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)]"></div>
-                
+
                 {/* Pause icon handle */}
                 <div className="w-10 h-10 rounded-full bg-white shadow-[0_0_15px_rgba(0,0,0,0.3)] flex items-center justify-center translate-x-[0%] text-black pointer-events-auto cursor-ew-resize transition-transform hover:scale-105 active:scale-95"
-                     onMouseDown={() => setIsDragging(true)}
-                     onTouchStart={() => setIsDragging(true)}
+                    onMouseDown={() => setIsDragging(true)}
+                    onTouchStart={() => setIsDragging(true)}
                 >
                     <div className="flex space-x-1">
                         <span className="block w-[3px] h-[14px] bg-stone-500 rounded-sm"></span>

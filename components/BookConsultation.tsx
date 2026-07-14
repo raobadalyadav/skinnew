@@ -1,0 +1,294 @@
+"use client";
+
+import React, { useState, useEffect, Suspense } from "react";
+import { motion } from "framer-motion";
+import { Loader2, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+
+const DEFAULT_SERVICES = [
+  "Vegan Stem Cell IV Drip",
+  "Skin Brightening IV Drip",
+  "GFC Hair Treatment",
+  "PRP Face Rejuvenation",
+  "Carbon Facial Laser Therapy",
+  "HIFU Face & Neck",
+  "Acne Treatment",
+  "Other / Not Sure"
+];
+
+function BookConsultationInner({ defaultService }: { defaultService?: string }) {
+  const searchParams = useSearchParams();
+  const requestedService = defaultService || searchParams.get("service");
+
+  const [servicesList, setServicesList] = useState(DEFAULT_SERVICES);
+
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    serviceOfInterest: "",
+    message: "",
+  });
+  const [error, setError] = useState("");
+
+  // Auto-fill from URL
+  useEffect(() => {
+    if (requestedService) {
+      if (!DEFAULT_SERVICES.includes(requestedService)) {
+        setServicesList((prev) => [requestedService, ...prev]);
+      }
+      setFormData((prev) => ({ ...prev, serviceOfInterest: requestedService }));
+    }
+  }, [requestedService]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    if (!formData.name || !formData.email || !formData.phone || !formData.serviceOfInterest) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/consultation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", serviceOfInterest: requestedService || "", message: "" });
+      } else {
+        setError(data.message || "Something went wrong.");
+      }
+    } catch (err) {
+      setError("Network error. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative z-10">
+      
+      {/* Left Column: Text & Context */}
+      <div className="lg:col-span-5 flex flex-col justify-center">
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase font-bold text-primary mb-6"
+        >
+          <Sparkles size={12} className="fill-current" /> Begin Your Journey
+        </motion.span>
+        
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="font-serif text-4xl md:text-5xl font-bold text-foreground leading-[1.1] mb-6 tracking-tight"
+        >
+          Reserve Your<br />
+          <span className="italic text-muted-foreground">Consultation.</span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-muted-foreground text-lg leading-relaxed mb-10 font-light max-w-md"
+        >
+          Our clinical experts will carefully assess your needs and design a personalized protocol tailored precisely to your goals.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="p-6 bg-background rounded-3xl border border-border shadow-sm max-w-sm"
+        >
+          <h4 className="text-[10px] uppercase font-bold tracking-[0.2em] text-foreground mb-3">What to expect</h4>
+          <ul className="space-y-3">
+            {["In-depth skin & hair analysis", "Personalized treatment roadmap", "Transparent pricing & sessions"].map((item, i) => (
+              <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                <CheckCircle2 size={16} className="text-primary shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </div>
+
+      {/* Right Column: Premium Form */}
+      <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="bg-background rounded-[2.5rem] p-8 md:p-12 border border-border shadow-2xl relative overflow-hidden"
+        >
+          {submitted ? (
+            <div className="flex flex-col items-center justify-center text-center py-20 relative">
+              
+              {/* Firecracker (Fataka) Particles */}
+              {[...Array(20)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 1, scale: 0, x: 0, y: 0 }}
+                  animate={{ 
+                    opacity: 0, 
+                    scale: [0, 1, 0.5],
+                    x: (Math.random() - 0.5) * 300,
+                    y: (Math.random() - 0.5) * 300,
+                  }}
+                  transition={{ duration: 1.5, ease: "easeOut" }}
+                  className="absolute top-1/2 left-1/2 w-3 h-3 rounded-full"
+                  style={{
+                    backgroundColor: ['#ca8a04', '#eab308', '#fef08a', '#10b981', '#ef4444', '#3b82f6'][Math.floor(Math.random() * 6)]
+                  }}
+                />
+              ))}
+
+              <motion.div 
+                initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", bounce: 0.5, duration: 0.8 }}
+                className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 relative z-10"
+              >
+                <CheckCircle2 size={40} className="text-primary" />
+              </motion.div>
+
+              <motion.h3 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+                className="font-serif text-3xl font-bold text-foreground mb-4 relative z-10"
+              >
+                Request Received.
+              </motion.h3>
+
+              <motion.p 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+                className="text-muted-foreground max-w-sm mx-auto mb-10 relative z-10"
+              >
+                Thank you for reaching out. A member of our concierge team will contact you shortly to schedule your consultation.
+              </motion.p>
+              
+              <button 
+                onClick={() => setSubmitted(false)}
+                className="text-xs uppercase tracking-widest font-bold text-muted-foreground hover:text-foreground transition-colors relative z-10"
+              >
+                Submit Another Inquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6 relative z-10">
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="flex flex-col gap-2">
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Full Name *</label>
+                  <input 
+                    type="text" name="name" required
+                    value={formData.name} onChange={handleChange}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
+                    placeholder="Jane Doe"
+                  />
+                </div>
+                
+                <div className="flex flex-col gap-2">
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Phone Number *</label>
+                  <input 
+                    type="tel" name="phone" required
+                    value={formData.phone} onChange={handleChange}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address *</label>
+                <input 
+                  type="email" name="email" required
+                  value={formData.email} onChange={handleChange}
+                  className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
+                  placeholder="jane@example.com"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
+                <select 
+                  name="serviceOfInterest" required
+                  value={formData.serviceOfInterest} onChange={handleChange}
+                  className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
+                >
+                  <option value="" disabled>Select a treatment...</option>
+                  {servicesList.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Additional Notes (Optional)</label>
+                <textarea 
+                  name="message" rows={4}
+                  value={formData.message} onChange={handleChange}
+                  className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none resize-none"
+                  placeholder="Tell us a bit about your goals..."
+                />
+              </div>
+
+              {error && (
+                <p className="text-red-500 text-xs font-medium ml-1">{error}</p>
+              )}
+
+              <button 
+                type="submit" disabled={loading}
+                className="group w-full flex items-center justify-center gap-3 bg-black dark:bg-white hover:bg-black/90 dark:hover:bg-white/90 text-white !text-white dark:text-black dark:!text-black py-5 rounded-2xl transition-all duration-300 mt-4 disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {loading ? (
+                  <Loader2 size={18} className="animate-spin text-white !text-white dark:text-black dark:!text-black" />
+                ) : (
+                  <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-xs uppercase tracking-[0.2em]">
+                    Submit Request <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </span>
+                )}
+              </button>
+              <p className="text-center text-[10px] text-muted-foreground uppercase tracking-widest font-bold mt-2">
+                Secure & Confidential
+              </p>
+
+            </form>
+          )}
+        </motion.div>
+      </div>
+
+    </div>
+  );
+}
+
+export default function BookConsultation({ defaultService }: { defaultService?: string }) {
+  return (
+    <section id="contact" className="py-24 md:py-32 bg-muted/30 border-t border-border/40 relative overflow-hidden">
+      {/* Decorative Glow */}
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      
+      <Suspense fallback={<div className="h-[600px] w-full flex items-center justify-center"><Loader2 className="animate-spin text-primary" /></div>}>
+        <BookConsultationInner defaultService={defaultService} />
+      </Suspense>
+    </section>
+  );
+}

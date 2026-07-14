@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Clock, CalendarDays, Droplets, ArrowUpRight, Users } from "lucide-react";
 import { useParams } from "next/navigation";
+import BookConsultation from "@/components/BookConsultation";
 
 interface Service {
   _id: string;
@@ -276,7 +277,7 @@ export default function ServiceDetailPage() {
 
               <div className="mt-10 pt-8 border-t border-border/40">
                 <Link
-                  href="/#contact"
+                  href="#contact"
                   className="group w-full flex items-center justify-center gap-2 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-[0_10px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
                 >
                   <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
@@ -306,7 +307,7 @@ export default function ServiceDetailPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
             <Link
-              href="/#contact"
+              href="#contact"
               className="group flex items-center justify-center gap-2 px-10 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-2xl w-full sm:w-auto"
             >
               <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
@@ -322,6 +323,7 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+      <BookConsultation defaultService={service.name} />
     </main>
   );
 }

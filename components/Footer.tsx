@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle, Loader2 } from "lucide-react";
-import { FaFacebook, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 
 export default function Footer() {
@@ -25,7 +25,7 @@ export default function Footer() {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      
+
       if (data.success) {
         setMessage({ text: data.message, type: "success" });
         setEmail("");
@@ -73,14 +73,14 @@ export default function Footer() {
                   <MailOpen size={16} />
                 </div>
               </div>
-              <button 
+              <button
                 type="submit"
                 disabled={loading}
                 className="bg-primary text-primary-foreground font-bold uppercase tracking-widest text-[11px] px-8 py-3.5 border border-primary hover:bg-transparent hover:text-primary transition-colors flex items-center justify-center gap-3 whitespace-nowrap mt-4 sm:mt-0 disabled:opacity-50"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <>Subscribe <span>›</span></>}
               </button>
-              
+
               {/* Message Toast inside footer */}
               {message.text && (
                 <div className={`absolute -bottom-8 left-0 text-xs font-medium ${message.type === 'success' ? 'text-green-500' : 'text-red-500'}`}>
@@ -241,14 +241,14 @@ export default function Footer() {
 
         {/* Fixed floating WhatsApp button */}
         <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999]">
-          <a
-            href="https://wa.me/919773579126"
+          <Link
+            href="https://wa.me/919773579126?text=Hi Srishti! I'd like to book a consultation at Skins By Srishti. Please let me know the available slots. 🙏"
             target="_blank"
             rel="noreferrer"
             className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_40px_rgba(37,211,102,0.3)] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110"
           >
-            <MessageCircle size={28} />
-          </a>
+            <FaWhatsapp size={28} />
+          </Link>
         </div>
       </footer>
     </>

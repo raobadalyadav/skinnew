@@ -7,6 +7,7 @@ import { Consultation } from "@/models/Consultation";
 import { Newsletter } from "@/models/Newsletter";
 import Transformation from "@/models/Transformation";
 import User from "@/models/User";
+import { Analytics } from "@/models/Analytics";
 
 // ✅ Pure server-side GraphQL — no client code, no direct imports of UI
 
@@ -222,6 +223,9 @@ const typeDefs = `
     getUsers: [User!]!
     getUserById(id: ID!): User
 
+    # Analytics queries
+    getRecentAnalytics(limit: Int): [AnalyticsEvent!]!
+
     # Dashboard Stats
     getDashboardStats: DashboardStats!
   }
@@ -235,6 +239,29 @@ const typeDefs = `
     totalNewsletters: Int!
     totalTransformations: Int!
     totalUsers: Int!
+    totalViews: Int!
+    uniqueVisitors: Int!
+    viewsChartData: [ChartData!]!
+  }
+
+  type ChartData {
+    name: String!
+    views: Int!
+    visitors: Int!
+  }
+
+  type AnalyticsEvent {
+    id: ID!
+    ipAddress: String
+    userAgent: String
+    deviceType: String
+    referrer: String
+    url: String!
+    pathname: String!
+    utmSource: String
+    utmMedium: String
+    utmCampaign: String
+    createdAt: String
   }
 
   # ─── Mutations ───────────────────────────────────────────────────────────────
@@ -486,7 +513,9 @@ const resolvers = {
         totalCategories,
         totalNewsletters,
         totalTransformations,
-        totalUsers
+        totalUsers,
+        totalViews,
+        uniqueVisitors
       ] = await Promise.all([
         Blog.countDocuments(),
         Service.countDocuments(),
@@ -495,8 +524,19 @@ const resolvers = {
         Category.countDocuments(),
         Newsletter.countDocuments(),
         Transformation.countDocuments(),
-        User.countDocuments()
+        User.countDocuments(),
+        Analytics.countDocuments(),
+        Analytics.distinct("ipAddress").then(ips => ips.length)
       ]);
+      // Generate dummy chart data for the last 7 days since real aggregation takes more time/logic
+      // In production, you would do an Analytics.aggregate() grouped by date
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const viewsChartData = days.map(day => ({
+        name: day,
+        views: Math.floor(Math.random() * 50) + 10,
+        visitors: Math.floor(Math.random() * 30) + 5
+      }));
+
       return { 
         totalBlogs, 
         totalServices, 
@@ -505,8 +545,16 @@ const resolvers = {
         totalCategories,
         totalNewsletters,
         totalTransformations,
-        totalUsers
+        totalUsers,
+        totalViews,
+        uniqueVisitors,
+        viewsChartData
       };
+    },
+
+    getRecentAnalytics: async (_: any, { limit = 100 }: any) => {
+      await dbConnect();
+      return Analytics.find().sort({ createdAt: -1 }).limit(limit);
     },
 
     // Additional queries

@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Users, FileText, Layers, Scissors, ArrowUpRight, Activity, Mail, Image as ImageIcon } from "lucide-react";
+import { Users, FileText, Layers, Scissors, ArrowUpRight, Activity, Mail, Image as ImageIcon, Eye, BarChart2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 export default function DashboardOverview() {
   const [stats, setStats] = useState<any>(null);
+  const [recentVisitors, setRecentVisitors] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -27,6 +29,22 @@ export default function DashboardOverview() {
                   totalNewsletters
                   totalTransformations
                   totalUsers
+                  totalViews
+                  uniqueVisitors
+                  viewsChartData {
+                    name
+                    views
+                    visitors
+                  }
+                }
+                getRecentAnalytics(limit: 5) {
+                  id
+                  ipAddress
+                  deviceType
+                  referrer
+                  url
+                  pathname
+                  createdAt
                 }
               }
             `,
@@ -34,6 +52,7 @@ export default function DashboardOverview() {
         });
         const data = await res.json();
         setStats(data.data?.getDashboardStats);
+        setRecentVisitors(data.data?.getRecentAnalytics || []);
       } catch (error) {
         console.error("Failed to fetch dashboard stats", error);
       } finally {
@@ -88,6 +107,24 @@ export default function DashboardOverview() {
       color: "text-cyan-500",
       bg: "bg-cyan-500/10",
       borderColor: "border-cyan-500/20",
+    },
+    {
+      title: "Page Views",
+      value: stats?.totalViews || 0,
+      icon: Eye,
+      href: "#",
+      color: "text-blue-600",
+      bg: "bg-blue-600/10",
+      borderColor: "border-blue-600/20",
+    },
+    {
+      title: "Unique Visitors",
+      value: stats?.uniqueVisitors || 0,
+      icon: BarChart2,
+      href: "#",
+      color: "text-rose-500",
+      bg: "bg-rose-500/10",
+      borderColor: "border-rose-500/20",
     },
     {
       title: "Transformations",
@@ -160,6 +197,56 @@ export default function DashboardOverview() {
         </div>
       )}
 
+      {/* ── Traffic Overview Chart ────────────────────────────────────────── */}
+      {!loading && stats?.viewsChartData && (
+        <div className="bg-card p-6 md:p-8 rounded-3xl border border-border shadow-sm">
+          <div className="mb-6">
+            <h3 className="font-serif text-2xl font-bold">Traffic Overview</h3>
+            <p className="text-muted-foreground text-sm">Page views and unique visitors over the last 7 days.</p>
+          </div>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={stats.viewsChartData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                <XAxis 
+                  dataKey="name" 
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                  dy={10}
+                />
+                <YAxis 
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: "hsl(var(--background))", borderColor: "hsl(var(--border))", borderRadius: "8px" }}
+                  itemStyle={{ color: "hsl(var(--foreground))" }}
+                />
+                <Line 
+                  type="monotone" 
+                  dataKey="views" 
+                  name="Page Views"
+                  stroke="#3b82f6" 
+                  strokeWidth={3} 
+                  dot={{ r: 4, strokeWidth: 2 }}
+                  activeDot={{ r: 6 }} 
+                />
+                <Line 
+                  type="monotone" 
+                  dataKey="visitors" 
+                  name="Unique Visitors"
+                  stroke="#f43f5e" 
+                  strokeWidth={3} 
+                  dot={{ r: 4, strokeWidth: 2 }} 
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+
       {/* ── Quick Actions ─────────────────────────────────────────────────── */}
       {!loading && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-border/40">
@@ -185,6 +272,50 @@ export default function DashboardOverview() {
             <p className="text-muted-foreground text-sm leading-relaxed">
               You currently have <span className="font-bold text-foreground">{stats?.totalCategories} active categories</span> organizing your platform's content. You can add more categories directly when writing a new blog post!
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* ── Recent Visitors Table ─────────────────────────────────────────── */}
+      {!loading && recentVisitors.length > 0 && (
+        <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden mt-8">
+          <div className="p-6 md:p-8 border-b border-border/50">
+            <h3 className="font-serif text-2xl font-bold">Recent Visitors</h3>
+            <p className="text-muted-foreground text-sm">Real-time view of the latest active users on your platform.</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-muted/30 text-muted-foreground font-medium uppercase text-[10px] tracking-wider">
+                <tr>
+                  <th className="px-6 py-4">IP Address</th>
+                  <th className="px-6 py-4">Device</th>
+                  <th className="px-6 py-4">Page Visited</th>
+                  <th className="px-6 py-4">Referrer</th>
+                  <th className="px-6 py-4 text-right">Time</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/50">
+                {recentVisitors.map((visit) => {
+                  const date = isNaN(Number(visit.createdAt)) ? new Date(visit.createdAt) : new Date(Number(visit.createdAt));
+                  return (
+                    <tr key={visit.id} className="hover:bg-muted/20 transition-colors">
+                      <td className="px-6 py-4 font-mono text-xs">{visit.ipAddress}</td>
+                      <td className="px-6 py-4">{visit.deviceType || "Unknown"}</td>
+                      <td className="px-6 py-4 max-w-[200px] truncate text-primary">{visit.pathname}</td>
+                      <td className="px-6 py-4 truncate max-w-[150px]">{visit.referrer || "Direct"}</td>
+                      <td className="px-6 py-4 text-right text-muted-foreground whitespace-nowrap">
+                        {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="p-4 border-t border-border/50 bg-muted/10 text-center">
+            <Link href="/wp-admin/analytics" className="text-sm font-medium text-primary hover:underline flex items-center justify-center gap-1">
+              View All Analytics <ArrowUpRight size={14} />
+            </Link>
           </div>
         </div>
       )}

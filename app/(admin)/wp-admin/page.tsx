@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Users, FileText, Layers, Scissors, ArrowUpRight, Activity } from "lucide-react";
+import { Users, FileText, Layers, Scissors, ArrowUpRight, Activity, Mail, Image as ImageIcon } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function DashboardOverview() {
@@ -24,6 +24,9 @@ export default function DashboardOverview() {
                   totalConsultations
                   pendingConsultations
                   totalCategories
+                  totalNewsletters
+                  totalTransformations
+                  totalUsers
                 }
               }
             `,
@@ -77,18 +80,45 @@ export default function DashboardOverview() {
       bg: "bg-purple-500/10",
       borderColor: "border-purple-500/20",
     },
+    {
+      title: "Subscribers",
+      value: stats?.totalNewsletters || 0,
+      icon: Mail,
+      href: "/wp-admin/newsletters",
+      color: "text-cyan-500",
+      bg: "bg-cyan-500/10",
+      borderColor: "border-cyan-500/20",
+    },
+    {
+      title: "Transformations",
+      value: stats?.totalTransformations || 0,
+      icon: ImageIcon,
+      href: "/wp-admin/transformations",
+      color: "text-pink-500",
+      bg: "bg-pink-500/10",
+      borderColor: "border-pink-500/20",
+    },
+    {
+      title: "Staff Users",
+      value: stats?.totalUsers || 0,
+      icon: Users,
+      href: "/wp-admin/users",
+      color: "text-indigo-500",
+      bg: "bg-indigo-500/10",
+      borderColor: "border-indigo-500/20",
+    },
   ];
 
   return (
     <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
+
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <div className="flex flex-col gap-2">
         <h1 className="text-4xl md:text-5xl font-serif tracking-tight text-foreground flex items-center gap-4">
           Overview
         </h1>
         <p className="text-muted-foreground text-lg max-w-xl">
-          Welcome back to the SathiCare Administration portal. Here is a high-level overview of your platform's data.
+          Welcome back to the Skin By Srishti Administration portal. Here is a high-level overview of your platform's data.
         </p>
       </div>
 
@@ -108,7 +138,7 @@ export default function DashboardOverview() {
               transition={{ delay: idx * 0.1 }}
               key={card.title}
             >
-              <Link 
+              <Link
                 href={card.href}
                 className={`group block h-full bg-card rounded-2xl p-6 border ${card.borderColor} shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden`}
               >
@@ -146,7 +176,7 @@ export default function DashboardOverview() {
               </Link>
             </div>
           </div>
-          
+
           <div className="bg-primary/5 p-8 rounded-3xl border border-primary/10 flex flex-col justify-center">
             <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 text-primary">
               <Layers size={32} />

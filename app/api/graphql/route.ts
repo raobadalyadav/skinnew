@@ -4,6 +4,9 @@ import Blog from "@/models/Blog";
 import Category from "@/models/Category";
 import Service from "@/models/Service";
 import { Consultation } from "@/models/Consultation";
+import { Newsletter } from "@/models/Newsletter";
+import Transformation from "@/models/Transformation";
+import User from "@/models/User";
 
 // ✅ Pure server-side GraphQL — no client code, no direct imports of UI
 
@@ -38,6 +41,8 @@ const typeDefs = `
     name: String!
     email: String!
     role: String!
+    isActive: Boolean
+    createdAt: String
   }
 
   # ─── Blog ────────────────────────────────────────────────────────────────────
@@ -143,6 +148,45 @@ const typeDefs = `
     message: String
   }
 
+  # ─── Newsletter ──────────────────────────────────────────────────────────────
+  type Newsletter {
+    id: ID!
+    email: String!
+    isActive: Boolean!
+    createdAt: String
+  }
+
+  input NewsletterInput {
+    email: String!
+    isActive: Boolean
+  }
+
+  # ─── Transformation ──────────────────────────────────────────────────────────
+  type Transformation {
+    id: ID!
+    name: String!
+    title: String!
+    beforeImage: String!
+    afterImage: String!
+    createdAt: String
+  }
+
+  input TransformationInput {
+    name: String!
+    title: String!
+    beforeImage: String!
+    afterImage: String!
+  }
+
+  input UserInput {
+    name: String!
+    email: String!
+    password: String
+    role: String!
+    isActive: Boolean
+    avatar: String
+  }
+
   # ─── Queries ─────────────────────────────────────────────────────────────────
   type Query {
     # Category queries
@@ -167,6 +211,17 @@ const typeDefs = `
     getConsultations(status: String): [Consultation!]!
     getConsultationById(id: ID!): Consultation
 
+    # Newsletter queries
+    getNewsletters(isActive: Boolean): [Newsletter!]!
+
+    # Transformation queries
+    getTransformations: [Transformation!]!
+    getTransformationById(id: ID!): Transformation
+
+    # User queries
+    getUsers: [User!]!
+    getUserById(id: ID!): User
+
     # Dashboard Stats
     getDashboardStats: DashboardStats!
   }
@@ -177,6 +232,9 @@ const typeDefs = `
     totalConsultations: Int!
     pendingConsultations: Int!
     totalCategories: Int!
+    totalNewsletters: Int!
+    totalTransformations: Int!
+    totalUsers: Int!
   }
 
   # ─── Mutations ───────────────────────────────────────────────────────────────
@@ -202,6 +260,21 @@ const typeDefs = `
     createConsultation(input: ConsultationInput!): Consultation!
     updateConsultationStatus(id: ID!, status: String!): Consultation!
     deleteConsultation(id: ID!): Boolean!
+
+    # Newsletter mutations
+    createNewsletter(input: NewsletterInput!): Newsletter!
+    updateNewsletter(id: ID!, input: NewsletterInput!): Newsletter!
+    deleteNewsletter(id: ID!): Boolean!
+
+    # Transformation mutations
+    createTransformation(input: TransformationInput!): Transformation!
+    updateTransformation(id: ID!, input: TransformationInput!): Transformation!
+    deleteTransformation(id: ID!): Boolean!
+
+    # User mutations
+    createUser(input: UserInput!): User!
+    updateUser(id: ID!, input: UserInput!): User!
+    deleteUser(id: ID!): Boolean!
   }
 `;
 
@@ -266,6 +339,18 @@ const resolvers = {
   // ─── Consultation Field Resolvers ──────────────────────────────────────────
   Consultation: {
     id: (consultation: any) => consultation._id?.toString() ?? consultation.id,
+  },
+
+  Newsletter: {
+    id: (doc: any) => doc._id?.toString() ?? doc.id,
+  },
+
+  Transformation: {
+    id: (doc: any) => doc._id?.toString() ?? doc.id,
+  },
+
+  User: {
+    id: (doc: any) => doc._id?.toString() ?? doc.id,
   },
 
   // ─── Query Resolvers ───────────────────────────────────────────────────────
@@ -393,14 +478,58 @@ const resolvers = {
     // Dashboard Stats
     getDashboardStats: async () => {
       await dbConnect();
-      const [totalBlogs, totalServices, totalConsultations, pendingConsultations, totalCategories] = await Promise.all([
+      const [
+        totalBlogs, 
+        totalServices, 
+        totalConsultations, 
+        pendingConsultations, 
+        totalCategories,
+        totalNewsletters,
+        totalTransformations,
+        totalUsers
+      ] = await Promise.all([
         Blog.countDocuments(),
         Service.countDocuments(),
         Consultation.countDocuments(),
         Consultation.countDocuments({ status: "pending" }),
         Category.countDocuments(),
+        Newsletter.countDocuments(),
+        Transformation.countDocuments(),
+        User.countDocuments()
       ]);
-      return { totalBlogs, totalServices, totalConsultations, pendingConsultations, totalCategories };
+      return { 
+        totalBlogs, 
+        totalServices, 
+        totalConsultations, 
+        pendingConsultations, 
+        totalCategories,
+        totalNewsletters,
+        totalTransformations,
+        totalUsers
+      };
+    },
+
+    // Additional queries
+    getNewsletters: async (_: any, { isActive }: any) => {
+      await dbConnect();
+      const filter = isActive !== undefined ? { isActive } : {};
+      return Newsletter.find(filter).sort({ createdAt: -1 });
+    },
+    getTransformations: async () => {
+      await dbConnect();
+      return Transformation.find().sort({ createdAt: -1 });
+    },
+    getTransformationById: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Transformation.findById(id);
+    },
+    getUsers: async () => {
+      await dbConnect();
+      return User.find().sort({ createdAt: -1 });
+    },
+    getUserById: async (_: any, { id }: any) => {
+      await dbConnect();
+      return User.findById(id);
     },
   },
 
@@ -501,6 +630,65 @@ const resolvers = {
     deleteConsultation: async (_: any, { id }: any) => {
       await dbConnect();
       await Consultation.findByIdAndDelete(id);
+      return true;
+    },
+
+    createNewsletter: async (_: any, { input }: any) => {
+      await dbConnect();
+      const doc = new Newsletter(input);
+      await doc.save();
+      return doc;
+    },
+    updateNewsletter: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      return Newsletter.findByIdAndUpdate(id, { $set: input }, { new: true, runValidators: true });
+    },
+    deleteNewsletter: async (_: any, { id }: any) => {
+      await dbConnect();
+      await Newsletter.findByIdAndDelete(id);
+      return true;
+    },
+
+    createTransformation: async (_: any, { input }: any) => {
+      await dbConnect();
+      const doc = new Transformation(input);
+      await doc.save();
+      return doc;
+    },
+    updateTransformation: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      return Transformation.findByIdAndUpdate(id, { $set: input }, { new: true, runValidators: true });
+    },
+    deleteTransformation: async (_: any, { id }: any) => {
+      await dbConnect();
+      await Transformation.findByIdAndDelete(id);
+      return true;
+    },
+
+    createUser: async (_: any, { input }: any) => {
+      await dbConnect();
+      const doc = new User(input);
+      await doc.save();
+      return doc;
+    },
+    updateUser: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      const update: any = { ...input };
+      // If password is not provided or empty, don't update it
+      if (!update.password) {
+        delete update.password;
+      }
+      
+      const doc = await User.findById(id);
+      if (!doc) throw new Error("User not found");
+      
+      Object.assign(doc, update);
+      await doc.save(); // using save to trigger pre-save hook for password hash
+      return doc;
+    },
+    deleteUser: async (_: any, { id }: any) => {
+      await dbConnect();
+      await User.findByIdAndDelete(id);
       return true;
     },
   },

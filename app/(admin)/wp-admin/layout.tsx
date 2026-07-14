@@ -14,6 +14,9 @@ import {
   ChevronRight,
   Scissors,
   CalendarCheck,
+  Mail,
+  ImageIcon,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -23,6 +26,9 @@ const navItems = [
   { href: "/wp-admin/consultations", label: "Bookings", icon: CalendarCheck },
   { href: "/wp-admin/blogs", label: "Blogs", icon: FileText },
   { href: "/wp-admin/services", label: "Services", icon: Scissors },
+  { href: "/wp-admin/transformations", label: "Transformations", icon: ImageIcon },
+  { href: "/wp-admin/newsletters", label: "Newsletter", icon: Mail },
+  { href: "/wp-admin/users", label: "Users", icon: Users },
   { href: "/wp-admin/blog/new", label: "New Blog", icon: Plus, accent: true },
 ];
 

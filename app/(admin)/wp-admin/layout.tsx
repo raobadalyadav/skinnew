@@ -26,6 +26,7 @@ const navItems = [
   { href: "/wp-admin/consultations", label: "Bookings", icon: CalendarCheck },
   { href: "/wp-admin/blogs", label: "Blogs", icon: FileText },
   { href: "/wp-admin/services", label: "Services", icon: Scissors },
+  { href: "/wp-admin/pages", label: "Pages", icon: Layers },
   { href: "/wp-admin/transformations", label: "Transformations", icon: ImageIcon },
   { href: "/wp-admin/newsletters", label: "Newsletter", icon: Mail },
   { href: "/wp-admin/users", label: "Users", icon: Users },

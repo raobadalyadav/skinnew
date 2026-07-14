@@ -7,7 +7,7 @@ import StatsBar from "@/components/StatusBar";
 import TransFormation from "@/components/TransFormation";
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <main className="min-h-screen w-full">
       <Hero />
       <StatsBar />
       <SignatureSection />

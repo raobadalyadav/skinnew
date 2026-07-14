@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, ShoppingBag, Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -34,11 +34,11 @@ export default function Navbar() {
           className="flex flex-col items-center cursor-pointer"
         >
           <Link href={"/"}>
-            <Image 
-              src="/logo.png" 
-              alt="Shrishti's Aesthetics Logo" 
-              width={400} 
-              height={400} 
+            <Image
+              src="/logo.png"
+              alt="Shrishti's Aesthetics Logo"
+              width={400}
+              height={400}
               className="w-auto h-[40px] md:h-[50px] lg:h-[60px] object-contain transition-transform duration-300 hover:scale-105"
               priority
             />
@@ -84,8 +84,6 @@ export default function Navbar() {
             </button>
           )}
 
-          <Heart size={20} strokeWidth={1.5} className="cursor-pointer opacity-80 hover:opacity-100 hidden sm:block" />
-          <ShoppingBag size={20} strokeWidth={1.5} className="cursor-pointer opacity-80 hover:opacity-100" />
           <button onClick={() => setIsOpen(true)} className="lg:hidden text-foreground ml-2 bg-transparent border-none">
             <Menu size={24} strokeWidth={1.5} className="cursor-pointer opacity-80 hover:opacity-100" />
           </button>
@@ -139,8 +137,6 @@ export default function Navbar() {
                   {resolvedTheme === 'dark' ? <Sun size={24} strokeWidth={1.5} /> : <Moon size={24} strokeWidth={1.5} />}
                 </button>
               )}
-              <Heart size={24} strokeWidth={1.5} className="hover:text-foreground transition-colors" />
-              <ShoppingBag size={24} strokeWidth={1.5} className="hover:text-foreground transition-colors" />
             </motion.div>
           </motion.div>
         )}

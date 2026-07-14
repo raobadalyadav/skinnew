@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, MouseEvent, TouchEvent } from "react";
 import { motion, Variants } from "framer-motion";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import { ArrowRight, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { IconBlossom } from "./Icons";
 
 export interface TransformationStory {
@@ -65,35 +65,17 @@ export default function TransFormation() {
             <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-16">
 
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 md:mb-16">
+                <div className="flex flex-col items-start gap-6 mb-10 md:mb-16">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="w-full md:w-auto"
+                        className="w-full max-w-xl"
                     >
-                        <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
+                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
                             Real People. Real Transformations.
                         </h2>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="w-full md:w-auto flex justify-between md:justify-end items-center gap-6"
-                    >
-                        {/* Mobile Scroll Arrows */}
-                        <div className="flex items-center gap-2 md:hidden">
-                            <button onClick={scrollLeft} className="w-10 h-10 rounded-full border border-border hover:bg-muted flex items-center justify-center transition-colors text-foreground">
-                                <ArrowLeft size={16} />
-                            </button>
-                            <button onClick={scrollRight} className="w-10 h-10 rounded-full border border-border hover:bg-muted flex items-center justify-center transition-colors text-foreground">
-                                <ArrowRight size={16} />
-                            </button>
-                        </div>
                     </motion.div>
                 </div>
 
@@ -102,7 +84,8 @@ export default function TransFormation() {
                         Loading journeys...
                     </div>
                 ) : (
-                    /* Horizontal Scroll Container (Mobile) / Side-by-Side (Desktop) */
+                    <div className="relative group">
+                        {/* Horizontal Scroll Container (Mobile) / Side-by-Side (Desktop) */}
                     <motion.div
                         variants={containerVariants}
                         initial="hidden"
@@ -150,6 +133,21 @@ export default function TransFormation() {
                             );
                         })}
                     </motion.div>
+
+                    {/* Centered Scroll Arrows (Overlay) */}
+                    <button 
+                        onClick={scrollLeft} 
+                        className="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background flex items-center justify-center transition-all text-foreground z-30"
+                    >
+                        <ArrowLeft size={18} />
+                    </button>
+                    <button 
+                        onClick={scrollRight} 
+                        className="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background flex items-center justify-center transition-all text-foreground z-30"
+                    >
+                        <ArrowRight size={18} />
+                    </button>
+                </div>
                 )}
             </div>
         </section>
@@ -261,15 +259,17 @@ export function DraggableBeforeAfter({
                 {/* Thin dividing line */}
                 <div className="absolute top-0 bottom-0 w-[1px] bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)]"></div>
 
-                {/* Pause icon handle */}
-                <div className="w-10 h-10 rounded-full bg-white shadow-[0_0_15px_rgba(0,0,0,0.3)] flex items-center justify-center translate-x-[0%] text-black pointer-events-auto cursor-ew-resize transition-transform hover:scale-105 active:scale-95"
+                {/* Slider Handle */}
+                <div className="w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center translate-x-[0%] text-stone-700 pointer-events-auto cursor-ew-resize transition-transform hover:scale-110 active:scale-95 border border-stone-200/50"
                     onMouseDown={() => setIsDragging(true)}
                     onTouchStart={() => setIsDragging(true)}
                 >
-                    <div className="flex space-x-1">
-                        <span className="block w-[3px] h-[14px] bg-stone-500 rounded-sm"></span>
-                        <span className="block w-[3px] h-[14px] bg-stone-500 rounded-sm"></span>
+                    <ChevronLeft size={16} strokeWidth={3} className="opacity-70 -mr-1" />
+                    <div className="flex space-x-[2px] mx-1">
+                        <span className="block w-[2px] h-[14px] bg-stone-400 rounded-sm"></span>
+                        <span className="block w-[2px] h-[14px] bg-stone-400 rounded-sm"></span>
                     </div>
+                    <ChevronRight size={16} strokeWidth={3} className="opacity-70 -ml-1" />
                 </div>
             </div>
         </div>

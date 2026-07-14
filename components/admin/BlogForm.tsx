@@ -95,6 +95,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(
     initialData?.categories?.map((c: any) => c.id ?? c._id ?? c) || []
   );
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const [formData, setFormData] = useState({
     title: initialData?.title || "",
@@ -111,9 +112,25 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
     geoPosition: initialData?.geoPosition || "52.0406;-0.7594",
   });
 
-  // Fetch full category tree on mount
-  useEffect(() => {
-    fetch("/api/graphql", {
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filterCategories = (cats: Category[], query: string): Category[] => {
+    if (!query) return cats;
+    const lowerQuery = query.toLowerCase();
+    return cats.reduce((acc: Category[], cat) => {
+      const match = cat.name.toLowerCase().includes(lowerQuery);
+      const filteredChildren = cat.children ? filterCategories(cat.children, query) : [];
+      if (match || filteredChildren.length > 0) {
+        acc.push({ ...cat, children: filteredChildren });
+      }
+      return acc;
+    }, []);
+  };
+
+  const fetchCategories = async () => {
+    const r = await fetch("/api/graphql", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -128,10 +145,42 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
           }
         }`,
       }),
-    })
-      .then((r) => r.json())
-      .then((d) => setCategoryTree(d.data?.getCategoryTree || []));
+    });
+    const d = await r.json();
+    setCategoryTree(d.data?.getCategoryTree || []);
+  };
+
+  // Fetch full category tree on mount
+  useEffect(() => {
+    fetchCategories();
   }, []);
+
+  const handleAddCategory = async () => {
+    if (!newCategoryName.trim()) return;
+    setAddingCategory(true);
+    const slug = newCategoryName.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+    const mutation = `mutation { createCategory(input: { name: "${newCategoryName}", slug: "${slug}", isActive: true, order: 0 }) { id } }`;
+    try {
+      const res = await fetch("/api/graphql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: mutation }),
+      });
+      const data = await res.json();
+      if (!data.errors) {
+        const newId = data.data.createCategory.id;
+        setSelectedCategoryIds((prev) => [...prev, newId]);
+        setNewCategoryName("");
+        await fetchCategories(); // Refresh tree
+      } else {
+        alert("Error adding category.");
+      }
+    } catch {
+      alert("Failed to add category.");
+    } finally {
+      setAddingCategory(false);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -152,6 +201,33 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
     setSelectedCategoryIds((prev) =>
       prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
     );
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files?.[0]) return;
+    const file = e.target.files[0];
+    setUploadingImage(true);
+    
+    const formDataPayload = new FormData();
+    formDataPayload.append("file", file);
+    
+    try {
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formDataPayload,
+      });
+      const data = await res.json();
+      
+      if (res.ok && data.url) {
+        setFormData(prev => ({ ...prev, coverImage: data.url }));
+      } else {
+        alert(data.error || "Upload failed");
+      }
+    } catch (err) {
+      alert("Failed to upload image");
+    } finally {
+      setUploadingImage(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -178,7 +254,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
     `;
 
     const mutation = initialData
-      ? `mutation { updateBlog(id: "${initialData._id}", input: { ${baseFields} }) { id } }`
+      ? `mutation { updateBlog(id: "${initialData.id || initialData._id}", input: { ${baseFields} }) { id } }`
       : `mutation { createBlog(authorId: "${authorId}", input: { ${baseFields} }) { id } }`;
 
     try {
@@ -276,14 +352,25 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
               </select>
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug *</Label>
-              <Input required type="text" name="slug" value={formData.slug} onChange={handleChange} className="font-mono text-xs" />
+            <div className="space-y-1.5 opacity-60">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug (Auto-Generated) *</Label>
+              <Input required type="text" name="slug" value={formData.slug} disabled className="font-mono text-xs bg-muted cursor-not-allowed" />
             </div>
 
             <div className="space-y-1.5">
               <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Cover Image URL</Label>
-              <Input type="text" name="coverImage" value={formData.coverImage} onChange={handleChange} placeholder="https://res.cloudinary.com/..." />
+              <div className="flex flex-col gap-3">
+                {formData.coverImage && (
+                  <div className="relative w-full aspect-video rounded-md overflow-hidden border border-border">
+                    <img src={formData.coverImage} alt="Cover Preview" className="object-cover w-full h-full" />
+                  </div>
+                )}
+                <div className="flex items-center gap-4">
+                  <Input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} className="cursor-pointer" />
+                  {uploadingImage && <span className="text-xs text-muted-foreground whitespace-nowrap animate-pulse">Uploading...</span>}
+                </div>
+                <Input type="text" name="coverImage" value={formData.coverImage} onChange={handleChange} placeholder="Or paste image URL directly..." />
+              </div>
             </div>
           </div>
 
@@ -297,18 +384,40 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
 
             {categoryTree.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-6">
-                No categories yet.{" "}
-                <a href="/wp-admin/categories" target="_blank" className="text-primary underline underline-offset-4">Create categories first</a>.
+                No categories yet. Use the input below to create one!
               </p>
             ) : (
-              <ScrollArea className="h-64 border border-border rounded-md p-3">
-                <CategoryCheckboxTree
-                  categories={categoryTree}
-                  selected={selectedCategoryIds}
-                  onToggle={toggleCategory}
+              <div className="space-y-3">
+                <Input
+                  type="text"
+                  placeholder="Search categories..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="h-9 text-sm"
                 />
-              </ScrollArea>
+                <ScrollArea className="h-64 border border-border rounded-md p-3">
+                  <CategoryCheckboxTree
+                    categories={filterCategories(categoryTree, searchQuery)}
+                    selected={selectedCategoryIds}
+                    onToggle={toggleCategory}
+                  />
+                </ScrollArea>
+              </div>
             )}
+
+            <div className="flex items-center gap-2 pt-2 border-t border-border">
+              <Input 
+                type="text" 
+                placeholder="New Category Name..." 
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddCategory(); } }}
+                className="h-8 text-xs"
+              />
+              <Button type="button" size="sm" variant="secondary" onClick={handleAddCategory} disabled={!newCategoryName.trim() || addingCategory} className="h-8">
+                {addingCategory ? "..." : "Add"}
+              </Button>
+            </div>
           </div>
 
           <div className="flex gap-3">

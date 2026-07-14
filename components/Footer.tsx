@@ -96,7 +96,7 @@ export default function Footer() {
             {/* Column 1: Brand & Socials */}
             <div className="lg:col-span-4 flex flex-col gap-8">
               <Link href="/" className="flex items-center gap-4 group w-fit">
-                <Image src="/logo.png" alt="Logo" width={200} height={200} />
+                <Image src="/logo.png" alt="Logo" width={200} height={200} style={{ width: "auto" }} />
               </Link>
 
               <div className="space-y-4 text-sm text-muted-foreground leading-[1.8] max-w-sm">

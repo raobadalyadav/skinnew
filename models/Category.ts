@@ -82,7 +82,7 @@ const CategorySchema = new Schema<ICategory>(
 // ──────────────────────────────────────────────────────────
 // Indexes
 // ──────────────────────────────────────────────────────────
-CategorySchema.index({ slug: 1 }, { unique: true });
+// Slug index removed because it is handled in schema field definition
 CategorySchema.index({ parent: 1, order: 1 }); // Efficient sibling queries
 CategorySchema.index({ parent: 1, isActive: 1 });
 

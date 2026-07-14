@@ -153,7 +153,7 @@ BlogSchema.pre("save", async function () {
 // ──────────────────────────────────────────────────────────
 // Indexes for performance
 // ──────────────────────────────────────────────────────────
-BlogSchema.index({ slug: 1 }, { unique: true });
+// Slug index removed because it is handled in schema field definition
 BlogSchema.index({ status: 1 });
 BlogSchema.index({ author: 1 });
 BlogSchema.index({ tags: 1 });

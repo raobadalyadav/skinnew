@@ -1,190 +1,164 @@
 "use client";
 
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Edit, Trash2, Plus, Layers, FileText, MoreHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Users, FileText, Layers, Scissors, ArrowUpRight, Activity } from "lucide-react";
+import { motion } from "framer-motion";
 
-interface Blog {
-  id: string;
-  _id?: string;
-  title: string;
-  slug: string;
-  status: string;
-  createdAt: string;
-}
-
-async function fetchBlogs(): Promise<Blog[]> {
-  const res = await fetch("/api/graphql", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      query: `query { getBlogs { id title slug status createdAt } }`,
-    }),
-  });
-  const json = await res.json();
-  return json.data?.getBlogs ?? [];
-}
-
-async function deleteBlog(id: string) {
-  await fetch("/api/graphql", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      query: `mutation { deleteBlog(id: "${id}") }`,
-    }),
-  });
-}
-
-export default function AdminDashboard() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
-  const [blogs, setBlogs] = useState<Blog[]>([]);
+export default function DashboardOverview() {
+  const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
-  // Auth guard
   useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [status, router]);
+    const fetchStats = async () => {
+      try {
+        const res = await fetch("/api/graphql", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query: `
+              query {
+                getDashboardStats {
+                  totalBlogs
+                  totalServices
+                  totalConsultations
+                  pendingConsultations
+                  totalCategories
+                }
+              }
+            `,
+          }),
+        });
+        const data = await res.json();
+        setStats(data.data?.getDashboardStats);
+      } catch (error) {
+        console.error("Failed to fetch dashboard stats", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
 
-  // Fetch data on mount
-  useEffect(() => {
-    if (status === "authenticated") {
-      fetchBlogs()
-        .then(setBlogs)
-        .finally(() => setLoading(false));
-    }
-  }, [status]);
-
-  const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
-    await deleteBlog(id);
-    setBlogs((prev) => prev.filter((b) => b.id !== id));
-  };
-
-  if (status === "loading" || loading) {
-    return (
-      <div className="flex items-center justify-center h-64 text-sm text-muted-foreground font-medium">
-        Loading…
-      </div>
-    );
-  }
+  const cards = [
+    {
+      title: "Pending Bookings",
+      value: stats?.pendingConsultations || 0,
+      icon: Users,
+      href: "/wp-admin/consultations",
+      color: "text-orange-500",
+      bg: "bg-orange-500/10",
+      borderColor: "border-orange-500/20",
+    },
+    {
+      title: "Total Bookings",
+      value: stats?.totalConsultations || 0,
+      icon: Activity,
+      href: "/wp-admin/consultations",
+      color: "text-blue-500",
+      bg: "bg-blue-500/10",
+      borderColor: "border-blue-500/20",
+    },
+    {
+      title: "Services Active",
+      value: stats?.totalServices || 0,
+      icon: Scissors,
+      href: "/wp-admin/services",
+      color: "text-emerald-500",
+      bg: "bg-emerald-500/10",
+      borderColor: "border-emerald-500/20",
+    },
+    {
+      title: "Published Blogs",
+      value: stats?.totalBlogs || 0,
+      icon: FileText,
+      href: "/wp-admin/blogs",
+      color: "text-purple-500",
+      bg: "bg-purple-500/10",
+      borderColor: "border-purple-500/20",
+    },
+  ];
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-serif text-foreground tracking-tight">Blogs</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Manage and organize your content.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/wp-admin/blog/new">
-            <Button className="gap-2 shadow-sm uppercase tracking-wider font-bold text-xs h-10 px-5">
-              <Plus size={16} />
-              Create Blog
-            </Button>
-          </Link>
-        </div>
+    <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      
+      {/* ── Header ───────────────────────────────────────────────────────── */}
+      <div className="flex flex-col gap-2">
+        <h1 className="text-4xl md:text-5xl font-serif tracking-tight text-foreground flex items-center gap-4">
+          Overview
+        </h1>
+        <p className="text-muted-foreground text-lg max-w-xl">
+          Welcome back to the SathiCare Administration portal. Here is a high-level overview of your platform's data.
+        </p>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          { label: "Total Posts", value: blogs.length, icon: <FileText size={18} /> },
-          { label: "Published", value: blogs.filter((b) => b.status === "PUBLISHED").length, icon: <Layers size={18} /> },
-          { label: "Drafts", value: blogs.filter((b) => b.status === "DRAFT").length, icon: <Layers size={18} /> },
-        ].map((stat) => (
-          <div key={stat.label} className="bg-card border border-border rounded-xl p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
-            <div className="text-primary bg-primary/10 p-3 rounded-full">{stat.icon}</div>
-            <div>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{stat.label}</p>
-              <p className="text-2xl font-serif text-foreground mt-0.5">{stat.value}</p>
+      {/* ── Metric Cards ─────────────────────────────────────────────────── */}
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-40 rounded-2xl bg-card border border-border animate-pulse" />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {cards.map((card, idx) => (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              key={card.title}
+            >
+              <Link 
+                href={card.href}
+                className={`group block h-full bg-card rounded-2xl p-6 border ${card.borderColor} shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden`}
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${card.bg} ${card.color}`}>
+                    <card.icon size={24} />
+                  </div>
+                  <ArrowUpRight size={20} className="text-muted-foreground opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                </div>
+                <div>
+                  <p className="text-4xl font-serif font-bold text-foreground mb-1">{card.value}</p>
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">
+                    {card.title}
+                  </p>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      {/* ── Quick Actions ─────────────────────────────────────────────────── */}
+      {!loading && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-border/40">
+          <div className="bg-muted/30 p-8 rounded-3xl border border-border">
+            <h3 className="font-serif text-2xl mb-4">Quick Actions</h3>
+            <div className="space-y-3">
+              <Link href="/wp-admin/services/new" className="flex items-center justify-between p-4 bg-background rounded-xl border border-border hover:border-primary transition-colors group">
+                <span className="font-medium text-sm">Add New Service</span>
+                <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary" />
+              </Link>
+              <Link href="/wp-admin/blog/new" className="flex items-center justify-between p-4 bg-background rounded-xl border border-border hover:border-primary transition-colors group">
+                <span className="font-medium text-sm">Draft a New Blog Post</span>
+                <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary" />
+              </Link>
             </div>
           </div>
-        ))}
-      </div>
+          
+          <div className="bg-primary/5 p-8 rounded-3xl border border-primary/10 flex flex-col justify-center">
+            <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 text-primary">
+              <Layers size={32} />
+            </div>
+            <h3 className="font-serif text-2xl mb-2">Category Taxonomy</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              You currently have <span className="font-bold text-foreground">{stats?.totalCategories} active categories</span> organizing your platform's content. You can add more categories directly when writing a new blog post!
+            </p>
+          </div>
+        </div>
+      )}
 
-      {/* Table */}
-      <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
-        <Table>
-          <TableHeader className="bg-muted/50">
-            <TableRow>
-              <TableHead className="font-semibold">Title</TableHead>
-              <TableHead className="font-semibold hidden sm:table-cell">Status</TableHead>
-              <TableHead className="font-semibold hidden md:table-cell">Date</TableHead>
-              <TableHead className="font-semibold text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {blogs.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={4} className="h-32 text-center text-muted-foreground text-sm">
-                  No blogs yet.{" "}
-                  <Link href="/wp-admin/blog/new" className="text-primary underline font-medium underline-offset-4">
-                    Create your first post
-                  </Link>
-                </TableCell>
-              </TableRow>
-            ) : (
-              blogs.map((blog) => (
-                <TableRow key={blog.id} className="hover:bg-muted/50 transition-colors">
-                  <TableCell>
-                    <div className="font-medium text-foreground text-sm">{blog.title}</div>
-                    <div className="text-xs text-muted-foreground mt-1 font-mono tracking-tight truncate max-w-[200px] sm:max-w-none">/{blog.slug}</div>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    <Badge variant={blog.status === "PUBLISHED" ? "default" : "secondary"} className="text-[10px] uppercase tracking-wider px-2 py-0.5">
-                      {blog.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground hidden md:table-cell">
-                    {new Date(blog.createdAt).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent">
-                          <MoreHorizontal size={16} />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-40">
-                        <DropdownMenuItem onClick={() => router.push(`/wp-admin/blog/edit/${blog.id}`)} className="cursor-pointer flex items-center gap-2">
-                          <Edit size={14} className="text-muted-foreground" />
-                          <span>Edit Post</span>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDelete(blog.id, blog.title)} className="cursor-pointer text-destructive focus:text-destructive flex items-center gap-2">
-                          <Trash2 size={14} />
-                          <span>Delete Post</span>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
     </div>
   );
 }

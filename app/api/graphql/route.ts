@@ -2,6 +2,8 @@ import { createYoga, createSchema } from "graphql-yoga";
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import Category from "@/models/Category";
+import Service from "@/models/Service";
+import { Consultation } from "@/models/Consultation";
 
 // ✅ Pure server-side GraphQL — no client code, no direct imports of UI
 
@@ -73,6 +75,66 @@ const typeDefs = `
     geoPosition: String
   }
 
+  # ─── Service ────────────────────────────────────────────────────────────────
+  type Service {
+    id: ID!
+    name: String!
+    slug: String!
+    tagline: String
+    description: String
+    category: String!
+    gender: String
+    price: Float
+    priceLabel: String
+    duration: String
+    sessions: String
+    image: String
+    isSignature: Boolean
+    order: Int
+    isActive: Boolean
+    bestFor: [String]
+    createdAt: String
+    updatedAt: String
+  }
+
+  input ServiceInput {
+    name: String!
+    slug: String!
+    tagline: String
+    description: String
+    category: String!
+    gender: String
+    price: Float
+    priceLabel: String
+    duration: String
+    sessions: String
+    image: String
+    isSignature: Boolean
+    order: Int
+    isActive: Boolean
+    bestFor: [String]
+  }
+
+  # ─── Consultation ──────────────────────────────────────────────────────────
+  type Consultation {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String!
+    serviceOfInterest: String!
+    message: String
+    status: String!
+    createdAt: String
+  }
+
+  input ConsultationInput {
+    name: String!
+    email: String!
+    phone: String!
+    serviceOfInterest: String!
+    message: String
+  }
+
   # ─── Queries ─────────────────────────────────────────────────────────────────
   type Query {
     # Category queries
@@ -87,6 +149,26 @@ const typeDefs = `
     getBlogs(status: String, categoryId: ID): [Blog!]!
     getBlogBySlug(slug: String!): Blog
     getBlogById(id: ID!): Blog
+
+    # Service queries
+    getServices(category: String, isActive: Boolean): [Service!]!
+    getServiceById(id: ID!): Service
+    getServiceBySlug(slug: String!): Service
+
+    # Consultation queries
+    getConsultations(status: String): [Consultation!]!
+    getConsultationById(id: ID!): Consultation
+
+    # Dashboard Stats
+    getDashboardStats: DashboardStats!
+  }
+
+  type DashboardStats {
+    totalBlogs: Int!
+    totalServices: Int!
+    totalConsultations: Int!
+    pendingConsultations: Int!
+    totalCategories: Int!
   }
 
   # ─── Mutations ───────────────────────────────────────────────────────────────
@@ -102,6 +184,16 @@ const typeDefs = `
     updateBlog(id: ID!, input: BlogInput!): Blog!
     deleteBlog(id: ID!): Boolean!
     incrementViews(id: ID!): Blog!
+
+    # Service mutations
+    createService(input: ServiceInput!): Service!
+    updateService(id: ID!, input: ServiceInput!): Service!
+    deleteService(id: ID!): Boolean!
+
+    # Consultation mutations
+    createConsultation(input: ConsultationInput!): Consultation!
+    updateConsultationStatus(id: ID!, status: String!): Consultation!
+    deleteConsultation(id: ID!): Boolean!
   }
 `;
 
@@ -156,6 +248,16 @@ const resolvers = {
       await dbConnect();
       return Category.find({ _id: { $in: blog.categories } });
     },
+  },
+
+  // ─── Service Field Resolvers ──────────────────────────────────────────────
+  Service: {
+    id: (service: any) => service._id?.toString() ?? service.id,
+  },
+
+  // ─── Consultation Field Resolvers ──────────────────────────────────────────
+  Consultation: {
+    id: (consultation: any) => consultation._id?.toString() ?? consultation.id,
   },
 
   // ─── Query Resolvers ───────────────────────────────────────────────────────
@@ -250,6 +352,48 @@ const resolvers = {
         .populate("author", "name email")
         .populate("categories");
     },
+
+    // Service queries
+    getServices: async (_: any, { category, isActive }: any) => {
+      await dbConnect();
+      const filter: any = {};
+      if (category) filter.category = category;
+      if (isActive !== undefined) filter.isActive = isActive;
+      return Service.find(filter).sort({ order: 1, createdAt: -1 });
+    },
+    getServiceById: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Service.findById(id);
+    },
+    getServiceBySlug: async (_: any, { slug }: any) => {
+      await dbConnect();
+      return Service.findOne({ slug });
+    },
+
+    // Consultation queries
+    getConsultations: async (_: any, { status }: any) => {
+      await dbConnect();
+      const filter: any = {};
+      if (status) filter.status = status;
+      return Consultation.find(filter).sort({ createdAt: -1 });
+    },
+    getConsultationById: async (_: any, { id }: any) => {
+      await dbConnect();
+      return Consultation.findById(id);
+    },
+
+    // Dashboard Stats
+    getDashboardStats: async () => {
+      await dbConnect();
+      const [totalBlogs, totalServices, totalConsultations, pendingConsultations, totalCategories] = await Promise.all([
+        Blog.countDocuments(),
+        Service.countDocuments(),
+        Consultation.countDocuments(),
+        Consultation.countDocuments({ status: "pending" }),
+        Category.countDocuments(),
+      ]);
+      return { totalBlogs, totalServices, totalConsultations, pendingConsultations, totalCategories };
+    },
   },
 
   // ─── Mutation Resolvers ────────────────────────────────────────────────────
@@ -316,6 +460,40 @@ const resolvers = {
     incrementViews: async (_: any, { id }: any) => {
       await dbConnect();
       return Blog.findByIdAndUpdate(id, { $inc: { views: 1 } }, { new: true });
+    },
+
+    // Service mutations
+    createService: async (_: any, { input }: any) => {
+      await dbConnect();
+      const service = new Service(input);
+      await service.save();
+      return service;
+    },
+    updateService: async (_: any, { id, input }: any) => {
+      await dbConnect();
+      return Service.findByIdAndUpdate(id, { $set: input }, { new: true, runValidators: true });
+    },
+    deleteService: async (_: any, { id }: any) => {
+      await dbConnect();
+      await Service.findByIdAndDelete(id);
+      return true;
+    },
+
+    // Consultation mutations
+    createConsultation: async (_: any, { input }: any) => {
+      await dbConnect();
+      const consultation = new Consultation(input);
+      await consultation.save();
+      return consultation;
+    },
+    updateConsultationStatus: async (_: any, { id, status }: any) => {
+      await dbConnect();
+      return Consultation.findByIdAndUpdate(id, { $set: { status } }, { new: true, runValidators: true });
+    },
+    deleteConsultation: async (_: any, { id }: any) => {
+      await dbConnect();
+      await Consultation.findByIdAndDelete(id);
+      return true;
     },
   },
 };

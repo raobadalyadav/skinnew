@@ -39,6 +39,7 @@ export default function Navbar() {
               alt="Shrishti's Aesthetics Logo"
               width={400}
               height={400}
+              style={{ width: "auto" }}
               className="w-auto h-[40px] md:h-[50px] lg:h-[60px] object-contain transition-transform duration-300 hover:scale-105"
               priority
             />

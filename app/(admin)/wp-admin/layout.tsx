@@ -12,13 +12,17 @@ import {
   Menu,
   X,
   ChevronRight,
+  Scissors,
+  CalendarCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 const navItems = [
-  { href: "/wp-admin", label: "Blogs", icon: FileText },
-  { href: "/wp-admin/categories", label: "Categories", icon: Layers },
+  { href: "/wp-admin", label: "Dashboard", icon: Menu },
+  { href: "/wp-admin/consultations", label: "Bookings", icon: CalendarCheck },
+  { href: "/wp-admin/blogs", label: "Blogs", icon: FileText },
+  { href: "/wp-admin/services", label: "Services", icon: Scissors },
   { href: "/wp-admin/blog/new", label: "New Blog", icon: Plus, accent: true },
 ];
 

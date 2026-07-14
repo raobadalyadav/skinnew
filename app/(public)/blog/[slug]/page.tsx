@@ -1,19 +1,52 @@
-import dbConnect from "@/lib/db";
-import Blog from "@/models/Blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Image from "next/image";
+import { headers } from "next/headers";
 
 export const dynamic = "force-dynamic";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
+
+async function fetchBlog(slug: string) {
+  const headersList = await headers();
+  const host = headersList.get("host");
+  const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
+  
+  const res = await fetch(`${protocol}://${host}/api/graphql`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
+        query {
+          getBlogBySlug(slug: "${slug}") {
+            id
+            title
+            seoTitle
+            seoDescription
+            keywords
+            coverImage
+            geoRegion
+            geoPlacename
+            geoPosition
+            createdAt
+            content
+            author { name }
+          }
+        }
+      `,
+    }),
+    cache: "no-store",
+  });
+  const data = await res.json();
+  return data.data?.getBlogBySlug;
+}
 
 // Generate Dynamic SEO Metadata
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await dbConnect();
-  const blog = await Blog.findOne({ slug: params.slug, status: "PUBLISHED" });
+  const { slug } = await params;
+  const blog = await fetchBlog(slug);
 
   if (!blog) return { title: "Not Found" };
 
@@ -37,8 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogDetailPage({ params }: Props) {
-  await dbConnect();
-  const blog = await Blog.findOne({ slug: params.slug, status: "PUBLISHED" }).populate("author");
+  const { slug } = await params;
+  const blog = await fetchBlog(slug);
 
   if (!blog) {
     notFound();
@@ -60,7 +93,7 @@ export default async function BlogDetailPage({ params }: Props) {
           
           {blog.coverImage && (
             <div className="w-full aspect-video rounded-lg overflow-hidden mt-10 shadow-2xl relative">
-              <Image src={blog.coverImage} alt={blog.title} fill className="object-cover" />
+              <Image src={blog.coverImage} alt={blog.title} fill sizes="(max-width: 768px) 100vw, 800px" className="object-cover" />
             </div>
           )}
         </div>

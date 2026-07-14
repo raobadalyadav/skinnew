@@ -276,14 +276,14 @@ export default function ServiceDetailPage() {
               </ul>
 
               <div className="mt-10 pt-8 border-t border-border/40">
-                <Link
+                <a
                   href="#contact"
                   className="group w-full flex items-center justify-center gap-2 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-[0_10px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
                 >
                   <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
                     Book Consultation <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </span>
-                </Link>
+                </a>
                 <p className="text-center text-muted-foreground text-[10px] mt-5 uppercase tracking-[0.15em] font-medium">
                   Complimentary Assessment
                 </p>
@@ -306,14 +306,14 @@ export default function ServiceDetailPage() {
             Our experts will curate a personalized protocol for your unique skin and wellness goals.
           </p>
           <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
-            <Link
+            <a
               href="#contact"
               className="group flex items-center justify-center gap-2 px-10 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-2xl w-full sm:w-auto"
             >
               <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
                 Reserve Consultation <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </span>
-            </Link>
+            </a>
             <Link
               href="/services"
               className="group flex items-center justify-center gap-2 px-10 py-5 border border-border hover:border-foreground text-foreground font-bold text-[11px] uppercase tracking-[0.2em] rounded-full transition-all duration-300 w-full sm:w-auto hover:bg-foreground/5"

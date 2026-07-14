@@ -162,12 +162,12 @@ export default function Footer() {
               <ul className="flex flex-col gap-4">
                 {[
                   { name: "Vegan Stem Cell IV Drip", href: "/services/vegan-stem-cell-iv-drip" },
-                  { name: "Anti-Ageing IV Therapy", href: "/services/anti-ageing-iv-therapy" },
+                  { name: "Skin Brightening IV Drip", href: "/services/skin-brightening-iv-drip" },
                   { name: "GFC Hair Treatment", href: "/services/gfc-hair-treatment" },
-                  { name: "PRP Hair & Face", href: "/services/prp-face-rejuvenation" },
-                  { name: "Carbon Laser Anti-Ageing", href: "/services/carbon-laser-anti-ageing" },
-                  { name: "Body Contouring (HIFU)", href: "/services/body-contouring-hifu" },
-                  { name: "Skin Brightening IV Drip", href: "/services/skin-brightening-iv-drip" }
+                  { name: "PRP Face Rejuvenation", href: "/services/prp-face-rejuvenation" },
+                  { name: "Carbon Facial Laser Therapy", href: "/services/carbon-facial-laser-therapy" },
+                  { name: "HIFU Face & Neck", href: "/services/hifu-face-neck" },
+                  { name: "Acne Treatment", href: "/services/acne-treatment" }
                 ].map((item) => (
                   <li key={item.name}>
                     <Link

@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, MouseEvent, TouchEvent } from "react";
 import { motion, Variants } from "framer-motion";
-import Link from "next/link";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { IconBlossom } from "./Icons";
 
@@ -95,10 +94,6 @@ export default function TransFormation() {
                                 <ArrowRight size={16} />
                             </button>
                         </div>
-
-                        <Link href="#" className="inline-flex items-center justify-center px-6 py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-[10px] md:text-xs uppercase tracking-[0.2em] rounded-sm transition-colors shrink-0 shadow-sm">
-                            View All Journeys
-                        </Link>
                     </motion.div>
                 </div>
 

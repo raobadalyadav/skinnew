@@ -3,11 +3,8 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,61 +14,103 @@ export default function FounderSection() {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(imgRef.current, { opacity: 0, x: -60 }, {
-        opacity: 1, x: 0, duration: 1.1, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none none" },
-      });
-      gsap.fromTo(cardRef.current, { opacity: 0, x: 60 }, {
-        opacity: 1, x: 0, duration: 1.1, delay: 0.2, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 65%", toggleActions: "play none none none" },
-      });
+      // Elegant fade-up and slight scale for the image
+      gsap.fromTo(
+        imgRef.current,
+        { opacity: 0, y: 40, scale: 0.98 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+
+      // Smooth fade-up for the content card
+      gsap.fromTo(
+        cardRef.current,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          delay: 0.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
     }, sectionRef);
+
     return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-muted py-16 md:py-24 px-6 md:px-16 overflow-hidden"
+      className="relative w-full bg-background py-20 md:py-32 px-5 md:px-12 lg:px-20 overflow-hidden"
     >
-      <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center gap-0">
+      <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-center">
+
         {/* Photo */}
         <div
           ref={imgRef}
-          className="w-full lg:w-[42%] h-[400px] sm:h-[500px] lg:h-[660px] rounded overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.2)] shrink-0 relative"
+          className="w-full lg:w-[45%] h-[500px] lg:h-[700px] rounded-3xl overflow-hidden relative shadow-2xl z-0"
         >
           <Image
             src="/founder.png"
-            alt="Georgina Sexton Founder"
+            alt="Srishti Founder"
             fill
-            className="object-cover object-top block"
+            className="object-cover object-top"
+            sizes="(max-width: 1024px) 100vw, 45vw"
           />
         </div>
 
-        {/* Content card overlapping */}
+        {/* Content Card */}
         <div
           ref={cardRef}
-          className="w-full lg:w-[56%] -mt-10 lg:mt-0 lg:-ml-20 relative z-10"
+          className="w-full lg:w-[55%] -mt-20 lg:mt-0 lg:-ml-24 relative z-10 px-4 sm:px-10 lg:px-0"
         >
-          <div className="bg-card/95 backdrop-blur-md p-8 sm:p-12 md:p-16 shadow-[0_30px_80px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_80px_rgba(0,0,0,0.5)] rounded border border-border/50">
-            <span className="text-[9px] md:text-[10px] tracking-[0.25em] text-muted-foreground uppercase font-bold block mb-4 md:mb-5">
-              THE FOUNDER
+          <div className="bg-card/90 dark:bg-card/80 backdrop-blur-xl p-8 sm:p-12 lg:p-16 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] rounded-3xl border border-border/40">
+            <span className="text-[10px] md:text-[11px] tracking-[0.2em] text-primary uppercase font-bold block mb-4">
+              Meet The Founder
             </span>
-            <h2 className="font-serif text-[clamp(36px,4vw,58px)] text-foreground tracking-tight leading-[1.05] mb-5 md:mb-7">
-              Led by<br />Srishti.
+
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-foreground tracking-tight leading-[1.1] mb-6">
+              Led by Srishti.
             </h2>
-            <p className="text-muted-foreground text-sm md:text-[15px] leading-[1.7] mb-8 md:mb-10 max-w-[420px]">
+
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-[1.8] mb-8 max-w-xl">
               NHS medical background. Trained internationally — Russia, the US, Europe. Founded 2019. Known for natural, full-face rejuvenation and clinical precision.
             </p>
-            <div className="w-full h-[1px] bg-border mb-8 md:mb-10" />
-            <h3 className="font-serif text-[clamp(24px,2.5vw,36px)] italic text-foreground leading-[1.3] mb-10 md:mb-12">
+
+            {/* Elegant Divider */}
+            <div className="w-16 h-[2px] bg-primary/60 mb-8 rounded-full" />
+
+            <h3 className="font-serif text-2xl sm:text-3xl italic text-foreground leading-[1.4] mb-10">
               &ldquo;We genuinely care about your results.&rdquo;
             </h3>
-            <div className="flex justify-start sm:justify-end">
-              <Link href="#" className={cn(buttonVariants({ variant: "default" }), "gap-2 bg-primary text-primary-foreground px-7 md:px-9 py-3.5 md:py-4 h-auto rounded-full text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase no-underline transition-all duration-300 shadow-[0_8px_30px_rgba(45,212,191,0.35)] hover:bg-primary/90 hover:scale-105")}>
-                <Heart size={15} className="fill-current" />
-                READ HER STORY
+
+            <div className="flex justify-start">
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center w-full sm:w-auto bg-black dark:bg-white hover:bg-black/90 dark:hover:bg-white/90 px-8 py-5 h-auto rounded-full transition-all duration-300 hover:scale-105 shadow-xl"
+              >
+                <span className="text-white !text-white dark:text-black dark:!text-black text-[11px] font-bold tracking-[0.2em] uppercase">
+                  Read Her Story
+                </span>
               </Link>
             </div>
           </div>

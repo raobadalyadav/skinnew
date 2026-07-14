@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Users, Repeat, Tag } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 interface Service {
   _id: string;
@@ -21,29 +21,13 @@ interface Service {
   bestFor: string[];
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  "face": "Face",
-  "skin": "Skin",
-  "hair": "Hair",
-  "body": "Body",
-  "iv-therapy": "IV Therapy",
-};
-
-const CATEGORY_COLORS: Record<string, string> = {
-  "face": "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-  "skin": "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  "hair": "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  "body": "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  "iv-therapy": "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-};
-
 const FILTERS = [
   { key: "all", label: "All Therapies" },
   { key: "face", label: "Face" },
   { key: "skin", label: "Skin" },
   { key: "hair", label: "Hair" },
   { key: "body", label: "Body" },
-  { key: "iv-therapy", label: "IV Therapy" },
+  { key: "iv-therapy", label: "IV" },
 ];
 
 const containerVariants = {
@@ -52,8 +36,8 @@ const containerVariants = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8 } },
 };
 
 export default function ServicesPage() {
@@ -81,52 +65,48 @@ export default function ServicesPage() {
     : services.filter((s) => s.category === activeFilter);
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Page Hero */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 bg-[#f7f4ef] dark:bg-[#0a0f0e] border-b border-border/40 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/signature/SKIN.png')] bg-cover bg-center opacity-5 pointer-events-none" />
-        <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[10px] tracking-[0.3em] uppercase font-bold text-primary/80 mb-4 block"
-          >
-            Skins By Srishti
-          </motion.span>
+    <main className="min-h-screen bg-background selection:bg-primary/20 relative">
+
+      {/* ── Abstract Ambient Glow ── */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] max-w-4xl h-[60vh] bg-primary/5 rounded-[100%] blur-[120px] pointer-events-none z-0" />
+
+      {/* ── 1. Page Hero ── */}
+      <section className="relative z-10 pt-32 pb-16 md:pt-48 md:pb-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight mb-6"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="font-serif text-5xl md:text-7xl lg:text-[6rem] text-foreground leading-[1] tracking-tight mb-6"
           >
-            Our Signature<br />
-            <span className="italic font-light text-primary">Therapies</span>
+            Signature Therapies.
           </motion.h1>
+          
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+            className="text-muted-foreground text-[10px] md:text-[11px] font-bold uppercase tracking-[0.25em] max-w-2xl leading-[1.8]"
           >
-            Advanced regenerative aesthetics and wellness — rooted in science, delivered with precision.
+            Advanced regenerative aesthetics and wellness, rooted in science, delivered with absolute precision.
           </motion.p>
+
         </div>
       </section>
 
-      {/* Filter Tabs */}
-      <section className="sticky top-0 z-30 bg-background/95 backdrop-blur-md border-b border-border/40">
-        <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <div className="flex items-center gap-1 md:gap-2 overflow-x-auto py-3 hide-scrollbar">
+      {/* ── 2. Minimalist Filters ── */}
+      <section className="sticky top-[72px] md:top-[88px] z-40 bg-background/80 backdrop-blur-xl border-y border-border/30 py-4 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex items-center justify-start md:justify-center gap-4 md:gap-8 overflow-x-auto hide-scrollbar">
             {FILTERS.map((f) => (
               <button
                 key={f.key}
                 onClick={() => setActiveFilter(f.key)}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-200 ${
-                  activeFilter === f.key
-                    ? "bg-foreground text-background shadow-sm"
-                    : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
+                className={`shrink-0 text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-300 pb-1 border-b-2 ${activeFilter === f.key
+                    ? "text-foreground border-foreground"
+                    : "text-muted-foreground border-transparent hover:text-foreground"
+                  }`}
               >
                 {f.label}
               </button>
@@ -135,13 +115,17 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Service Grid */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-6 md:px-12">
+      {/* ── 3. High-Fashion Editorial Grid ── */}
+      <section className="py-20 md:py-32 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-[380px] rounded-xl bg-muted animate-pulse" />
+                <div key={i} className="flex flex-col gap-6">
+                  <div className="h-[450px] md:h-[550px] rounded-2xl bg-muted animate-pulse" />
+                  <div className="h-6 w-3/4 bg-muted animate-pulse rounded" />
+                  <div className="h-4 w-full bg-muted animate-pulse rounded" />
+                </div>
               ))}
             </div>
           ) : (
@@ -150,96 +134,93 @@ export default function ServicesPage() {
               variants={containerVariants}
               initial="hidden"
               animate="show"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20"
             >
-              {filtered.map((service) => (
-                <motion.div key={service._id} variants={cardVariants}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group block bg-card border border-border rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300"
-                  >
-                    {/* Image */}
-                    <div className="relative h-52 overflow-hidden bg-muted">
-                      {service.image ? (
-                        <Image
-                          src={service.image}
-                          alt={service.name}
-                          fill
-                          className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground text-sm">
-                          No Image
+              <AnimatePresence>
+                {filtered.map((service) => (
+                  <motion.div key={service._id} variants={cardVariants} layout>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="group flex flex-col gap-6"
+                    >
+                      {/* Editorial Image Container */}
+                      <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-muted">
+                        {service.image ? (
+                          <Image
+                            src={service.image}
+                            alt={service.name}
+                            fill
+                            className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-card text-muted-foreground gap-3">
+                            <Sparkles size={24} className="opacity-40" />
+                            <span className="text-[10px] uppercase tracking-widest font-bold">Image Pending</span>
+                          </div>
+                        )}
+
+                        {/* Subtle inner shadow for depth */}
+                        <div className="absolute inset-0 border border-black/5 dark:border-white/5 rounded-3xl pointer-events-none" />
+                      </div>
+
+                      {/* Ultra-Clean Typography Block */}
+                      <div className="flex flex-col px-2">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">
+                          {service.gender === "all" ? "For Men & Women" : service.gender === "men" ? "For Men" : "For Women"}
+                        </span>
+                        <div className="flex items-start justify-between gap-4 mb-3">
+                          <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-[1.1] tracking-tight group-hover:text-primary transition-colors duration-300">
+                            {service.name}
+                          </h2>
+                          <span className="shrink-0 font-sans text-sm font-medium text-foreground bg-muted/50 px-3 py-1 rounded-full">
+                            {service.priceLabel || "Consult"}
+                          </span>
                         </div>
-                      )}
-                      {service.isSignature && (
-                        <div className="absolute top-3 right-3 bg-primary text-primary-foreground text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-md">
-                          Signature
-                        </div>
-                      )}
-                      <div className={`absolute top-3 left-3 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full ${CATEGORY_COLORS[service.category] || ""}`}>
-                        {CATEGORY_LABELS[service.category] || service.category}
+                        <p className="text-muted-foreground text-sm md:text-[15px] leading-relaxed line-clamp-2 font-light">
+                          {service.tagline}
+                        </p>
                       </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5">
-                      <h2 className="font-serif text-lg font-semibold text-foreground mb-1 leading-tight">
-                        {service.name}
-                      </h2>
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-2">
-                        {service.tagline}
-                      </p>
-
-                      <div className="flex flex-wrap gap-3 text-[11px] text-muted-foreground mb-4">
-                        <span className="flex items-center gap-1">
-                          <Clock size={12} className="text-primary/70" /> {service.duration || "—"}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Users size={12} className="text-primary/70" />
-                          {service.gender === "all" ? "Men & Women" : service.gender === "men" ? "Men" : "Women"}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif text-base font-bold text-foreground">
-                          {service.priceLabel || "—"}
-                        </span>
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-primary group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                          Details <ArrowRight size={11} />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
+                    </Link>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </motion.div>
           )}
 
           {!loading && filtered.length === 0 && (
-            <div className="text-center py-24 text-muted-foreground font-serif italic text-xl">
-              No services in this category yet.
-            </div>
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+              className="text-center py-32 flex flex-col items-center justify-center border border-dashed border-border/60 rounded-3xl"
+            >
+              <Sparkles className="text-muted-foreground/30 w-12 h-12 mb-4" />
+              <p className="text-muted-foreground font-serif italic text-2xl">
+                No treatments found.
+              </p>
+            </motion.div>
           )}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-[#f7f4ef] dark:bg-[#0a0f0e] border-t border-border/40">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Not sure which therapy is right for you?
+      {/* ── 4. Footer CTA ── */}
+      <section className="py-24 bg-background border-t border-border/20 text-center px-6 relative overflow-hidden">
+        <div className="max-w-2xl mx-auto relative z-10">
+          <h3 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Awaits your discovery.
           </h3>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-8">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-10 max-w-lg mx-auto font-light">
             Our clinical team will design a personalised protocol based on your unique needs and goals.
           </p>
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-bold text-xs uppercase tracking-[0.2em] rounded-sm hover:bg-foreground/90 transition-colors"
-          >
-            Reserve a Consultation <ArrowRight size={14} />
-          </Link>
+          <div className="flex justify-center">
+            <Link
+              href="/#contact"
+              className="group flex items-center justify-center gap-2 px-10 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-xl"
+            >
+              <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
+                Reserve Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          </div>
         </div>
       </section>
     </main>

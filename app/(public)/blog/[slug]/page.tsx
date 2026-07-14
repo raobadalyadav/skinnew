@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
+import Link from "next/link";
+import { ArrowLeft, Clock, CalendarDays, User as UserIcon } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +34,10 @@ async function fetchBlog(slug: string) {
             geoPosition
             createdAt
             content
-            author { name }
+            author { 
+              name
+              role 
+            }
           }
         }
       `,
@@ -77,39 +82,91 @@ export default async function BlogDetailPage({ params }: Props) {
     notFound();
   }
 
-  return (
-    <main className="min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
+  // Calculate rough reading time
+  const wordCount = blog.content.replace(/<[^>]*>?/gm, '').split(/\s+/).length;
+  const readingTime = Math.ceil(wordCount / 200);
 
-      <article className="flex-1 w-full max-w-[800px] mx-auto px-6 md:px-12 py-12 md:py-20 text-foreground">
-        
-        {/* Header */}
-        <div className="mb-12">
-          <p className="text-[10px] text-primary uppercase tracking-widest font-bold mb-6 text-center">
-            {new Date(blog.createdAt).toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" })}
-          </p>
-          <h1 className="font-serif text-[clamp(40px,6vw,72px)] leading-[1.1] tracking-tight mb-8 text-center">
+  // Safe Date parsing
+  const dateVal = isNaN(Number(blog.createdAt)) ? new Date(blog.createdAt) : new Date(Number(blog.createdAt));
+  const formattedDate = dateVal.toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" });
+
+  return (
+    <main className="min-h-screen bg-background">
+      
+      {/* ── Hero Section ──────────────────────────────────────────────────────── */}
+      <section className="relative w-full h-[60vh] min-h-[400px] flex items-end">
+        {blog.coverImage ? (
+          <>
+            <Image 
+              src={blog.coverImage} 
+              alt={blog.title} 
+              fill 
+              sizes="100vw"
+              priority
+              className="object-cover" 
+            />
+            {/* Elegant gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          </>
+        ) : (
+          <div className="absolute inset-0 bg-muted/30" />
+        )}
+
+        <div className="relative z-10 w-full max-w-[900px] mx-auto px-6 md:px-12 pb-12 pt-32">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors mb-6 group">
+            <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+            Back to Journal
+          </Link>
+          
+          <h1 className="font-serif text-[clamp(40px,5vw,64px)] leading-[1.1] tracking-tight text-foreground mb-6 drop-shadow-sm">
             {blog.title}
           </h1>
-          
-          {blog.coverImage && (
-            <div className="w-full aspect-video rounded-lg overflow-hidden mt-10 shadow-2xl relative">
-              <Image src={blog.coverImage} alt={blog.title} fill sizes="(max-width: 768px) 100vw, 800px" className="object-cover" />
-            </div>
-          )}
-        </div>
 
+          <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground font-medium">
+            <div className="flex items-center gap-2">
+              <CalendarDays size={16} className="text-primary" />
+              <span>{formattedDate}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock size={16} className="text-primary" />
+              <span>{readingTime} min read</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Content Section ───────────────────────────────────────────────────── */}
+      <section className="w-full max-w-[800px] mx-auto px-6 md:px-12 py-16 md:py-24">
+        
         {/* Rich Text Content from Tiptap */}
-        <div 
-          className="prose dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:text-primary prose-img:rounded-lg"
+        <article 
+          className="prose dark:prose-invert prose-lg max-w-none 
+          prose-headings:font-serif prose-headings:font-normal prose-headings:text-foreground
+          prose-p:text-muted-foreground prose-p:leading-relaxed
+          prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+          prose-img:rounded-2xl prose-img:shadow-lg prose-img:w-full
+          prose-blockquote:border-l-primary prose-blockquote:bg-muted/30 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-foreground
+          selection:bg-primary/20"
           dangerouslySetInnerHTML={{ __html: blog.content }}
         />
 
-        <div className="mt-20 pt-10 border-t border-border flex flex-col items-center">
-          <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold mb-2">Written By</p>
-          <p className="font-serif text-xl">{blog.author?.name || "Georgina Sexton"}</p>
-        </div>
+        {/* ── Author Bio Block ──────────────────────────────────────────────────── */}
+        {blog.author && (
+          <div className="mt-24 p-8 md:p-10 rounded-3xl bg-muted/20 border border-border flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+              <UserIcon size={32} className="text-primary" />
+            </div>
+            <div>
+              <p className="text-xs text-primary uppercase tracking-widest font-bold mb-2">Written By</p>
+              <h3 className="font-serif text-3xl mb-2 text-foreground">{blog.author.name}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-xl capitalize">
+                {blog.author.role.toLowerCase()}
+              </p>
+            </div>
+          </div>
+        )}
 
-      </article>
+      </section>
 
     </main>
   );

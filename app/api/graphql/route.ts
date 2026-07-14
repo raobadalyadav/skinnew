@@ -33,6 +33,13 @@ const typeDefs = `
     order: Int
   }
 
+  type User {
+    id: ID!
+    name: String!
+    email: String!
+    role: String!
+  }
+
   # ─── Blog ────────────────────────────────────────────────────────────────────
   type Blog {
     id: ID!
@@ -44,6 +51,7 @@ const typeDefs = `
     coverImageAlt: String
     tags: [String]
     categories: [Category]   # populated with full category objects
+    author: User
     status: String!
     seoTitle: String
     seoDescription: String

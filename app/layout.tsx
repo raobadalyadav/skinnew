@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -62,8 +63,10 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
-        <script
+        <Script
+          id="schema-clinic"
           type="application/ld+json"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",

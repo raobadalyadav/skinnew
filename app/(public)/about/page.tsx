@@ -30,7 +30,7 @@ export default function AboutPage() {
 
       {/* Hero / Meet Srishti Section */}
       <section className="w-full max-w-[1400px] mx-auto px-6 md:px-16 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -38,8 +38,8 @@ export default function AboutPage() {
           className="relative"
         >
           <div className="relative w-full aspect-[4/5] max-w-md mx-auto lg:max-w-none rounded-[2rem] overflow-hidden shadow-2xl group border border-border/50">
-            <Image 
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop" 
+            <Image
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop"
               alt="Srishti - Founder"
               fill
               priority
@@ -51,7 +51,7 @@ export default function AboutPage() {
           </div>
 
           {/* Floating Badge 1 */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -68,7 +68,7 @@ export default function AboutPage() {
           </motion.div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -81,11 +81,11 @@ export default function AboutPage() {
               About Skins By Srishti
             </p>
           </motion.div>
-          
+
           <motion.h1 variants={fadeUp} className="font-serif text-[clamp(48px,6vw,88px)] leading-[1.05] mb-8 text-foreground">
             Meet Srishti
           </motion.h1>
-          
+
           <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed max-w-xl">
             <p className="text-foreground font-medium text-lg border-l-2 border-primary pl-4">
               Beauty is not viewed as a temporary enhancement — it is a reflection of holistic wellness, scientific innovation, and personalized care.
@@ -97,11 +97,13 @@ export default function AboutPage() {
               With a deep understanding of advanced cosmetology, regenerative aesthetics, skin rejuvenation, and anti-aging therapies, Srishti has built a reputation for delivering highly personalized experiences tailored to the unique needs of every client.
             </p>
           </motion.div>
-          
+
           <motion.div variants={fadeUp} className="mt-12 flex flex-col sm:flex-row gap-4">
-            <Button className="bg-foreground text-background px-8 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:scale-105 transition-all shadow-lg hover:shadow-primary/25 uppercase">
-              Book a Consultation
-            </Button>
+            <Link href="/contact">
+              <Button className="bg-foreground text-background px-8 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:scale-105 transition-all shadow-lg hover:shadow-primary/25 uppercase">
+                Book a Consultation
+              </Button>
+            </Link>
             <Button variant="outline" className="border-border text-foreground px-8 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:bg-muted transition-colors uppercase group">
               Read Her Journey
               <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -115,8 +117,8 @@ export default function AboutPage() {
         {/* Background decorative elements */}
         <div className="absolute inset-0 bg-muted -z-20" />
         <Quote className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/5 w-64 h-64 -z-10" />
-        
-        <motion.div 
+
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -138,7 +140,7 @@ export default function AboutPage() {
 
       {/* Mission Section */}
       <section className="w-full max-w-[1400px] mx-auto px-6 md:px-16 py-24 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -159,7 +161,7 @@ export default function AboutPage() {
               Inspired by founder Srishti's own journey of overcoming PCOD, metabolic challenges, and skin concerns, we believe that true transformation begins from within. Our purpose is to address not only the visible signs of aging but also the underlying factors that influence overall vitality.
             </p>
           </motion.div>
-          
+
           <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
               <ShieldCheck className="text-primary w-8 h-8" />
@@ -173,8 +175,8 @@ export default function AboutPage() {
             </div>
           </motion.div>
         </motion.div>
-        
-        <motion.div 
+
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -182,8 +184,8 @@ export default function AboutPage() {
           className="order-1 lg:order-2 relative"
         >
           <div className="w-full aspect-[4/3] overflow-hidden rounded-[2rem] bg-card relative shadow-2xl group border border-border/50">
-            <Image 
-              src="https://images.unsplash.com/photo-1614859324967-bdf3dcba108d?q=80&w=1200&auto=format&fit=crop" 
+            <Image
+              src="https://images.unsplash.com/photo-1614859324967-bdf3dcba108d?q=80&w=1200&auto=format&fit=crop"
               alt="Mission and Wellness"
               fill
               className="object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -198,7 +200,7 @@ export default function AboutPage() {
       <section className="w-full relative py-24 md:py-40">
         <div className="absolute inset-0 bg-muted/30 -z-20" />
         <div className="max-w-[1400px] mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -206,15 +208,15 @@ export default function AboutPage() {
             className="relative"
           >
             <div className="w-full aspect-square overflow-hidden rounded-[2rem] bg-card relative shadow-2xl group border border-border/50">
-              <Image 
-                src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1200&auto=format&fit=crop" 
+              <Image
+                src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1200&auto=format&fit=crop"
                 alt="Vegan Stem Cell Innovation"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            
+
             {/* Glassmorphic Feature Card */}
             <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] bg-background/90 backdrop-blur-xl border border-border shadow-2xl p-6 md:p-8 rounded-3xl z-10">
               <div className="flex items-center gap-4 mb-3">
@@ -229,7 +231,7 @@ export default function AboutPage() {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -261,7 +263,7 @@ export default function AboutPage() {
       <section className="w-full py-32 md:py-48 px-6 text-center relative overflow-hidden">
         {/* Background Accents */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-primary/5 blur-[100px] rounded-full -z-10 pointer-events-none" />
-        
+
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -279,12 +281,16 @@ export default function AboutPage() {
             Book a private consultation with Srishti. She will meticulously assess your skin and design a bespoke, science-backed protocol built entirely around you.
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
-            <Button className="w-full sm:w-auto bg-foreground text-background px-10 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:scale-105 transition-all shadow-xl hover:shadow-primary/25 uppercase">
-              Reserve Consultation
-            </Button>
-            <Button variant="outline" className="w-full sm:w-auto border-border text-foreground bg-background/50 backdrop-blur-sm px-10 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:bg-muted transition-colors uppercase">
-              Call to Book
-            </Button>
+            <Link href="/contact" className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto bg-foreground text-background px-10 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:scale-105 transition-all shadow-xl hover:shadow-primary/25 uppercase">
+                Reserve Consultation
+              </Button>
+            </Link>
+            <Link href="/contact" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto border-border text-foreground bg-background/50 backdrop-blur-sm px-10 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:bg-muted transition-colors uppercase">
+                Call to Book
+              </Button>
+            </Link>
           </motion.div>
         </motion.div>
       </section>

@@ -212,7 +212,7 @@ export default function Footer() {
 
                 <div className="pt-2">
                   <Link
-                    href="#"
+                    href="/contact"
                     className="inline-flex items-center gap-3 border border-border/60 hover:border-primary text-foreground hover:text-primary px-6 py-3.5 text-[10px] font-bold uppercase tracking-widest transition-all w-full sm:w-auto justify-between group"
                   >
                     Reserve Consultation

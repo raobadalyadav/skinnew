@@ -71,9 +71,9 @@ export default function TransFormation() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="w-full max-w-xl"
+                        className="w-full"
                     >
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
+                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight whitespace-nowrap">
                             Real People. Real Transformations.
                         </h2>
                     </motion.div>
@@ -91,7 +91,7 @@ export default function TransFormation() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true, margin: "-100px" }}
-                        className="flex items-center overflow-x-auto lg:overflow-visible lg:justify-between gap-6 lg:gap-8 pb-12 lg:pb-0 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 md:mx-0 md:px-0"
+                        className="flex items-center overflow-x-auto gap-6 lg:gap-8 pb-12 lg:pb-0 snap-x snap-mandatory hide-scrollbar scroll-smooth w-full"
                         ref={scrollRef}
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
@@ -109,7 +109,7 @@ export default function TransFormation() {
                                         </motion.div>
                                     )}
 
-                                    <motion.div variants={itemVariants} className="snap-center shrink-0 w-[85vw] sm:w-[500px] lg:w-full lg:flex-1 bg-card rounded-md overflow-hidden flex flex-col md:flex-row h-auto md:h-[350px] xl:h-[380px] shadow-md border border-border">
+                                    <motion.div variants={itemVariants} className="snap-center shrink-0 w-[90vw] sm:w-[500px] lg:w-[calc(50%-2rem)] xl:w-[700px] bg-card rounded-md overflow-hidden flex flex-col md:flex-row h-auto md:h-[350px] xl:h-[380px] shadow-md border border-border">
 
                                         {/* Text Content */}
                                         <div className="p-6 md:p-8 xl:p-10 md:w-[35%] flex flex-col justify-center text-left">

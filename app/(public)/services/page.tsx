@@ -73,7 +73,7 @@ export default function ServicesPage() {
       {/* ── 1. Page Hero ── */}
       <section className="relative z-10 pt-32 pb-16 md:pt-48 md:pb-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
-          
+
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -82,7 +82,7 @@ export default function ServicesPage() {
           >
             Signature Therapies.
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -104,8 +104,8 @@ export default function ServicesPage() {
                 key={f.key}
                 onClick={() => setActiveFilter(f.key)}
                 className={`shrink-0 text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-300 pb-1 border-b-2 ${activeFilter === f.key
-                    ? "text-foreground border-foreground"
-                    : "text-muted-foreground border-transparent hover:text-foreground"
+                  ? "text-foreground border-foreground"
+                  : "text-muted-foreground border-transparent hover:text-foreground"
                   }`}
               >
                 {f.label}

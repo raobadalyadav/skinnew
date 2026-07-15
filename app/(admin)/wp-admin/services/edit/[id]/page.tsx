@@ -22,19 +22,22 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
               id
               name
               slug
-              tagline
               description
               category
-              gender
-              price
-              priceLabel
+              suitableFor
               duration
-              sessions
               image
               isSignature
               order
               isActive
-              bestFor
+              variants { name price label }
+              benefits { category items }
+              faqs { question answer }
+              idealCandidates
+              notRecommendedFor
+              beforeTreatment
+              afterTreatment
+              treatmentProtocol { recommendedProgram frequency completeCourse combinationTreatments }
             }
           }
         `,

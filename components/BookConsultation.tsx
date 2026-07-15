@@ -37,7 +37,10 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   useEffect(() => {
     if (requestedService) {
       if (!DEFAULT_SERVICES.includes(requestedService)) {
-        setServicesList((prev) => [requestedService, ...prev]);
+        setServicesList((prev) => {
+          if (prev.includes(requestedService)) return prev;
+          return [requestedService, ...prev];
+        });
       }
       setFormData((prev) => ({ ...prev, serviceOfInterest: requestedService }));
     }

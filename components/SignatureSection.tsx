@@ -13,11 +13,11 @@ interface Service {
   _id: string;
   name: string;
   slug: string;
-  tagline: string;
+  tagline?: string;
   category: string;
-  priceLabel: string;
   duration: string;
   image: string;
+  variants?: { name: string; price: number; label?: string }[];
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -71,7 +71,7 @@ export default function SignatureSection() {
       try {
         const res = await fetch("/api/services?signature=true");
         const data = await res.json();
-        setServices(Array.isArray(data) ? data.slice(0, 5) : []);
+        setServices(Array.isArray(data.data) ? data.data.slice(0, 5) : []);
       } catch (err) {
         console.error("Failed to load signature therapies:", err);
       } finally {
@@ -171,11 +171,6 @@ export default function SignatureSection() {
                     <p className="text-[18px] sm:text-xl font-bold uppercase tracking-[0.04em] text-white leading-snug line-clamp-2 drop-shadow-md">
                       {service.name}
                     </p>
-                    {service.tagline && (
-                      <p className="mt-2 text-[12px] sm:text-[13px] text-stone-300/90 leading-snug line-clamp-2 drop-shadow-md">
-                        {service.tagline}
-                      </p>
-                    )}
                   </div>
 
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-200 group-hover:bg-primary group-hover:text-black group-hover:border-primary">

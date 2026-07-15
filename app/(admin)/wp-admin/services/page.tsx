@@ -94,7 +94,7 @@ export default function ServicesAdminPage() {
 
   return (
     <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
+
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-col gap-1.5">
@@ -103,7 +103,7 @@ export default function ServicesAdminPage() {
             Manage your clinic's treatments, prices, and categories.
           </p>
         </div>
-        <Link href="/wp-admin/services/new" className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shrink-0 bg-foreground text-background hover:bg-foreground/90 gap-2 h-10 px-5 shadow">
+        <Link href="/wp-admin/services/new" className="inline-flex items-center justify-center text-white rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shrink-0 bg-foreground text-background hover:bg-foreground/90 gap-2 h-10 px-5 shadow">
           <Plus size={16} />
           Add Service
         </Link>
@@ -113,12 +113,12 @@ export default function ServicesAdminPage() {
       <div className="flex items-center gap-4 bg-card p-2 rounded-lg border border-border shadow-sm">
         <div className="relative flex-1 max-w-sm">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <Input 
-            type="text" 
-            placeholder="Search services..." 
+          <Input
+            type="text"
+            placeholder="Search services..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 bg-transparent border-none shadow-none focus-visible:ring-0" 
+            className="pl-9 bg-transparent border-none shadow-none focus-visible:ring-0"
           />
         </div>
       </div>
@@ -169,8 +169,8 @@ export default function ServicesAdminPage() {
                       {service.category}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {service.variants && service.variants.length > 0 
-                        ? `From ₹${service.variants[0].price.toLocaleString()}` 
+                      {service.variants && service.variants.length > 0
+                        ? `From ₹${service.variants[0].price.toLocaleString()}`
                         : "Consult"}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">

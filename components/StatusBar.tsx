@@ -44,7 +44,7 @@ export default function StatsBar() {
                             variants={itemVariants}
                             className="flex w-[40vw] sm:w-[35vw] md:w-auto shrink-0 items-center gap-3 sm:gap-5 px-4 sm:px-6 md:px-8 lg:px-6 first:pl-0 border-r border-foreground/30 last:border-r-0 snap-start"
                         >
-                            <Icon className="h-10 w-10 sm:h-12 sm:w-12 text-primary shrink-0 transition-transform duration-500 hover:scale-110 hover:text-foreground" />
+                            <Icon className="h-10 w-10 sm:h-12 sm:w-12 text-[#D4AF37] shrink-0 transition-transform duration-500 hover:scale-110 hover:text-foreground" />
                             <div className="text-left">
                                 <p className="font-serif text-lg sm:text-xl md:text-2xl font-medium text-foreground leading-tight md:whitespace-nowrap">
                                     {value}

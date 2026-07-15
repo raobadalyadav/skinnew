@@ -93,14 +93,15 @@ export default function FounderSection() {
             </h2>
 
             <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-[1.8] mb-8 max-w-xl">
-              NHS medical background. Trained internationally — Russia, the US, Europe. Founded 2019. Known for natural, full-face rejuvenation and clinical precision.
+              Srishti is a USA–IAO Accredited & Certified Non-Invasive Celebrity Cosmetologist, specializing in advanced regenerative aesthetics, skin rejuvenation, and wellness therapies.
+
             </p>
 
             {/* Elegant Divider */}
             <div className="w-16 h-[2px] bg-primary/60 mb-8 rounded-full" />
 
             <h3 className="font-serif text-2xl sm:text-3xl italic text-foreground leading-[1.4] mb-10">
-              &ldquo;We genuinely care about your results.&rdquo;
+              &ldquo;Where Luxury Meets Regenerative Science.&rdquo;
             </h3>
 
             <div className="flex justify-start">

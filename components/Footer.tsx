@@ -138,6 +138,8 @@ export default function Footer() {
                   { name: "About Srishti", href: "/about" },
                   { name: "Her Journey", href: "/about" },
                   { name: "Certifications", href: "/about" },
+                  { name: "Magazines", href: "/magazines" },
+                  { name: "Clinical Science", href: "/science" },
                   { name: "Blogs", href: "/blog" },
                   { name: "Book Appointment", href: "/book" }
                 ].map((item) => (

@@ -32,6 +32,12 @@ const pressItems: PressItem[] = [
 export default function NewsSection() {
     return (
         <section className="bg-background py-10 md:py-16 border-t border-border/40 overflow-hidden">
+            <div className="max-w-6xl mx-auto px-5 md:px-12 lg:px-20 text-center mb-12">
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-foreground leading-tight font-medium mb-4">
+                    As Featured In
+                </h2>
+                <div className="w-32 h-px bg-primary/60 rounded-full" />
+            </div>
             <div
                 className="flex w-max items-center animate-marquee"
                 style={{

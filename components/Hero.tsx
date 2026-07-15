@@ -124,7 +124,7 @@ export default function Hero() {
               transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
               className="text-[9px] md:text-[10px] tracking-[0.3em] text-white/80 font-semibold uppercase mb-4"
             >
-              Nurse-Led Aesthetic Clinic · Milton Keynes
+              India’s Leading Non-Invasive Cosmetology brand
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
@@ -143,7 +143,7 @@ export default function Hero() {
                 href="/services"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all hover:bg-white hover:text-black"
+                  "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all text-black bg-white hover:bg-[#D3AD72] hover:text-white"
                 )}
               >
                 EXPLORE SERVICES

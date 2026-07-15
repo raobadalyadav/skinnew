@@ -73,8 +73,8 @@ export default function TransFormation() {
                         transition={{ duration: 0.8 }}
                         className="w-full"
                     >
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight whitespace-nowrap">
-                            Real People. Real Transformations.
+                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-[1.1] tracking-tight sm:whitespace-nowrap">
+                            Real People.<br className="sm:hidden" /> Real Transformations.
                         </h2>
                     </motion.div>
                 </div>

@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest, NextFetchEvent } from 'next/server';
 
-export function middleware(req: NextRequest, event: NextFetchEvent) {
+export function proxy(req: NextRequest, event: NextFetchEvent) {
   // Only track GET requests to actual pages
   if (req.method !== 'GET') return NextResponse.next();
-  
+
   const { pathname, searchParams } = req.nextUrl;
-  
+
   // Skip tracking for static files, API routes, and admin area
   if (
     pathname.startsWith('/_next') ||
@@ -22,7 +22,7 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   const ip = req.headers.get('x-forwarded-for') || (req as any).ip || 'Unknown';
   const userAgent = req.headers.get('user-agent') || 'Unknown';
   const referrer = req.headers.get('referer') || 'Direct';
-  
+
   const utmSource = searchParams.get('utm_source');
   const utmMedium = searchParams.get('utm_medium');
   const utmCampaign = searchParams.get('utm_campaign');

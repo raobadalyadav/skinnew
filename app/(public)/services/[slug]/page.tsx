@@ -86,6 +86,9 @@ export default function ServiceDetailPage() {
   // Expanded FAQ state
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
+  // Selected Variant state
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState<number>(0);
+
   useEffect(() => {
     if (!slug) return;
     async function fetchService() {
@@ -183,7 +186,7 @@ export default function ServiceDetailPage() {
               {/* Premium Glass Stats */}
               <div className="flex flex-wrap gap-4 mt-8">
                 {[
-                  { icon: Droplets, label: "Starting Price", value: service.variants && service.variants.length > 0 ? (service.variants[0].label ? `${service.variants[0].label} ₹${service.variants[0].price.toLocaleString()}` : `From ₹${service.variants[0].price.toLocaleString()}`) : "Consult" },
+                  { icon: Droplets, label: service.variants?.[selectedVariantIdx]?.name || "Price", value: service.variants && service.variants.length > 0 ? (service.variants[selectedVariantIdx].label ? `${service.variants[selectedVariantIdx].label} ₹${service.variants[selectedVariantIdx].price.toLocaleString()}` : `₹${service.variants[selectedVariantIdx].price.toLocaleString()}`) : "Consult" },
                   { icon: Clock, label: "Duration", value: service.duration || "—" },
                   { icon: Users, label: "Suitable For", value: service.suitableFor },
                 ].map((stat, i) => (
@@ -422,18 +425,37 @@ export default function ServiceDetailPage() {
                 <div className="bg-background dark:bg-card/60 backdrop-blur-2xl border border-border/60 rounded-[2rem] p-8 shadow-xl">
                   <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-6 flex items-center gap-3">
                     <span className="w-8 h-[1px] bg-primary"></span>
-                    Pricing & Tiers
+                    Select Variant
                   </h3>
                   <div className="space-y-4">
-                    {service.variants.map((variant, idx) => (
-                      <div key={idx} className="flex flex-col gap-1 p-4 rounded-xl bg-muted/30 border border-border/50">
-                        <div className="flex justify-between items-center">
-                          <span className="text-foreground font-bold text-sm">{variant.name}</span>
-                          <span className="font-serif text-lg text-primary font-bold">₹{variant.price.toLocaleString()}</span>
-                        </div>
-                        {variant.label && <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{variant.label}</span>}
-                      </div>
-                    ))}
+                    {service.variants.map((variant, idx) => {
+                      const isSelected = selectedVariantIdx === idx;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => setSelectedVariantIdx(idx)}
+                          className={`w-full text-left flex flex-col gap-1 p-4 rounded-xl border transition-all duration-300 ${
+                            isSelected
+                              ? "bg-primary/5 border-primary shadow-[0_4px_20px_rgba(202,163,86,0.15)] scale-[1.02]"
+                              : "bg-muted/30 border-border/50 hover:border-primary/40 hover:bg-muted/50"
+                          }`}
+                        >
+                          <div className="flex justify-between items-center w-full">
+                            <span className={`font-bold text-sm ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+                              {variant.name}
+                            </span>
+                            <span className={`font-serif text-lg font-bold ${isSelected ? 'text-primary' : 'text-muted-foreground'}`}>
+                              ₹{variant.price.toLocaleString()}
+                            </span>
+                          </div>
+                          {variant.label && (
+                            <span className={`text-[10px] uppercase tracking-widest ${isSelected ? 'text-primary/70' : 'text-muted-foreground'}`}>
+                              {variant.label}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -452,7 +474,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <BookConsultation defaultService={service.name} />
+      <BookConsultation defaultService={service.variants && service.variants.length > 0 ? `${service.name} - ${service.variants[selectedVariantIdx].name}` : service.name} />
     </main>
   );
 }

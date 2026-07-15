@@ -41,10 +41,12 @@ export default function ServicesAdminPage() {
                 id
                 name
                 category
-                price
                 isActive
                 isSignature
                 createdAt
+                variants {
+                  price
+                }
               }
             }
           `,
@@ -167,7 +169,9 @@ export default function ServicesAdminPage() {
                       {service.category}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {service.price > 0 ? `₹${service.price.toLocaleString()}` : "Custom"}
+                      {service.variants && service.variants.length > 0 
+                        ? `From ₹${service.variants[0].price.toLocaleString()}` 
+                        : "Consult"}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge variant={service.isActive ? "default" : "secondary"} className="text-[10px] uppercase tracking-wider px-2 py-0.5">

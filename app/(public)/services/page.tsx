@@ -6,19 +6,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+interface ServiceVariant {
+  name: string;
+  price: number;
+  label?: string;
+}
+
 interface Service {
   _id: string;
   name: string;
   slug: string;
-  tagline: string;
+  description: string;
   category: string;
-  gender: string;
-  priceLabel: string;
+  suitableFor: string;
   duration: string;
-  sessions: string;
   image: string;
   isSignature: boolean;
-  bestFor: string[];
+  variants: ServiceVariant[];
 }
 
 const FILTERS = [
@@ -44,13 +48,24 @@ export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const ITEMS_PER_PAGE = 9;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeFilter]);
 
   useEffect(() => {
     async function fetchServices() {
+      setLoading(true);
       try {
-        const res = await fetch("/api/services");
+        const res = await fetch(`/api/services?page=${currentPage}&limit=${ITEMS_PER_PAGE}&category=${activeFilter}`);
         const data = await res.json();
-        setServices(data);
+        setServices(data.data || []);
+        if (data.pagination) {
+          setTotalPages(data.pagination.totalPages);
+        }
       } catch (err) {
         console.error("Failed to fetch services:", err);
       } finally {
@@ -58,11 +73,9 @@ export default function ServicesPage() {
       }
     }
     fetchServices();
-  }, []);
+  }, [currentPage, activeFilter]);
 
-  const filtered = activeFilter === "all"
-    ? services
-    : services.filter((s) => s.category === activeFilter);
+  const filtered = services;
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary/20 relative">
@@ -136,7 +149,7 @@ export default function ServicesPage() {
               animate="show"
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20"
             >
-              <AnimatePresence>
+              <AnimatePresence mode="popLayout">
                 {filtered.map((service) => (
                   <motion.div key={service._id} variants={cardVariants} layout>
                     <Link
@@ -167,18 +180,18 @@ export default function ServicesPage() {
                       {/* Ultra-Clean Typography Block */}
                       <div className="flex flex-col px-2">
                         <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">
-                          {service.gender === "all" ? "For Men & Women" : service.gender === "men" ? "For Men" : "For Women"}
+                          {service.suitableFor}
                         </span>
                         <div className="flex items-start justify-between gap-4 mb-3">
                           <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-[1.1] tracking-tight group-hover:text-primary transition-colors duration-300">
                             {service.name}
                           </h2>
                           <span className="shrink-0 font-sans text-sm font-medium text-foreground bg-muted/50 px-3 py-1 rounded-full">
-                            {service.priceLabel || "Consult"}
+                            {service.variants && service.variants.length > 0 ? (service.variants[0].label ? `${service.variants[0].label} ₹${service.variants[0].price.toLocaleString()}` : `From ₹${service.variants[0].price.toLocaleString()}`) : "Consult"}
                           </span>
                         </div>
                         <p className="text-muted-foreground text-sm md:text-[15px] leading-relaxed line-clamp-2 font-light">
-                          {service.tagline}
+                          {service.description}
                         </p>
                       </div>
                     </Link>
@@ -186,6 +199,52 @@ export default function ServicesPage() {
                 ))}
               </AnimatePresence>
             </motion.div>
+          )}
+
+          {/* ── Pagination UI ── */}
+          {!loading && totalPages > 1 && (
+            <div className="flex justify-center items-center gap-4 mt-20">
+              <button
+                onClick={() => {
+                  setCurrentPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                disabled={currentPage === 1}
+                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
+              >
+                Prev
+              </button>
+              
+              <div className="flex items-center gap-1 md:gap-2">
+                {Array.from({ length: totalPages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setCurrentPage(i + 1);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm transition-all duration-300 ${
+                      currentPage === i + 1
+                        ? "bg-foreground text-background font-medium"
+                        : "hover:bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => {
+                  setCurrentPage((p) => Math.min(totalPages, p + 1));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                disabled={currentPage === totalPages}
+                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
+              >
+                Next
+              </button>
+            </div>
           )}
 
           {!loading && filtered.length === 0 && (

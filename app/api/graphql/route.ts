@@ -90,43 +90,95 @@ const typeDefs = `
   }
 
   # ─── Service ────────────────────────────────────────────────────────────────
+  type ServiceVariant {
+    name: String!
+    price: Float!
+    label: String
+  }
+
+  type ServiceBenefitCategory {
+    category: String!
+    items: [String!]!
+  }
+
+  type ServiceFAQ {
+    question: String!
+    answer: String!
+  }
+
+  type ServiceProtocol {
+    recommendedProgram: String
+    frequency: String
+    completeCourse: String
+    combinationTreatments: String
+  }
+
   type Service {
     id: ID!
     name: String!
     slug: String!
-    tagline: String
-    description: String
+    description: String!
     category: String!
-    gender: String
-    price: Float
-    priceLabel: String
-    duration: String
-    sessions: String
+    suitableFor: String!
+    duration: String!
     image: String
     isSignature: Boolean
     order: Int
     isActive: Boolean
-    bestFor: [String]
+    variants: [ServiceVariant!]!
+    benefits: [ServiceBenefitCategory!]!
+    idealCandidates: [String!]!
+    notRecommendedFor: [String!]!
+    treatmentProtocol: ServiceProtocol
+    beforeTreatment: [String!]!
+    afterTreatment: [String!]!
+    faqs: [ServiceFAQ!]!
     createdAt: String
     updatedAt: String
+  }
+
+  input ServiceVariantInput {
+    name: String!
+    price: Float!
+    label: String
+  }
+
+  input ServiceBenefitCategoryInput {
+    category: String!
+    items: [String!]!
+  }
+
+  input ServiceFAQInput {
+    question: String!
+    answer: String!
+  }
+
+  input ServiceProtocolInput {
+    recommendedProgram: String
+    frequency: String
+    completeCourse: String
+    combinationTreatments: String
   }
 
   input ServiceInput {
     name: String!
     slug: String!
-    tagline: String
-    description: String
+    description: String!
     category: String!
-    gender: String
-    price: Float
-    priceLabel: String
-    duration: String
-    sessions: String
+    suitableFor: String!
+    duration: String!
     image: String
     isSignature: Boolean
     order: Int
     isActive: Boolean
-    bestFor: [String]
+    variants: [ServiceVariantInput!]
+    benefits: [ServiceBenefitCategoryInput!]
+    idealCandidates: [String!]
+    notRecommendedFor: [String!]
+    treatmentProtocol: ServiceProtocolInput
+    beforeTreatment: [String!]
+    afterTreatment: [String!]
+    faqs: [ServiceFAQInput!]
   }
 
   # ─── Consultation ──────────────────────────────────────────────────────────

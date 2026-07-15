@@ -20,6 +20,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [gender, setGender] = useState<'her' | 'him'>('her');
 
   useEffect(() => {
     setMounted(true);
@@ -27,7 +28,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="absolute top-0 left-0 w-full h-[80px] md:h-[110px] z-50 bg-background flex items-center justify-between px-6 md:px-16 py-4 md:py-6 text-foreground">
+      <nav className="fixed top-0 left-0 w-full h-[80px] md:h-[110px] z-50 bg-background/95 backdrop-blur-md border-b border-border/40 flex items-center justify-between px-6 md:px-16 py-4 md:py-6 text-foreground">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, y: -24 }}
@@ -71,10 +72,36 @@ export default function Navbar() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
-          className="flex items-center gap-3 md:gap-5"
+          className="flex items-center gap-2 md:gap-5"
         >
+          {/* Mobile Specific Links */}
+          <div className="flex lg:hidden items-center gap-2 mr-1">
+            <div
+              onClick={() => setGender(gender === 'her' ? 'him' : 'her')}
+              className="relative flex items-center w-[68px] h-[24px] bg-muted/30 rounded-full cursor-pointer border border-border/50 p-[2px]"
+            >
+              <motion.div
+                className="absolute w-[30px] h-[18px] bg-background border border-border/50 rounded-full shadow-sm"
+                animate={{
+                  x: gender === 'him' ? 0 : 32
+                }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              />
+              <span className={`flex-1 text-center text-[8px] font-bold z-10 transition-colors ${gender === 'him' ? 'text-primary' : 'text-muted-foreground'}`}>
+                HIM
+              </span>
+              <span className={`flex-1 text-center text-[8px] font-bold z-10 transition-colors ${gender === 'her' ? 'text-primary' : 'text-muted-foreground'}`}>
+                HER
+              </span>
+            </div>
+            <div className="h-3 w-[1px] bg-border/50 mx-0.5"></div>
+            <Link href="/services" className="text-[9px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
+              SERVICES
+            </Link>
+          </div>
+
           {/* BOOK NOW visible on ALL devices */}
-          <Button className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-5 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]">
+          <Button className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-4 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]">
             BOOK NOW
           </Button>
 

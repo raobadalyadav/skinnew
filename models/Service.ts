@@ -1,24 +1,52 @@
 import mongoose, { Document, Schema } from "mongoose";
 
 export type ServiceCategory = "face" | "skin" | "hair" | "body" | "iv-therapy";
-export type ServiceGender = "men" | "women" | "all";
+export type ServiceSuitableFor = "Male & Female" | "Men Only" | "Women Only";
+
+export interface IServiceVariant {
+  name: string;
+  price: number;
+  label?: string;
+}
+
+export interface IServiceBenefitCategory {
+  category: string;
+  items: string[];
+}
+
+export interface IServiceFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface IServiceProtocol {
+  recommendedProgram?: string;
+  frequency?: string;
+  completeCourse?: string;
+  combinationTreatments?: string;
+}
 
 export interface IService extends Document {
   name: string;
   slug: string;
-  tagline: string;
-  description: string;
+  description: string;           // Overview
   category: ServiceCategory;
-  gender: ServiceGender;
-  price: number;
-  priceLabel?: string;       // e.g. "₹8,500 / Session"
-  duration: string;          // e.g. "45–60 Minutes"
-  sessions: string;          // e.g. "4–6 Sessions"
-  image: string;             // Cloudinary URL
-  isSignature: boolean;      // Top 5 featured services
+  suitableFor: ServiceSuitableFor;
+  duration: string;
+  image: string;
+  isSignature: boolean;
   order: number;
   isActive: boolean;
-  bestFor: string[];
+  variants: IServiceVariant[];
+
+  benefits: IServiceBenefitCategory[];
+  idealCandidates: string[];
+  notRecommendedFor: string[];
+  treatmentProtocol: IServiceProtocol;
+  beforeTreatment: string[];
+  afterTreatment: string[];
+  faqs: IServiceFAQ[];
+
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,12 +67,6 @@ const ServiceSchema = new Schema<IService>(
       trim: true,
       match: [/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"],
     },
-    tagline: {
-      type: String,
-      trim: true,
-      maxlength: [200, "Tagline cannot exceed 200 characters"],
-      default: "",
-    },
     description: {
       type: String,
       default: "",
@@ -54,29 +76,17 @@ const ServiceSchema = new Schema<IService>(
       enum: ["face", "skin", "hair", "body", "iv-therapy"],
       required: [true, "Category is required"],
     },
-    gender: {
+    suitableFor: {
       type: String,
-      enum: ["men", "women", "all"],
-      default: "all",
-    },
-    price: {
-      type: Number,
-      default: 0,
-    },
-    priceLabel: {
-      type: String,
-      default: "",
+      enum: ["Male & Female", "Men Only", "Women Only"],
+      default: "Male & Female",
     },
     duration: {
       type: String,
       default: "",
     },
-    sessions: {
-      type: String,
-      default: "",
-    },
     image: {
-      type: String, // Cloudinary URL
+      type: String,
       default: "",
     },
     isSignature: {
@@ -91,10 +101,35 @@ const ServiceSchema = new Schema<IService>(
       type: Boolean,
       default: true,
     },
-    bestFor: {
-      type: [String],
-      default: [],
+    variants: [
+      {
+        name: { type: String, required: true },
+        price: { type: Number, required: true },
+        label: { type: String, default: "" },
+      },
+    ],
+    benefits: [
+      {
+        category: { type: String, required: true },
+        items: [{ type: String }],
+      }
+    ],
+    idealCandidates: [{ type: String }],
+    notRecommendedFor: [{ type: String }],
+    treatmentProtocol: {
+      recommendedProgram: { type: String, default: "" },
+      frequency: { type: String, default: "" },
+      completeCourse: { type: String, default: "" },
+      combinationTreatments: { type: String, default: "" },
     },
+    beforeTreatment: [{ type: String }],
+    afterTreatment: [{ type: String }],
+    faqs: [
+      {
+        question: { type: String, required: true },
+        answer: { type: String, required: true },
+      }
+    ],
   },
   {
     timestamps: true,
@@ -102,9 +137,7 @@ const ServiceSchema = new Schema<IService>(
 );
 
 // Indexes
-ServiceSchema.index({ slug: 1 }, { unique: true });
 ServiceSchema.index({ category: 1, isActive: 1 });
 ServiceSchema.index({ isSignature: 1, order: 1 });
 
-export default mongoose.models.Service ||
-  mongoose.model<IService>("Service", ServiceSchema);
+export default mongoose.models.Service || mongoose.model<IService>("Service", ServiceSchema);

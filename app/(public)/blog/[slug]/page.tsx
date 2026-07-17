@@ -163,7 +163,7 @@ export default async function BlogDetailPage({ params }: Props) {
               <p className="text-xs text-primary uppercase tracking-widest font-bold mb-2">Written By</p>
               <h3 className="font-serif text-3xl mb-2 text-foreground">{blog.author.name}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-xl capitalize">
-                {blog.author.role.toLowerCase()}
+                {blog.author.role?.toLowerCase() || "Clinical Author"}
               </p>
             </div>
           </div>

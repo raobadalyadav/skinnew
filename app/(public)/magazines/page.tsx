@@ -17,7 +17,7 @@ const MAGAZINES = [
     id: 2,
     title: "Elle Clinical",
     issue: "Winter 2025",
-    cover: "https://images.unsplash.com/photo-1616394584738-fc6e612e71c9?w=800&q=80",
+    cover: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
     description: "An exclusive deep dive into Srishti's signature glass skin protocols and celebrity transformations.",
   },
   {

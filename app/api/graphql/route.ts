@@ -41,7 +41,7 @@ const typeDefs = `
     id: ID!
     name: String!
     email: String!
-    role: String!
+    role: String
     isActive: Boolean
     createdAt: String
   }
@@ -507,21 +507,21 @@ const resolvers = {
       }
       return Blog.find(filter)
         .sort({ createdAt: -1 })
-        .populate("author", "name email")
+        .populate("author", "name email role")
         .populate("categories");
     },
 
     getBlogBySlug: async (_: any, { slug }: any) => {
       await dbConnect();
       return Blog.findOne({ slug })
-        .populate("author", "name email")
+        .populate("author", "name email role")
         .populate("categories");
     },
 
     getBlogById: async (_: any, { id }: any) => {
       await dbConnect();
       return Blog.findById(id)
-        .populate("author", "name email")
+        .populate("author", "name email role")
         .populate("categories");
     },
 

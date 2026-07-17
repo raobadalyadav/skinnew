@@ -19,6 +19,8 @@ interface AnalyticsEvent {
   ipAddress: string;
   userAgent: string;
   deviceType: string;
+  os?: string;
+  browser?: string;
   referrer: string;
   url: string;
   pathname: string;
@@ -55,6 +57,8 @@ export default function AnalyticsAdminPage() {
                 ipAddress
                 userAgent
                 deviceType
+                os
+                browser
                 referrer
                 pathname
                 utmSource
@@ -149,22 +153,47 @@ export default function AnalyticsAdminPage() {
                       </TableCell>
                       
                       <TableCell>
-                        <div className="flex items-center gap-2">
-                          {getDeviceIcon(event.deviceType)}
-                          <span className="text-sm">{event.deviceType || "Unknown"}</span>
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center gap-2">
+                            {getDeviceIcon(event.deviceType)}
+                            <span className="text-sm font-medium">{event.deviceType || "Unknown"}</span>
+                          </div>
+                          <div className="text-[10px] text-muted-foreground flex items-center gap-1">
+                            <span>{event.os || "Unknown OS"}</span>
+                            <span>•</span>
+                            <span>{event.browser || "Unknown Browser"}</span>
+                          </div>
                         </div>
                       </TableCell>
                       
                       <TableCell>
-                        <div className="max-w-[250px] truncate font-medium text-primary" title={event.pathname}>
+                        <a 
+                          href={event.pathname} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="max-w-[250px] truncate font-medium text-primary hover:underline block" 
+                          title={event.pathname}
+                        >
                           {event.pathname}
-                        </div>
+                        </a>
                       </TableCell>
                       
                       <TableCell>
-                        <div className="max-w-[200px] truncate text-sm text-muted-foreground" title={event.referrer}>
-                          {event.referrer || "Direct / None"}
-                        </div>
+                        {event.referrer && event.referrer !== "Direct" && event.referrer !== "Direct / None" ? (
+                          <a 
+                            href={event.referrer} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="max-w-[200px] truncate text-sm text-muted-foreground hover:text-primary hover:underline block" 
+                            title={event.referrer}
+                          >
+                            {event.referrer}
+                          </a>
+                        ) : (
+                          <div className="max-w-[200px] truncate text-sm text-muted-foreground" title={event.referrer}>
+                            {event.referrer || "Direct / None"}
+                          </div>
+                        )}
                       </TableCell>
                       
                       <TableCell>

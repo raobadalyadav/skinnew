@@ -307,6 +307,8 @@ const typeDefs = `
     ipAddress: String
     userAgent: String
     deviceType: String
+    os: String
+    browser: String
     referrer: String
     url: String!
     pathname: String!

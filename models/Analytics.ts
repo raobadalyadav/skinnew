@@ -4,6 +4,8 @@ export interface IAnalytics extends Document {
   ipAddress?: string;
   userAgent?: string;
   deviceType?: string;
+  os?: string;
+  browser?: string;
   referrer?: string;
   url: string;
   pathname: string;
@@ -19,6 +21,8 @@ const AnalyticsSchema = new Schema<IAnalytics>(
     ipAddress: { type: String },
     userAgent: { type: String },
     deviceType: { type: String },
+    os: { type: String },
+    browser: { type: String },
     referrer: { type: String },
     url: { type: String, required: true },
     pathname: { type: String, required: true },

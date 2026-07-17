@@ -15,16 +15,32 @@ export async function POST(req: NextRequest) {
     // Parse user agent to get basic device type
     const ua = body.userAgent?.toLowerCase() || "";
     let deviceType = "Desktop";
-    if (ua.includes("mobile") || ua.includes("android") || ua.includes("iphone")) {
+    if (ua.includes("mobile") || ua.includes("android") || ua.includes("iphone") || ua.includes("ipod")) {
       deviceType = "Mobile";
     } else if (ua.includes("tablet") || ua.includes("ipad")) {
       deviceType = "Tablet";
     }
 
+    let os = "Unknown OS";
+    if (ua.includes("windows")) os = "Windows";
+    else if (ua.includes("macintosh") || ua.includes("mac os x")) os = "macOS";
+    else if (ua.includes("android")) os = "Android";
+    else if (ua.includes("iphone") || ua.includes("ipad") || ua.includes("ipod")) os = "iOS";
+    else if (ua.includes("linux")) os = "Linux";
+
+    let browser = "Unknown Browser";
+    if (ua.includes("edg")) browser = "Edge";
+    else if (ua.includes("opr") || ua.includes("opera")) browser = "Opera";
+    else if (ua.includes("chrome") || ua.includes("crios")) browser = "Chrome";
+    else if (ua.includes("safari") && !ua.includes("chrome")) browser = "Safari";
+    else if (ua.includes("firefox") || ua.includes("fxios")) browser = "Firefox";
+
     const analyticsData = {
       ipAddress: body.ipAddress || "Unknown",
       userAgent: body.userAgent,
       deviceType,
+      os,
+      browser,
       referrer: body.referrer || "Direct",
       url: body.url,
       pathname: body.pathname,

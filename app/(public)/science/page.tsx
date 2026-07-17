@@ -34,7 +34,7 @@ const VIDEOS = [
     id: 1,
     title: "The Science of Glass Skin",
     duration: "12:45",
-    thumbnail: "https://images.unsplash.com/photo-1614859324967-bdf4735dbd28?w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80",
   },
   {
     id: 2,
@@ -46,7 +46,7 @@ const VIDEOS = [
     id: 3,
     title: "Laser Physics in Dermatology",
     duration: "15:30",
-    thumbnail: "https://images.unsplash.com/photo-1581594549595-35f16b706def?w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80",
   },
 ];
 

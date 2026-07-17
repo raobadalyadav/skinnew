@@ -1,4 +1,13 @@
 import BookConsultation from "@/components/BookConsultation";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Skins by Srishti",
+  description: "Reach out to our concierge team to begin your journey with Skins by Srishti in Delhi NCR.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
 export default function ContactPage() {
   return (

@@ -217,7 +217,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                     type="tel" name="phone" required
                     value={formData.phone} onChange={handleChange}
                     className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 97735 79126"
                   />
                 </div>
               </div>

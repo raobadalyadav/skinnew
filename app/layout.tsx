@@ -126,7 +126,7 @@ export default function RootLayout({
               "image": "https://www.skinsbysrishti.com/_next/image?url=%2FLogonew.png&w=828&q=75",
               "@id": "",
               "url": "https://www.skinsbysrishti.com/",
-              "telephone": "97735 79126",
+              "telephone": "+91 97735 79126",
               "priceRange": "000",
               "address": {
                 "@type": "PostalAddress",

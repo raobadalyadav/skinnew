@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -21,6 +22,7 @@ export default function Navbar() {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [gender, setGender] = useState<'her' | 'him'>('her');
+  const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
@@ -101,7 +103,10 @@ export default function Navbar() {
           </div>
 
           {/* BOOK NOW visible on ALL devices */}
-          <Button className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-4 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]">
+          <Button 
+            onClick={() => router.push('/contact')}
+            className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-4 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]"
+          >
             BOOK NOW
           </Button>
 

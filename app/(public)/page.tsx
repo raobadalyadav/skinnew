@@ -18,6 +18,21 @@ export default function Home() {
       <BookConsultation />
       <NewsSection />
       <YourMoveBanner />
+
+      {/* ── SEO Content Block (Hidden from UI, visible to crawlers) ── */}
+      <section className="sr-only">
+        <div>
+          <p>
+            Welcome to Skins by Srishti, your premier destination for <strong>At-Home Clinical Aesthetics</strong> in Delhi NCR. Founded by certified cosmetologist Srishti, our brand redefines the modern beauty experience by bringing advanced, clinic-grade procedures directly to the comfort and privacy of your home. We understand that our discerning clients—ranging from corporate leaders to celebrities—require highly effective, science-backed treatments without the hassle of clinic wait times.
+          </p>
+          <p>
+            As India's first aesthetics brand to introduce Vegan Stem Cell and Vegetable Placenta therapy, we are at the forefront of regenerative wellness. Our comprehensive suite of non-invasive therapies includes cutting-edge IV drips for cellular repair, High-Intensity Focused Ultrasound (HIFU) for non-surgical face and neck lifting, and targeted Growth Factor Concentrate (GFC) protocols for evidence-based hair restoration. By combining these innovative modalities with custom amino acid supplementation and laser therapies, we ensure transformative results that enhance your natural beauty from the inside out.
+          </p>
+          <p>
+            Whether your goal is targeted fat loss through lipolytic injectables, achieving a flawless complexion with carbon laser therapy, or systemic revitalization via anti-ageing IV drips, Skins by Srishti provides a holistic, wellness-first approach. Every treatment is designed with precision, utilizing medical-grade protocols that require zero incisions and minimal downtime. Experience the future of personalized, at-home clinical aesthetics and embark on a journey toward refined, ageless radiance today.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

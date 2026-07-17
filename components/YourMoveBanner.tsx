@@ -31,7 +31,7 @@ export default function YourMoveBanner() {
       <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
         {/* Massive title with image mask */}
         <div ref={textRef} className="flex items-end justify-center">
-          <h1
+          <h2
             className="font-serif text-[clamp(72px,14vw,210px)] leading-[0.82] tracking-tight"
             style={{
               backgroundImage: "url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2600&auto=format&fit=crop')",
@@ -44,7 +44,7 @@ export default function YourMoveBanner() {
             }}
           >
             Timeless<br />Radiance
-          </h1>
+          </h2>
           <span
             className="w-[clamp(18px,2.2vw,46px)] h-[clamp(18px,2.2vw,46px)] bg-primary rounded-full shrink-0 ml-[clamp(6px,1vw,14px)] mb-[clamp(4px,1vw,12px)] inline-block"
           />

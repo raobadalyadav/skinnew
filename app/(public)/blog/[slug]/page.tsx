@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: blog.seoDescription || "Read the latest insights from our aesthetic experts.",
     keywords: blog.keywords?.length ? blog.keywords : undefined,
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical: `https://www.skinsbysrishti.com/blog/${slug}`,
     },
     openGraph: {
       title: blog.seoTitle || blog.title,
@@ -150,7 +150,7 @@ export default async function BlogDetailPage({ params }: Props) {
           prose-img:rounded-2xl prose-img:shadow-lg prose-img:w-full
           prose-blockquote:border-l-primary prose-blockquote:bg-muted/30 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-foreground
           selection:bg-primary/20"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{ __html: blog.content.replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
         />
 
         {/* ── Author Bio Block ──────────────────────────────────────────────────── */}

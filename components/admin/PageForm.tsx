@@ -14,6 +14,8 @@ interface PageFormProps {
     title: string;
     slug: string;
     content: string;
+    seoTitle?: string;
+    seoDescription?: string;
     isActive: boolean;
   };
   isEditing?: boolean;
@@ -27,6 +29,8 @@ export default function PageForm({ initialData, isEditing = false }: PageFormPro
     title: initialData?.title || "",
     slug: initialData?.slug || "",
     content: initialData?.content || "",
+    seoTitle: initialData?.seoTitle || "",
+    seoDescription: initialData?.seoDescription || "",
     isActive: initialData?.isActive ?? true,
   });
 
@@ -126,6 +130,30 @@ export default function PageForm({ initialData, isEditing = false }: PageFormPro
               checked={formData.isActive}
               onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
             />
+          </div>
+        </div>
+
+        <div className="space-y-4 bg-card border rounded-lg p-6">
+          <h3 className="text-lg font-medium border-b pb-2 mb-4">SEO Settings</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Meta Title</label>
+              <Input
+                placeholder="e.g., Privacy Policy | Skins by Srishti"
+                value={formData.seoTitle}
+                onChange={(e) => setFormData({ ...formData, seoTitle: e.target.value })}
+                maxLength={70}
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Meta Description</label>
+              <Input
+                placeholder="e.g., Read the privacy policy and terms of service..."
+                value={formData.seoDescription}
+                onChange={(e) => setFormData({ ...formData, seoDescription: e.target.value })}
+                maxLength={160}
+              />
+            </div>
           </div>
         </div>
 

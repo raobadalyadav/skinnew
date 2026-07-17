@@ -1,0 +1,99 @@
+# Skins by Srishti - Clinical Service Platform
+
+> A modern, high-fidelity clinical and aesthetic service platform.
+
+## Architecture & Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS, Framer Motion (for animations)
+- **Database**: MongoDB (via Mongoose ODM)
+- **API**: GraphQL (Serverless via Next.js API Routes at `/api/graphql`)
+- **Image Hosting**: Cloudinary
+- **Authentication**: NextAuth.js (Custom Credentials / JWT)
+
+## Project Structure
+
+- `app/(public)/`: Public-facing website pages (Home, Services, Blog, Science, Magazines).
+- `app/(admin)/wp-admin/`: Custom-built administrative CMS dashboard.
+- `app/api/`: Backend API routes (GraphQL endpoint, REST uploads, tracking).
+- `models/`: Mongoose database schemas (Service, Category, Blog, User, Consultation).
+- `components/`: Reusable React components (UI elements, Forms, Navigation).
+
+## Key Features
+
+- **Dynamic Clinical Services**: Complex nested schema supporting variants (session-based pricing), treatment protocols, and FAQs.
+- **Server-Side Pagination**: Implemented at the MongoDB query level to handle large catalogs.
+- **Dynamic Pricing Engine**: Renders variant-specific pricing directly in the UI.
+- **GraphQL CMS**: The entire admin panel is powered by a custom GraphQL API for managing therapies, blogs, and content.
+
+## LLM Instructions
+
+When writing code for this repository:
+1. Always use TypeScript and strictly type interfaces (especially for GraphQL/Mongoose schemas).
+2. For UI styling, rely exclusively on Tailwind CSS. Ensure all components are responsive.
+3. For animations, use `framer-motion` strategically to maintain a premium, glassmorphic aesthetic.
+4. When modifying schemas, ensure `models/` and `app/api/graphql/route.ts` stay completely synchronized.
+5. Administrative UI components reside in `components/admin/` and fetch data using GraphQL mutations/queries.
+
+---
+
+## Brand Context: Skins By Srishti
+
+> Skins By Srishti is a premium, clinic-free, at-home regenerative aesthetics and wellness brand based in Delhi NCR, India, founded by certified cosmetologist Srishti. The brand delivers non-invasive, science-backed skin, hair, and body treatments, including IV drip therapy, vegan stem cell regeneration, HIFU, GFC hair restoration, carbon laser therapy, and non-surgical fat loss, directly at clients' homes across Delhi NCR, with a pan-India clientele.
+
+Skins By Srishti positions itself as India's first aesthetics brand to introduce Vegan Stem Cell (Placenta) therapy, derived from orchid flowers and apple cells, and serves an exclusive clientele of entrepreneurs, corporate leaders, professionals, and celebrities. All treatments are non-invasive (no incisions, no surgery) and are delivered in-home rather than in a clinic. Founder Srishti is a USA-IAO accredited and certified non-invasive cosmetologist whose own health journey (recovering from PCOD, thyroid, and metabolic issues) shaped the brand's holistic, wellness-first approach.
+
+### Company Pages
+
+- [About Srishti](https://www.skinsbysrishti.com/about): Founder bio, brand mission and vision, and the story behind Skins By Srishti.
+- [Her Journey](https://www.skinsbysrishti.com/journey): Srishti's professional journey and background in regenerative aesthetics.
+- [Certifications](https://www.skinsbysrishti.com/certifications): Srishti's accreditations and clinical training credentials.
+
+### Services Hierarchy
+
+- [All Services](https://www.skinsbysrishti.com/services): Overview of all treatment categories, organized by concern and body area.
+- [IV Drip — Stem Cell](https://www.skinsbysrishti.com/services/wellness): Vegan Stem Cell and Vegetable Placenta IV therapy for cellular repair, vitality, skin radiance, immune health, and healthy ageing.
+  - [Vegan Stem Cell IV Drip](https://www.skinsbysrishti.com/services/wellness/vegan-stem-cell-iv-drip): Flagship regenerative IV protocol using botanical stem cell and vegetable placenta extracts for cellular renewal and anti-ageing.
+  - [Anti-Ageing IV Drip](https://www.skinsbysrishti.com/services/wellness/anti-ageing-iv-drip): NAD+, amino acids, and regenerative co-factors delivered via IV for skin improvement and cellular repair.
+  - [Skin Brightening IV Drip](https://www.skinsbysrishti.com/services/wellness/skin-brightening-iv-drip): Glutathione and vitamin C IV therapy for systemic skin lightening and antioxidant protection.
+  - [PCOS / PCOD Support IV Drip](https://www.skinsbysrishti.com/services/wellness/pcos-pcod-support-iv-drip): Nutritional IV therapy targeting hormonal imbalance, insulin resistance, and metabolic dysfunction.
+- [Face](https://www.skinsbysrishti.com/services/face): Non-invasive facial treatments for acne, pigmentation, ageing, and skin laxity.
+  - [Acne](https://www.skinsbysrishti.com/services/face/acne): Medical-grade acne protocols combining IV therapy, chemical peels, blue light, and laser modalities.
+  - [Pigmentation](https://www.skinsbysrishti.com/services/face/pigmentation): Nd:YAG laser toning, pigmentation IV drip, and chemical peels for melasma, dark spots, and sun damage.
+  - [HIFU Face & Neck](https://www.skinsbysrishti.com/services/face/hifu-face-neck): High-Intensity Focused Ultrasound to lift, tighten, and contour the face and neck without surgery.
+  - [Carbon Facial Laser Therapy](https://www.skinsbysrishti.com/services/face/carbon-facial-laser-therapy): Carbon-assisted Q-switched Nd:YAG laser for pore cleansing, sebum regulation, and anti-ageing.
+- [Skin](https://www.skinsbysrishti.com/services/skin): Whole-body dermal science, including brightening, anti-ageing, and body contouring.
+  - [Skin Lightening (IV Drip)](https://www.skinsbysrishti.com/services/skin/skin-lightening-iv-drip): IV-delivered glutathione and vitamin C for tone correction and antioxidant protection.
+  - [Anti-Ageing Stem-Cell Therapy](https://www.skinsbysrishti.com/services/skin/anti-ageing-stem-cell-therapy): Vegan Stem Cell and Vegetable Placenta IV therapy targeting fine lines and cellular ageing.
+  - [HIFU](https://www.skinsbysrishti.com/services/skin/hifu): Ultrasound-based skin tightening and localized fat reduction for the abdomen, arms, and thighs.
+  - [Carbon Laser Therapy](https://www.skinsbysrishti.com/services/skin/carbon-laser-therapy): Carbon-assisted laser renewal for intimate and body zones, including bikini area and underarms.
+- [Hair](https://www.skinsbysrishti.com/services/hair): Growth Factor Concentrate (GFC) protocols for evidence-based hair restoration.
+  - [GFC](https://www.skinsbysrishti.com/services/hair/gfc): Growth Factor Concentrate extracted from the client's own blood and injected into scalp micropoints.
+  - [GFC with MNRF](https://www.skinsbysrishti.com/services/hair/gfc-with-mnrf): GFC combined with Micro-Needling Radio Frequency for enhanced scalp absorption.
+  - [GFC with Amino Acids](https://www.skinsbysrishti.com/services/hair/gfc-with-amino-acids): GFC enriched with amino acid supplementation for accelerated hair protein synthesis.
+  - [GFC with MNRF + Amino Acids](https://www.skinsbysrishti.com/services/hair/gfc-with-mnrf-amino-acids): The most comprehensive hair protocol, combining GFC, MNRF, and amino acid therapy.
+- [Non-Invasive Fat Loss](https://www.skinsbysrishti.com/services/fat-loss): Body sculpting through IV therapy, stem cell cocktails, and injectables, with zero incisions.
+  - [IV Drip](https://www.skinsbysrishti.com/services/fat-loss/iv-drip): L-carnitine and MIC cocktail IV drip for fat oxidation and metabolic support.
+  - [Cocktail Therapy with Stem Cell](https://www.skinsbysrishti.com/services/fat-loss/cocktail-therapy-with-stem-cell): Vegan Stem Cell cocktail combined with lipolytic agents for fat disruption and skin tightening.
+  - [Injectables](https://www.skinsbysrishti.com/services/fat-loss/injectables): Fat-dissolving mesotherapy and lipolysis injections for localized fat pockets.
+  - [IV Drip with Injectables](https://www.skinsbysrishti.com/services/fat-loss/iv-drip-with-injectables): Combined systemic IV drip and localized injectable lipolysis.
+  - [Cocktail Therapy with Injectables](https://www.skinsbysrishti.com/services/fat-loss/cocktail-therapy-with-injectables): The most advanced fat-loss protocol, combining stem cell cocktail therapy with precision injectables.
+
+### Clinical Science & Press
+
+- [The Science Behind It](https://www.skinsbysrishti.com/science): Published clinical papers, research studies, and educational videos explaining the science behind each protocol.
+- [Magazines](https://www.skinsbysrishti.com/magazines): Press features and publications covering Skins By Srishti in lifestyle and health media.
+
+### Journal
+
+- [Blog](https://www.skinsbysrishti.com/blog): Treatment guides, skincare tips, and wellness insights. Note: at the time of writing this section had only one placeholder post live.
+
+### Booking & Contact
+
+- [Book an Appointment](https://www.skinsbysrishti.com/appointment): Schedule a consultation; the team confirms appointments within 24 hours.
+- Phone / WhatsApp: +91 97735 79126
+- Email: info@skinsbysrishti.com, service@skinsbysrishti.com
+- Instagram: https://www.instagram.com/skinsbysrishti/
+- LinkedIn: https://www.linkedin.com/company/skins-by-srishti/
+- YouTube: https://www.youtube.com/@SkinsbySrishti

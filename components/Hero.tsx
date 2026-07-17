@@ -130,10 +130,18 @@ export default function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-              className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-8 md:mb-10"
+              className="font-serif text-[clamp(48px,10vw,110px)] text-white leading-[0.95] tracking-tight mb-6 md:mb-8"
             >
-              Beauty,<br />Refined.
+              At-Home Clinical<br />Aesthetics.
             </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 1.1, ease: "easeOut" }}
+              className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg mb-10 hidden sm:block drop-shadow-md"
+            >
+              Experience the pinnacle of at-home clinical aesthetics. Skins by Srishti delivers premium, non-invasive treatments—from Vegan Stem Cell IV therapy to HIFU and advanced fat-loss protocols—directly to your doorstep across Delhi NCR.
+            </motion.p>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

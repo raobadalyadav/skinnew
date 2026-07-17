@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     await connectDB();
-    const { title, slug, content, isActive } = await req.json();
+    const { title, slug, content, seoTitle, seoDescription, isActive } = await req.json();
 
     if (!title || !slug || !content) {
       return NextResponse.json({ success: false, message: "Missing required fields" }, { status: 400 });
@@ -35,6 +35,8 @@ export async function POST(req: NextRequest) {
       title,
       slug,
       content,
+      seoTitle,
+      seoDescription,
       isActive: isActive !== undefined ? isActive : true,
     });
 

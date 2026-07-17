@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title: `${page.title} | Shrishti's Aesthetics`,
+    title: page.seoTitle || `${page.title} | Shrishti's Aesthetics`,
+    description: page.seoDescription || `Read about ${page.title} at Skins by Srishti`,
+    alternates: {
+      canonical: `https://www.skinsbysrishti.com/pages/${slug}`,
+    },
   };
 }
 
@@ -44,7 +48,7 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
         </h1>
         <div 
           className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-serif prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
-          dangerouslySetInnerHTML={{ __html: page.content }}
+          dangerouslySetInnerHTML={{ __html: page.content.replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
         />
       </div>
     </main>

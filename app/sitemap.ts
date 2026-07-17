@@ -11,7 +11,7 @@ const connectDB = async () => {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.skinbysrishti.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.skinsbysrishti.com';
 
   await connectDB();
 

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle, Loader2 } from "lucide-react";
-import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaWhatsapp, FaLinkedin, FaReddit } from "react-icons/fa";
 import Image from "next/image";
 
 export default function Footer() {
@@ -110,10 +110,10 @@ export default function Footer() {
 
               <div className="flex gap-3">
                 {[
-                  { icon: FaInstagram, href: "#" },
-                  { icon: FaFacebook, href: "#" },
-                  { icon: FaYoutube, href: "#" },
-                  { icon: FaTwitter, href: "#" },
+                  { icon: FaInstagram, href: "https://www.instagram.com/skinsbysrishti/" },
+                  { icon: FaLinkedin, href: "https://www.linkedin.com/company/skins-by-srishti/" },
+                  { icon: FaYoutube, href: "https://www.youtube.com/@SkinsbySrishti" },
+                  { icon: FaReddit, href: "https://www.reddit.com/user/No_Cut7414/upvoted/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" },
                 ].map((social, i) => (
                   <Link
                     key={i}

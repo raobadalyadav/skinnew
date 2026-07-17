@@ -59,6 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: blog.seoTitle || `${blog.title} | Shrishti's Aesthetics`,
     description: blog.seoDescription || "Read the latest insights from our aesthetic experts.",
     keywords: blog.keywords?.length ? blog.keywords : undefined,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     openGraph: {
       title: blog.seoTitle || blog.title,
       description: blog.seoDescription,

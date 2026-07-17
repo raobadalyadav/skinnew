@@ -15,17 +15,22 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function ConsultationsAdminPage() {
   const [consultations, setConsultations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
 
   const fetchConsultations = async () => {
     setLoading(true);
@@ -36,22 +41,28 @@ export default function ConsultationsAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getConsultations {
-                id
-                name
-                email
-                phone
-                serviceOfInterest
-                message
-                status
-                createdAt
+              getConsultations(page: ${currentPage}, limit: ${limit}) {
+                data {
+                  id
+                  name
+                  email
+                  phone
+                  serviceOfInterest
+                  message
+                  status
+                  createdAt
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
         }),
       });
       const data = await res.json();
-      setConsultations(data.data?.getConsultations || []);
+      setConsultations(data.data?.getConsultations?.data || []);
+      setTotalPages(data.data?.getConsultations?.meta?.totalPages || 1);
     } catch (error) {
       console.error("Failed to fetch consultations:", error);
     } finally {
@@ -61,7 +72,7 @@ export default function ConsultationsAdminPage() {
 
   useEffect(() => {
     fetchConsultations();
-  }, []);
+  }, [currentPage]);
 
   const handleStatusChange = async (id: string, newStatus: string) => {
     try {
@@ -202,20 +213,22 @@ export default function ConsultationsAdminPage() {
                           <MoreHorizontal size={16} />
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-48">
-                          <DropdownMenuLabel className="text-xs text-muted-foreground uppercase tracking-wider">Update Status</DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => handleStatusChange(c.id, "pending")} className="cursor-pointer flex items-center gap-2">
-                            <Clock size={14} className="text-orange-500" /> Mark Pending
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleStatusChange(c.id, "contacted")} className="cursor-pointer flex items-center gap-2">
-                            <Phone size={14} className="text-blue-500" /> Mark Contacted
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleStatusChange(c.id, "booked")} className="cursor-pointer flex items-center gap-2">
-                            <CalendarDays size={14} className="text-emerald-500" /> Mark Booked
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleStatusChange(c.id, "completed")} className="cursor-pointer flex items-center gap-2">
-                            <Check size={14} className="text-muted-foreground" /> Mark Completed
-                          </DropdownMenuItem>
+                          <DropdownMenuGroup>
+                            <DropdownMenuLabel className="text-xs text-muted-foreground uppercase tracking-wider">Update Status</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => handleStatusChange(c.id, "pending")} className="cursor-pointer flex items-center gap-2">
+                              <Clock size={14} className="text-orange-500" /> Mark Pending
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleStatusChange(c.id, "contacted")} className="cursor-pointer flex items-center gap-2">
+                              <Phone size={14} className="text-blue-500" /> Mark Contacted
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleStatusChange(c.id, "booked")} className="cursor-pointer flex items-center gap-2">
+                              <CalendarDays size={14} className="text-emerald-500" /> Mark Booked
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleStatusChange(c.id, "completed")} className="cursor-pointer flex items-center gap-2">
+                              <Check size={14} className="text-muted-foreground" /> Mark Completed
+                            </DropdownMenuItem>
+                          </DropdownMenuGroup>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -225,6 +238,11 @@ export default function ConsultationsAdminPage() {
             </TableBody>
           </Table>
         </div>
+        <Pagination 
+          currentPage={currentPage} 
+          totalPages={totalPages} 
+          onPageChange={(page) => setCurrentPage(page)} 
+        />
       </div>
     </div>
   );

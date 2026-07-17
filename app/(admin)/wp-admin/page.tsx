@@ -37,14 +37,21 @@ export default function DashboardOverview() {
                     visitors
                   }
                 }
-                getRecentAnalytics(limit: 5) {
-                  id
-                  ipAddress
-                  deviceType
-                  referrer
-                  url
-                  pathname
-                  createdAt
+                getRecentAnalytics(page: 1, limit: 5) {
+                  data {
+                    id
+                    ipAddress
+                    deviceType
+                    os
+                    browser
+                    referrer
+                    url
+                    pathname
+                    utmSource
+                    utmMedium
+                    utmCampaign
+                    createdAt
+                  }
                 }
               }
             `,
@@ -52,7 +59,7 @@ export default function DashboardOverview() {
         });
         const data = await res.json();
         setStats(data.data?.getDashboardStats);
-        setRecentVisitors(data.data?.getRecentAnalytics || []);
+        setRecentVisitors(data.data?.getRecentAnalytics?.data || []);
       } catch (error) {
         console.error("Failed to fetch dashboard stats", error);
       } finally {
@@ -288,9 +295,10 @@ export default function DashboardOverview() {
               <thead className="bg-muted/30 text-muted-foreground font-medium uppercase text-[10px] tracking-wider">
                 <tr>
                   <th className="px-6 py-4">IP Address</th>
-                  <th className="px-6 py-4">Device</th>
+                  <th className="px-6 py-4">Device & OS</th>
                   <th className="px-6 py-4">Page Visited</th>
                   <th className="px-6 py-4">Referrer</th>
+                  <th className="px-6 py-4">UTM Data</th>
                   <th className="px-6 py-4 text-right">Time</th>
                 </tr>
               </thead>
@@ -300,9 +308,27 @@ export default function DashboardOverview() {
                   return (
                     <tr key={visit.id} className="hover:bg-muted/20 transition-colors">
                       <td className="px-6 py-4 font-mono text-xs">{visit.ipAddress}</td>
-                      <td className="px-6 py-4">{visit.deviceType || "Unknown"}</td>
+                      <td className="px-6 py-4">
+                        <div className="flex flex-col">
+                          <span className="font-medium text-foreground">{visit.deviceType || "Unknown"}</span>
+                          <span className="text-[10px] text-muted-foreground">
+                            {visit.os || "Unknown"} • {visit.browser || "Unknown"}
+                          </span>
+                        </div>
+                      </td>
                       <td className="px-6 py-4 max-w-[200px] truncate text-primary">{visit.pathname}</td>
                       <td className="px-6 py-4 truncate max-w-[150px]">{visit.referrer || "Direct"}</td>
+                      <td className="px-6 py-4">
+                        {visit.utmSource ? (
+                          <div className="flex flex-col text-[10px]">
+                            <span><span className="font-medium">src:</span> {visit.utmSource}</span>
+                            {visit.utmMedium && <span><span className="font-medium">med:</span> {visit.utmMedium}</span>}
+                            {visit.utmCampaign && <span><span className="font-medium">cmp:</span> {visit.utmCampaign}</span>}
+                          </div>
+                        ) : (
+                          <span className="text-muted-foreground text-xs">-</span>
+                        )}
+                      </td>
                       <td className="px-6 py-4 text-right text-muted-foreground whitespace-nowrap">
                         {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </td>

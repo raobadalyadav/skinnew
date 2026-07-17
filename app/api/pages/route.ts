@@ -10,8 +10,22 @@ const connectDB = async () => {
 export async function GET(req: NextRequest) {
   try {
     await connectDB();
-    const pages = await Page.find().sort({ createdAt: -1 });
-    return NextResponse.json({ success: true, pages }, { status: 200 });
+    const url = new URL(req.url);
+    const page = parseInt(url.searchParams.get("page") || "1");
+    const limit = parseInt(url.searchParams.get("limit") || "10");
+    const skip = (page - 1) * limit;
+
+    const [pages, totalCount] = await Promise.all([
+      Page.find().sort({ createdAt: -1 }).skip(skip).limit(limit),
+      Page.countDocuments()
+    ]);
+    const totalPages = Math.ceil(totalCount / limit) || 1;
+
+    return NextResponse.json({ 
+      success: true, 
+      pages, 
+      meta: { currentPage: page, totalPages, totalCount } 
+    }, { status: 200 });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }

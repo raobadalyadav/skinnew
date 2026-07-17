@@ -29,6 +29,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import CategoryManager from "@/components/admin/CategoryManager";
+import { Pagination } from "@/components/ui/pagination";
 
 interface Blog {
   id: string;
@@ -39,16 +40,24 @@ interface Blog {
   createdAt: string;
 }
 
-async function fetchBlogs(): Promise<Blog[]> {
+async function fetchBlogs(page: number, limit: number): Promise<{ data: Blog[], meta: any }> {
   const res = await fetch("/api/graphql", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      query: `query { getBlogs { id title slug status createdAt } }`,
+      query: `query { 
+        getBlogs(page: ${page}, limit: ${limit}) { 
+          data { id title slug status createdAt } 
+          meta { totalPages }
+        } 
+      }`,
     }),
   });
   const json = await res.json();
-  return json.data?.getBlogs ?? [];
+  return {
+    data: json.data?.getBlogs?.data ?? [],
+    meta: json.data?.getBlogs?.meta ?? { totalPages: 1 }
+  };
 }
 
 async function deleteBlog(id: string) {
@@ -66,6 +75,9 @@ export default function AdminDashboard() {
   const router = useRouter();
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
 
   // Auth guard
   useEffect(() => {
@@ -75,11 +87,15 @@ export default function AdminDashboard() {
   // Fetch data on mount
   useEffect(() => {
     if (status === "authenticated") {
-      fetchBlogs()
-        .then(setBlogs)
+      setLoading(true);
+      fetchBlogs(currentPage, limit)
+        .then(({ data, meta }) => {
+          setBlogs(data);
+          setTotalPages(meta.totalPages);
+        })
         .finally(() => setLoading(false));
     }
-  }, [status]);
+  }, [status, currentPage]);
 
   const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
@@ -206,6 +222,11 @@ export default function AdminDashboard() {
           </TableBody>
         </Table>
       </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={(page) => setCurrentPage(page)}
+      />
     </div>
   );
 }

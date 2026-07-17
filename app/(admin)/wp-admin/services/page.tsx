@@ -21,11 +21,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function ServicesAdminPage() {
   const [services, setServices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
   const router = useRouter();
 
   const fetchServices = async () => {
@@ -37,8 +41,9 @@ export default function ServicesAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getServices {
-                id
+              getServices(page: ${currentPage}, limit: ${limit}) {
+                data {
+                  id
                 name
                 category
                 isActive
@@ -47,13 +52,18 @@ export default function ServicesAdminPage() {
                 variants {
                   price
                 }
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
         }),
       });
       const data = await res.json();
-      setServices(data.data?.getServices || []);
+      setServices(data.data?.getServices?.data || []);
+      setTotalPages(data.data?.getServices?.meta?.totalPages || 1);
     } catch (error) {
       console.error("Failed to fetch services:", error);
     } finally {
@@ -63,7 +73,7 @@ export default function ServicesAdminPage() {
 
   useEffect(() => {
     fetchServices();
-  }, []);
+  }, [currentPage]);
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Are you sure you want to delete the service "${name}"?`)) return;
@@ -103,9 +113,11 @@ export default function ServicesAdminPage() {
             Manage your clinic's treatments, prices, and categories.
           </p>
         </div>
-        <Link href="/wp-admin/services/new" className="inline-flex items-center justify-center text-white rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shrink-0 bg-foreground text-background hover:bg-foreground/90 gap-2 h-10 px-5 shadow">
-          <Plus size={16} />
-          Add Service
+        <Link href="/wp-admin/services/new">
+          <Button className="gap-2 shadow-sm uppercase tracking-wider font-bold text-xs h-10 px-5">
+            <Plus size={16} />
+            Add Service
+          </Button>
         </Link>
       </div>
 
@@ -201,6 +213,11 @@ export default function ServicesAdminPage() {
             </TableBody>
           </Table>
         </div>
+        <Pagination 
+          currentPage={currentPage} 
+          totalPages={totalPages} 
+          onPageChange={(page) => setCurrentPage(page)} 
+        />
       </div>
     </div>
   );

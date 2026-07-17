@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/ui/pagination";
 
 interface AnalyticsEvent {
   id: string;
@@ -35,6 +36,9 @@ export default function AnalyticsAdminPage() {
   const router = useRouter();
   const [events, setEvents] = useState<AnalyticsEvent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 20;
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -42,9 +46,10 @@ export default function AnalyticsAdminPage() {
     } else if (status === "authenticated") {
       fetchAnalytics();
     }
-  }, [status, router]);
+  }, [status, router, currentPage]);
 
   const fetchAnalytics = async () => {
+    setLoading(true);
     try {
       const res = await fetch("/api/graphql", {
         method: "POST",
@@ -52,7 +57,8 @@ export default function AnalyticsAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getRecentAnalytics(limit: 500) {
+              getRecentAnalytics(page: ${currentPage}, limit: ${limit}) {
+                data {
                 id
                 ipAddress
                 userAgent
@@ -65,14 +71,19 @@ export default function AnalyticsAdminPage() {
                 utmMedium
                 utmCampaign
                 createdAt
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
         }),
       });
-      const data = await res.json();
-      if (data.data?.getRecentAnalytics) {
-        setEvents(data.data.getRecentAnalytics);
+      const result = await res.json();
+      if (result.data?.getRecentAnalytics) {
+        setEvents(result.data.getRecentAnalytics.data);
+        setTotalPages(result.data.getRecentAnalytics.meta.totalPages);
       }
     } catch (err) {
       console.error("Failed to fetch analytics", err);
@@ -214,6 +225,11 @@ export default function AnalyticsAdminPage() {
             </TableBody>
           </Table>
         </div>
+        <Pagination 
+          currentPage={currentPage} 
+          totalPages={totalPages} 
+          onPageChange={(page) => setCurrentPage(page)} 
+        />
       </div>
     </div>
   );

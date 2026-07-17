@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Pagination } from "@/components/ui/pagination";
 import Image from "next/image";
 
 interface Transformation {
@@ -30,6 +31,9 @@ export default function TransformationsAdminPage() {
   const router = useRouter();
   const [transformations, setTransformations] = useState<Transformation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 9; // use 9 since it's a grid (3 columns)
 
   // Form State
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -44,7 +48,7 @@ export default function TransformationsAdminPage() {
     } else if (status === "authenticated") {
       fetchTransformations();
     }
-  }, [status, router]);
+  }, [status, router, currentPage]);
 
   const fetchTransformations = async () => {
     try {
@@ -54,13 +58,18 @@ export default function TransformationsAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getTransformations {
-                id
-                name
-                title
-                beforeImage
-                afterImage
-                createdAt
+              getTransformations(page: ${currentPage}, limit: ${limit}) {
+                data {
+                  id
+                  name
+                  title
+                  beforeImage
+                  afterImage
+                  createdAt
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
@@ -68,7 +77,8 @@ export default function TransformationsAdminPage() {
       });
       const data = await res.json();
       if (data.data?.getTransformations) {
-        setTransformations(data.data.getTransformations);
+        setTransformations(data.data.getTransformations.data);
+        setTotalPages(data.data.getTransformations.meta.totalPages);
       }
     } catch (err) {
       console.error("Failed to fetch transformations", err);
@@ -297,6 +307,14 @@ export default function TransformationsAdminPage() {
             </div>
           ))}
         </div>
+      )}
+
+      {transformations.length > 0 && (
+        <Pagination 
+          currentPage={currentPage} 
+          totalPages={totalPages} 
+          onPageChange={(page) => setCurrentPage(page)} 
+        />
       )}
     </div>
   );

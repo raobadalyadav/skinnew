@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Edit, Trash, Plus } from "lucide-react";
+import { Pagination } from "@/components/ui/pagination";
 
 interface PageData {
   _id: string;
@@ -17,13 +18,18 @@ interface PageData {
 export default function PagesAdmin() {
   const [pages, setPages] = useState<PageData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
 
   const fetchPages = async () => {
+    setLoading(true);
     try {
-      const res = await fetch("/api/pages");
+      const res = await fetch(`/api/pages?page=${currentPage}&limit=${limit}`);
       const data = await res.json();
       if (data.success) {
         setPages(data.pages);
+        setTotalPages(data.meta?.totalPages || 1);
       }
     } catch (error) {
       console.error("Failed to fetch pages:", error);
@@ -34,7 +40,7 @@ export default function PagesAdmin() {
 
   useEffect(() => {
     fetchPages();
-  }, []);
+  }, [currentPage]);
 
   const handleDelete = async (slug: string) => {
     if (!confirm("Are you sure you want to delete this page?")) return;
@@ -121,6 +127,11 @@ export default function PagesAdmin() {
             )}
           </TableBody>
         </Table>
+        <Pagination 
+          currentPage={currentPage} 
+          totalPages={totalPages} 
+          onPageChange={(page) => setCurrentPage(page)} 
+        />
       </div>
     </div>
   );

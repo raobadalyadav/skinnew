@@ -31,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Pagination } from "@/components/ui/pagination";
 
 interface User {
   id: string;
@@ -46,6 +47,9 @@ export default function UsersAdminPage() {
   const router = useRouter();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
 
   // Form State
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -63,7 +67,7 @@ export default function UsersAdminPage() {
         fetchUsers();
       }
     }
-  }, [status, router, session]);
+  }, [status, router, session, currentPage]);
 
   const fetchUsers = async () => {
     try {
@@ -73,13 +77,18 @@ export default function UsersAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getUsers {
-                id
+              getUsers(page: ${currentPage}, limit: ${limit}) {
+                data {
+                  id
                 name
                 email
                 role
                 isActive
                 createdAt
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
@@ -87,7 +96,8 @@ export default function UsersAdminPage() {
       });
       const data = await res.json();
       if (data.data?.getUsers) {
-        setUsers(data.data.getUsers);
+        setUsers(data.data.getUsers.data);
+        setTotalPages(data.data.getUsers.meta.totalPages);
       }
     } catch (err) {
       console.error("Failed to fetch users", err);
@@ -331,6 +341,11 @@ export default function UsersAdminPage() {
           </TableBody>
         </Table>
       </div>
+      <Pagination 
+        currentPage={currentPage} 
+        totalPages={totalPages} 
+        onPageChange={(page) => setCurrentPage(page)} 
+      />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
+import { Pagination } from "@/components/ui/pagination";
 
 interface Newsletter {
   id: string;
@@ -28,6 +29,9 @@ export default function NewslettersAdminPage() {
   const router = useRouter();
   const [newsletters, setNewsletters] = useState<Newsletter[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -35,7 +39,7 @@ export default function NewslettersAdminPage() {
     } else if (status === "authenticated") {
       fetchNewsletters();
     }
-  }, [status, router]);
+  }, [status, router, currentPage]);
 
   const fetchNewsletters = async () => {
     try {
@@ -45,11 +49,16 @@ export default function NewslettersAdminPage() {
         body: JSON.stringify({
           query: `
             query {
-              getNewsletters {
-                id
-                email
-                isActive
-                createdAt
+              getNewsletters(page: ${currentPage}, limit: ${limit}) {
+                data {
+                  id
+                  email
+                  isActive
+                  createdAt
+                }
+                meta {
+                  totalPages
+                }
               }
             }
           `,
@@ -57,7 +66,8 @@ export default function NewslettersAdminPage() {
       });
       const data = await res.json();
       if (data.data?.getNewsletters) {
-        setNewsletters(data.data.getNewsletters);
+        setNewsletters(data.data.getNewsletters.data);
+        setTotalPages(data.data.getNewsletters.meta.totalPages);
       }
     } catch (err) {
       console.error("Failed to fetch newsletters", err);
@@ -182,6 +192,11 @@ export default function NewslettersAdminPage() {
           </TableBody>
         </Table>
       </div>
+      <Pagination 
+        currentPage={currentPage} 
+        totalPages={totalPages} 
+        onPageChange={(page) => setCurrentPage(page)} 
+      />
     </div>
   );
 }

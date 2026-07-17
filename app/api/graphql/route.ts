@@ -240,6 +240,20 @@ const typeDefs = `
     avatar: String
   }
 
+  # ─── Pagination Types ────────────────────────────────────────────────────────
+  type PaginationMeta {
+    currentPage: Int!
+    totalPages: Int!
+    totalCount: Int!
+  }
+  type PaginatedBlogs { data: [Blog!]!, meta: PaginationMeta! }
+  type PaginatedServices { data: [Service!]!, meta: PaginationMeta! }
+  type PaginatedConsultations { data: [Consultation!]!, meta: PaginationMeta! }
+  type PaginatedNewsletters { data: [Newsletter!]!, meta: PaginationMeta! }
+  type PaginatedTransformations { data: [Transformation!]!, meta: PaginationMeta! }
+  type PaginatedUsers { data: [User!]!, meta: PaginationMeta! }
+  type PaginatedAnalytics { data: [AnalyticsEvent!]!, meta: PaginationMeta! }
+
   # ─── Queries ─────────────────────────────────────────────────────────────────
   type Query {
     # Category queries
@@ -251,32 +265,32 @@ const typeDefs = `
     getCategoryAncestors(id: ID!): [Category!]!  # breadcrumb chain
 
     # Blog queries
-    getBlogs(status: String, categoryId: ID): [Blog!]!
+    getBlogs(status: String, categoryId: ID, page: Int, limit: Int): PaginatedBlogs!
     getBlogBySlug(slug: String!): Blog
     getBlogById(id: ID!): Blog
 
     # Service queries
-    getServices(category: String, isActive: Boolean): [Service!]!
+    getServices(category: String, isActive: Boolean, page: Int, limit: Int): PaginatedServices!
     getServiceById(id: ID!): Service
     getServiceBySlug(slug: String!): Service
 
     # Consultation queries
-    getConsultations(status: String): [Consultation!]!
+    getConsultations(status: String, page: Int, limit: Int): PaginatedConsultations!
     getConsultationById(id: ID!): Consultation
 
     # Newsletter queries
-    getNewsletters(isActive: Boolean): [Newsletter!]!
+    getNewsletters(isActive: Boolean, page: Int, limit: Int): PaginatedNewsletters!
 
     # Transformation queries
-    getTransformations: [Transformation!]!
+    getTransformations(page: Int, limit: Int): PaginatedTransformations!
     getTransformationById(id: ID!): Transformation
 
     # User queries
-    getUsers: [User!]!
+    getUsers(page: Int, limit: Int): PaginatedUsers!
     getUserById(id: ID!): User
 
     # Analytics queries
-    getRecentAnalytics(limit: Int): [AnalyticsEvent!]!
+    getRecentAnalytics(page: Int, limit: Int): PaginatedAnalytics!
 
     # Dashboard Stats
     getDashboardStats: DashboardStats!
@@ -480,13 +494,11 @@ const resolvers = {
     },
 
     // Blog queries
-    getBlogs: async (_: any, { status, categoryId }: any) => {
+    getBlogs: async (_: any, { status, categoryId, page = 1, limit = 10 }: any) => {
       await dbConnect();
       const filter: any = {};
       if (status) filter.status = status;
-      // Filter blogs that belong to a category OR any of its descendants
       if (categoryId) {
-        // Get the category and all its descendants via $graphLookup
         const result = await Category.aggregate([
           { $match: { _id: new (await import("mongoose")).default.Types.ObjectId(categoryId) } },
           {
@@ -507,10 +519,19 @@ const resolvers = {
         const categoryIds = result[0]?.ids ?? [categoryId];
         filter.categories = { $in: categoryIds };
       }
-      return Blog.find(filter)
-        .sort({ createdAt: -1 })
-        .populate("author", "name email role")
-        .populate("categories");
+      
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Blog.find(filter)
+          .sort({ createdAt: -1 })
+          .skip(skip)
+          .limit(limit)
+          .populate("author", "name email role")
+          .populate("categories"),
+        Blog.countDocuments(filter)
+      ]);
+      
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
 
     getBlogBySlug: async (_: any, { slug }: any) => {
@@ -528,12 +549,19 @@ const resolvers = {
     },
 
     // Service queries
-    getServices: async (_: any, { category, isActive }: any) => {
+    getServices: async (_: any, { category, isActive, page = 1, limit = 10 }: any) => {
       await dbConnect();
       const filter: any = {};
       if (category) filter.category = category;
       if (isActive !== undefined) filter.isActive = isActive;
-      return Service.find(filter).sort({ order: 1, createdAt: -1 });
+      
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Service.find(filter).sort({ order: 1, createdAt: -1 }).skip(skip).limit(limit),
+        Service.countDocuments(filter)
+      ]);
+      
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
     getServiceById: async (_: any, { id }: any) => {
       await dbConnect();
@@ -545,11 +573,18 @@ const resolvers = {
     },
 
     // Consultation queries
-    getConsultations: async (_: any, { status }: any) => {
+    getConsultations: async (_: any, { status, page = 1, limit = 10 }: any) => {
       await dbConnect();
       const filter: any = {};
       if (status) filter.status = status;
-      return Consultation.find(filter).sort({ createdAt: -1 });
+      
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Consultation.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        Consultation.countDocuments(filter)
+      ]);
+      
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
     getConsultationById: async (_: any, { id }: any) => {
       await dbConnect();
@@ -606,28 +641,53 @@ const resolvers = {
       };
     },
 
-    getRecentAnalytics: async (_: any, { limit = 100 }: any) => {
+    getRecentAnalytics: async (_: any, { page = 1, limit = 50 }: any) => {
       await dbConnect();
-      return Analytics.find().sort({ createdAt: -1 }).limit(limit);
+      const filter = {};
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Analytics.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        Analytics.countDocuments(filter)
+      ]);
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
 
     // Additional queries
-    getNewsletters: async (_: any, { isActive }: any) => {
+    getNewsletters: async (_: any, { isActive, page = 1, limit = 10 }: any) => {
       await dbConnect();
       const filter = isActive !== undefined ? { isActive } : {};
-      return Newsletter.find(filter).sort({ createdAt: -1 });
+      
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Newsletter.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        Newsletter.countDocuments(filter)
+      ]);
+      
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
-    getTransformations: async () => {
+    getTransformations: async (_: any, { page = 1, limit = 10 }: any) => {
       await dbConnect();
-      return Transformation.find().sort({ createdAt: -1 });
+      const filter = {};
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        Transformation.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        Transformation.countDocuments(filter)
+      ]);
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
     getTransformationById: async (_: any, { id }: any) => {
       await dbConnect();
       return Transformation.findById(id);
     },
-    getUsers: async () => {
+    getUsers: async (_: any, { page = 1, limit = 10 }: any) => {
       await dbConnect();
-      return User.find().sort({ createdAt: -1 });
+      const filter = {};
+      const skip = (page - 1) * limit;
+      const [data, totalCount] = await Promise.all([
+        User.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+        User.countDocuments(filter)
+      ]);
+      return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
     getUserById: async (_: any, { id }: any) => {
       await dbConnect();

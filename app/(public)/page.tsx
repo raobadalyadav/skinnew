@@ -6,6 +6,15 @@ import YourMoveBanner from "@/components/YourMoveBanner";
 import StatsBar from "@/components/StatusBar";
 import TransFormation from "@/components/TransFormation";
 import BookConsultation from "@/components/BookConsultation";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Skins By Srishti | India's First Vegan Stem Cell Aesthetics",
+  description: "Experience premium, clinic-free, at-home cosmetology and wellness in Delhi NCR. Non-invasive, science-backed skin, hair, and body treatments by Srishti.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title: page.seoTitle || `${page.title} | Shrishti's Aesthetics`,
+    title: page.seoTitle || `${page.title} | Skins By Srishti`,
     description: page.seoDescription || `Read about ${page.title} at Skins by Srishti`,
     alternates: {
       canonical: `https://www.skinsbysrishti.com/pages/${slug}`,

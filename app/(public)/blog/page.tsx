@@ -8,8 +8,11 @@ import { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Journal | Shrishti's Aesthetics",
-  description: "Read the latest insights on aesthetics, anti-aging, and skin rejuvenation from our expert nurse-led clinic.",
+  title: "Journal | Skins By Srishti",
+  description: "Read the latest insights on aesthetics, anti-aging, vegan stem cell regeneration, and skin rejuvenation from Skins By Srishti in Delhi NCR.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default async function BlogListingPage() {

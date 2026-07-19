@@ -56,8 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!blog) return { title: "Not Found" };
 
   return {
-    title: blog.seoTitle || `${blog.title} | Shrishti's Aesthetics`,
-    description: blog.seoDescription || "Read the latest insights from our aesthetic experts.",
+    title: blog.seoTitle || `${blog.title} | Skins By Srishti`,
+    description: blog.seoDescription || "Read the latest insights from our aesthetic experts at Skins By Srishti in Delhi NCR.",
     keywords: blog.keywords?.length ? blog.keywords : undefined,
     alternates: {
       canonical: `https://www.skinsbysrishti.com/blog/${slug}`,

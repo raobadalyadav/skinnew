@@ -53,14 +53,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: "/",
-  },
+
   other: {
-    "geo.region": "IN-DL",
-    "geo.placename": "Delhi",
-    "geo.position": "28.5953;77.3119",
-    "ICBM": "28.5953, 77.3119"
+    "geo.region": "IN-UP",
+    "geo.placename": "Noida",
+    "geo.position": "28.5355;77.3910",
+    "ICBM": "28.5355, 77.3910"
   }
 };
 
@@ -130,15 +128,15 @@ export default function RootLayout({
               "priceRange": "000",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Delhi NCR",
-                "addressLocality": "Delhi",
-                "postalCode": "110096",
+                "streetAddress": "Noida",
+                "addressLocality": "Noida",
+                "postalCode": "201301",
                 "addressCountry": "IN"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 28.5953246,
-                "longitude": 77.3118642
+                "latitude": 28.5355,
+                "longitude": 77.3910
               },
               "openingHoursSpecification": {
                 "@type": "OpeningHoursSpecification",

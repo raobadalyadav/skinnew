@@ -91,7 +91,7 @@ export default function TransFormation() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true, margin: "-100px" }}
-                        className="flex items-center overflow-x-auto gap-6 lg:gap-8 pb-12 lg:pb-0 snap-x snap-mandatory hide-scrollbar scroll-smooth w-full"
+                        className="flex flex-col md:flex-row items-center md:overflow-x-auto gap-12 md:gap-6 lg:gap-8 pb-12 lg:pb-0 md:snap-x md:snap-mandatory hide-scrollbar md:scroll-smooth w-full"
                         ref={scrollRef}
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
@@ -109,20 +109,20 @@ export default function TransFormation() {
                                         </motion.div>
                                     )}
 
-                                    <motion.div variants={itemVariants} className="snap-center shrink-0 w-[90vw] sm:w-[500px] lg:w-[calc(50%-2rem)] xl:w-[700px] bg-card rounded-md overflow-hidden flex flex-col md:flex-row h-auto md:h-[350px] xl:h-[380px] shadow-md border border-border">
+                                    <motion.div variants={itemVariants} className="md:snap-center shrink-0 w-full sm:w-[500px] lg:w-[calc(50%-2rem)] xl:w-[700px] bg-card rounded-md overflow-hidden flex flex-row h-[250px] md:h-[350px] xl:h-[380px] shadow-md border border-border">
 
                                         {/* Text Content */}
-                                        <div className="p-6 md:p-8 xl:p-10 md:w-[35%] flex flex-col justify-center text-left">
-                                            <h4 className="text-[11px] tracking-widest font-bold uppercase text-foreground mb-3">
+                                        <div className="p-3 md:p-6 xl:p-8 w-[25%] md:w-[20%] flex flex-col justify-center text-left">
+                                            <h4 className="text-[9px] md:text-[11px] tracking-widest font-bold uppercase text-foreground mb-1 md:mb-3">
                                                 {formattedName}
                                             </h4>
-                                            <p className="text-muted-foreground text-[13px] xl:text-[14px] leading-relaxed">
+                                            <p className="text-muted-foreground text-[10px] md:text-[13px] xl:text-[14px] leading-relaxed line-clamp-6 md:line-clamp-none">
                                                 {story.title}
                                             </p>
                                         </div>
 
                                         {/* Draggable Interaction Slider */}
-                                        <div className="h-[300px] md:h-full md:w-[65%] relative shrink-0 border-t md:border-t-0 md:border-l border-border/50">
+                                        <div className="h-full w-[75%] md:w-[80%] relative shrink-0 border-l border-border/50">
                                             <DraggableBeforeAfter
                                                 beforeImage={story.beforeImage}
                                                 afterImage={story.afterImage}
@@ -137,13 +137,13 @@ export default function TransFormation() {
                     {/* Centered Scroll Arrows (Overlay) */}
                     <button 
                         onClick={scrollLeft} 
-                        className="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background flex items-center justify-center transition-all text-foreground z-30"
+                        className="hidden md:flex absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background items-center justify-center transition-all text-foreground z-30"
                     >
                         <ArrowLeft size={18} />
                     </button>
                     <button 
                         onClick={scrollRight} 
-                        className="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background flex items-center justify-center transition-all text-foreground z-30"
+                        className="hidden md:flex absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/90 backdrop-blur-sm border border-border shadow-xl hover:scale-105 hover:bg-background items-center justify-center transition-all text-foreground z-30"
                     >
                         <ArrowRight size={18} />
                     </button>

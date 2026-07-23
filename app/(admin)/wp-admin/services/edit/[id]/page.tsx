@@ -45,6 +45,17 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
               beforeTreatment
               afterTreatment
               treatmentProtocol { recommendedProgram frequency duration downtime completeCourse combinationTreatments }
+              seoTitle
+              seoDescription
+              focusKeyword
+              secondaryKeywords
+              seoIntro
+              seoWhatIsIt
+              seoHowItWorks
+              seoWhoItsFor
+              seoWhatToExpect
+              seoCostNote
+              seoWhyBookWithUs
             }
           }
         `,

@@ -146,6 +146,17 @@ const typeDefs = `
     afterTreatment: [String!]!
     keyIngredients: [String!]
     faqs: [ServiceFAQ!]!
+    seoTitle: String
+    seoDescription: String
+    focusKeyword: String
+    secondaryKeywords: [String!]
+    seoIntro: String
+    seoWhatIsIt: String
+    seoHowItWorks: [String!]
+    seoWhoItsFor: [String!]
+    seoWhatToExpect: String
+    seoCostNote: String
+    seoWhyBookWithUs: String
     createdAt: String
     updatedAt: String
   }
@@ -205,6 +216,17 @@ const typeDefs = `
     afterTreatment: [String!]
     keyIngredients: [String!]
     faqs: [ServiceFAQInput!]
+    seoTitle: String
+    seoDescription: String
+    focusKeyword: String
+    secondaryKeywords: [String!]
+    seoIntro: String
+    seoWhatIsIt: String
+    seoHowItWorks: [String!]
+    seoWhoItsFor: [String!]
+    seoWhatToExpect: String
+    seoCostNote: String
+    seoWhyBookWithUs: String
   }
 
   # ─── Consultation ──────────────────────────────────────────────────────────

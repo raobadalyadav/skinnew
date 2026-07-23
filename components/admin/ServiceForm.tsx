@@ -41,6 +41,14 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
     isCustomPricing: initialData?.isCustomPricing || false,
     isActive: initialData?.isActive ?? true,
     order: initialData?.order || 0,
+    seoTitle: initialData?.seoTitle || "",
+    seoDescription: initialData?.seoDescription || "",
+    focusKeyword: initialData?.focusKeyword || "",
+    seoIntro: initialData?.seoIntro || "",
+    seoWhatIsIt: initialData?.seoWhatIsIt || "",
+    seoWhatToExpect: initialData?.seoWhatToExpect || "",
+    seoCostNote: initialData?.seoCostNote || "",
+    seoWhyBookWithUs: initialData?.seoWhyBookWithUs || "",
   });
 
   // --- Complex State ---
@@ -65,6 +73,9 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
 
   const [beforeTreatment, setBeforeTreatment] = useState<string[]>(initialData?.beforeTreatment || []);
   const [afterTreatment, setAfterTreatment] = useState<string[]>(initialData?.afterTreatment || []);
+  const [secondaryKeywords, setSecondaryKeywords] = useState<string[]>(initialData?.secondaryKeywords || []);
+  const [seoHowItWorks, setSeoHowItWorks] = useState<string[]>(initialData?.seoHowItWorks || []);
+  const [seoWhoItsFor, setSeoWhoItsFor] = useState<string[]>(initialData?.seoWhoItsFor || []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
@@ -189,6 +200,18 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
         completeCourse: ${gqlStr(protocol.completeCourse)},
         combinationTreatments: ${gqlStr(protocol.combinationTreatments)}
       }
+
+      seoTitle: ${gqlStr(formData.seoTitle)}
+      seoDescription: ${gqlStr(formData.seoDescription)}
+      focusKeyword: ${gqlStr(formData.focusKeyword)}
+      secondaryKeywords: ${gqlStrArr(secondaryKeywords)}
+      seoIntro: ${gqlStr(formData.seoIntro)}
+      seoWhatIsIt: ${gqlStr(formData.seoWhatIsIt)}
+      seoHowItWorks: ${gqlStrArr(seoHowItWorks)}
+      seoWhoItsFor: ${gqlStrArr(seoWhoItsFor)}
+      seoWhatToExpect: ${gqlStr(formData.seoWhatToExpect)}
+      seoCostNote: ${gqlStr(formData.seoCostNote)}
+      seoWhyBookWithUs: ${gqlStr(formData.seoWhyBookWithUs)}
     `;
 
     const mutation = initialData
@@ -468,6 +491,90 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
                   <Button type="button" variant="ghost" onClick={() => removeStringArrayItem(setAfterTreatment, i)}><Trash2 size={14} /></Button>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* SEO Content */}
+          <div className="bg-card p-6 rounded-xl border border-border shadow-sm flex flex-col gap-5">
+            <h2 className="font-serif text-xl border-b border-border pb-3 text-foreground">SEO Content</h2>
+            <p className="text-xs text-muted-foreground -mt-3">
+              Long-form landing-page copy for search. Leave blank to fall back to the Overview above.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs">SEO Title (&lt;title&gt; tag)</Label>
+                <Input name="seoTitle" value={formData.seoTitle} onChange={handleChange} placeholder="e.g. Carbon Facial Laser Therapy at Home Delhi | Srishti" />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs">Focus Keyword</Label>
+                <Input name="focusKeyword" value={formData.focusKeyword} onChange={handleChange} placeholder="carbon laser facial at home" />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">Meta Description</Label>
+              <textarea name="seoDescription" value={formData.seoDescription} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-20 resize-none" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">Secondary Keywords (comma separated)</Label>
+              <Input
+                value={secondaryKeywords.join(", ")}
+                onChange={e => setSecondaryKeywords(e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                placeholder="carbon laser treatment cost Delhi, pigmentation treatment near me"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">Intro Paragraph (under the H1)</Label>
+              <textarea name="seoIntro" value={formData.seoIntro} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-20 resize-none" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">&quot;What Is It?&quot; (long-form, replaces Overview when filled)</Label>
+              <textarea name="seoWhatIsIt" value={formData.seoWhatIsIt} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-28 resize-none" />
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center">
+                <Label className="text-xs">How The Treatment Works (ordered steps)</Label>
+                <Button type="button" variant="outline" size="sm" onClick={() => addStringArrayItem(setSeoHowItWorks)}><Plus size={14} /></Button>
+              </div>
+              {seoHowItWorks.map((item, i) => (
+                <div key={i} className="flex gap-2">
+                  <Input value={item} onChange={e => handleStringArrayChange(setSeoHowItWorks, i, e.target.value)} />
+                  <Button type="button" variant="ghost" onClick={() => removeStringArrayItem(setSeoHowItWorks, i)}><Trash2 size={14} /></Button>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center">
+                <Label className="text-xs">Who This Is Suited For</Label>
+                <Button type="button" variant="outline" size="sm" onClick={() => addStringArrayItem(setSeoWhoItsFor)}><Plus size={14} /></Button>
+              </div>
+              {seoWhoItsFor.map((item, i) => (
+                <div key={i} className="flex gap-2">
+                  <Input value={item} onChange={e => handleStringArrayChange(setSeoWhoItsFor, i, e.target.value)} />
+                  <Button type="button" variant="ghost" onClick={() => removeStringArrayItem(setSeoWhoItsFor, i)}><Trash2 size={14} /></Button>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">What To Expect</Label>
+              <textarea name="seoWhatToExpect" value={formData.seoWhatToExpect} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-24 resize-none" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">Cost Note (optional)</Label>
+              <textarea name="seoCostNote" value={formData.seoCostNote} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-20 resize-none" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs">Why Book With Us (use [link text](/path) for internal links)</Label>
+              <textarea name="seoWhyBookWithUs" value={formData.seoWhyBookWithUs} onChange={handleChange} className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm h-28 resize-none" />
             </div>
           </div>
         </div>

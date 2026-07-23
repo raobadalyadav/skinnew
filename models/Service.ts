@@ -60,6 +60,19 @@ export interface IService extends Document {
   keyIngredients?: string[];     // for IV drips
   faqs: IServiceFAQ[];
 
+  // SEO landing-page copy (long-form, separate from the clinical fields above)
+  seoTitle?: string;              // <title> tag override
+  seoDescription?: string;        // <meta name="description"> override
+  focusKeyword?: string;
+  secondaryKeywords?: string[];
+  seoIntro?: string;              // opening paragraph under the H1
+  seoWhatIsIt?: string;           // "What Is X?" narrative paragraph(s)
+  seoHowItWorks?: string[];       // ordered step-by-step
+  seoWhoItsFor?: string[];        // "Who This Is Suited For" bullets
+  seoWhatToExpect?: string;
+  seoCostNote?: string;           // optional "X Cost" paragraph
+  seoWhyBookWithUs?: string;      // supports [text](/path) internal links
+
   createdAt: Date;
   updatedAt: Date;
 }
@@ -142,6 +155,17 @@ const ServiceSchema = new Schema<IService>(
         answer: { type: String, required: true },
       }
     ],
+    seoTitle: { type: String, default: "" },
+    seoDescription: { type: String, default: "" },
+    focusKeyword: { type: String, default: "" },
+    secondaryKeywords: [{ type: String }],
+    seoIntro: { type: String, default: "" },
+    seoWhatIsIt: { type: String, default: "" },
+    seoHowItWorks: [{ type: String }],
+    seoWhoItsFor: [{ type: String }],
+    seoWhatToExpect: { type: String, default: "" },
+    seoCostNote: { type: String, default: "" },
+    seoWhyBookWithUs: { type: String, default: "" },
   },
   { timestamps: true }
 );

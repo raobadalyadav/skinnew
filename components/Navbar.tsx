@@ -38,15 +38,11 @@ export default function Navbar() {
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="flex flex-col items-center cursor-pointer"
         >
-          <Link href={"/"}>
-            <Image
+          <Link href={"/"} className="block">
+            <img
               src="/logo.png"
               alt="Shrishti's Aesthetics Logo"
-              width={400}
-              height={400}
-              style={{ width: "auto" }}
-              className="w-auto h-[40px] md:h-[50px] lg:h-[60px] object-contain transition-transform duration-300 hover:scale-105"
-              priority
+              className="h-[40px] md:h-[50px] lg:h-[60px] w-auto object-contain dark:invert transition-transform duration-300 hover:scale-105"
             />
           </Link>
         </motion.div>
@@ -77,33 +73,33 @@ export default function Navbar() {
           className="flex items-center gap-2 md:gap-5"
         >
           {/* Mobile Specific Links */}
-          <div className="flex lg:hidden items-center gap-2 mr-1">
+          <div className="flex lg:hidden items-center gap-3 md:gap-4 ml-1 md:ml-2">
+
             <div
               onClick={() => setGender(gender === 'her' ? 'him' : 'her')}
-              className="relative flex items-center w-[68px] h-[24px] bg-muted/30 rounded-full cursor-pointer border border-border/50 p-[2px]"
+              className="relative flex items-center w-[76px] h-[28px] md:w-[92px] md:h-[34px] bg-muted/30 rounded-full cursor-pointer border border-border/50 p-[2px]"
             >
               <motion.div
-                className="absolute w-[30px] h-[18px] bg-background border border-border/50 rounded-full shadow-sm"
+                className="absolute left-[2px] top-[2px] w-[calc(50%-2px)] h-[calc(100%-4px)] bg-background border border-border/50 rounded-full shadow-sm"
                 animate={{
-                  x: gender === 'him' ? 0 : 32
+                  x: gender === 'him' ? 0 : "100%"
                 }}
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
               />
-              <span className={`flex-1 text-center text-[8px] font-bold z-10 transition-colors ${gender === 'him' ? 'text-primary' : 'text-muted-foreground'}`}>
+              <span className={`flex-1 text-center text-[9px] md:text-[10px] font-bold z-10 transition-colors ${gender === 'him' ? 'text-primary' : 'text-muted-foreground'}`}>
                 HIM
               </span>
-              <span className={`flex-1 text-center text-[8px] font-bold z-10 transition-colors ${gender === 'her' ? 'text-primary' : 'text-muted-foreground'}`}>
+              <span className={`flex-1 text-center text-[9px] md:text-[10px] font-bold z-10 transition-colors ${gender === 'her' ? 'text-primary' : 'text-muted-foreground'}`}>
                 HER
               </span>
             </div>
-            <div className="h-3 w-[1px] bg-border/50 mx-0.5"></div>
-            <Link href="/services" className="text-[9px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
+            <Link href="/services" className="text-[9px] md:text-[10px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
               SERVICES
             </Link>
           </div>
 
           {/* BOOK NOW visible on ALL devices */}
-          <Button 
+          <Button
             onClick={() => router.push('/contact')}
             className="rounded-full text-[9px] md:text-[10px] font-bold tracking-[0.2em] px-4 md:px-7 py-2 md:py-2.5 h-auto transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)]"
           >

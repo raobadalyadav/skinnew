@@ -285,9 +285,9 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
               </select>
             </div>
 
-            <div className="space-y-1.5 opacity-60">
-              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug</Label>
-              <Input type="text" name="slug" value={formData.slug} disabled className="font-mono text-xs bg-muted cursor-not-allowed" />
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug *</Label>
+              <Input type="text" name="slug" value={formData.slug} onChange={handleChange} className="font-mono text-xs" />
             </div>
 
             <div className="space-y-1.5">

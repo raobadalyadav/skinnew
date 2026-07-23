@@ -29,7 +29,7 @@ const itemVariants: Variants = {
 
 export default function StatsBar() {
     return (
-        <section className="bg-background py-8 sm:py-12 border-y border-border/40 overflow-hidden">
+        <section className="bg-primary py-8 sm:py-12 border-y border-border/10 overflow-hidden">
             <div className="pl-5 pr-0 sm:px-8 md:px-16 lg:px-20 max-w-[1600px] mx-auto">
                 <motion.div
                     variants={containerVariants}
@@ -42,14 +42,14 @@ export default function StatsBar() {
                         <motion.div
                             key={label}
                             variants={itemVariants}
-                            className="flex w-[40vw] sm:w-[35vw] md:w-auto shrink-0 items-center gap-3 sm:gap-5 px-4 sm:px-6 md:px-8 lg:px-6 first:pl-0 border-r border-foreground/30 last:border-r-0 snap-start"
+                            className="flex w-[40vw] sm:w-[35vw] md:w-auto shrink-0 items-center gap-3 sm:gap-5 px-4 sm:px-6 md:px-8 lg:px-6 first:pl-0 border-r border-white/20 last:border-r-0 snap-start"
                         >
-                            <Icon className="h-10 w-10 sm:h-12 sm:w-12 text-[#D4AF37] shrink-0 transition-transform duration-500 hover:scale-110 hover:text-foreground" />
+                            <Icon className="h-10 w-10 sm:h-12 sm:w-12 text-[#D4AF37] shrink-0 transition-transform duration-500 hover:scale-110" />
                             <div className="text-left">
-                                <p className="font-serif text-lg sm:text-xl md:text-2xl font-medium text-foreground leading-tight md:whitespace-nowrap">
+                                <p className="font-serif text-lg sm:text-xl md:text-2xl font-medium text-white leading-tight md:whitespace-nowrap">
                                     {value}
                                 </p>
-                                <p className="text-[9px] sm:text-[10px] md:text-xs text-muted-foreground font-sans font-bold uppercase tracking-widest leading-tight md:whitespace-nowrap mt-1">
+                                <p className="text-[9px] sm:text-[10px] md:text-xs text-white/80 font-sans font-bold uppercase tracking-widest leading-tight md:whitespace-nowrap mt-1">
                                     {label}
                                 </p>
                             </div>

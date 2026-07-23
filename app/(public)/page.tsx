@@ -5,7 +5,6 @@ import NewsSection from "@/components/News";
 import YourMoveBanner from "@/components/YourMoveBanner";
 import StatsBar from "@/components/StatusBar";
 import TransFormation from "@/components/TransFormation";
-import BookConsultation from "@/components/BookConsultation";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +20,11 @@ export default function Home() {
     <main className="min-h-screen w-full">
       <Hero />
       <SignatureSection />
-      <StatsBar />
-      <FounderSection />
       <TransFormation />
-      <BookConsultation />
+      <StatsBar />
       <NewsSection />
       <YourMoveBanner />
+      <FounderSection />
 
       {/* ── SEO Content Block (Hidden from UI, visible to crawlers) ── */}
       <section className="sr-only">

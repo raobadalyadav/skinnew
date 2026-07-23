@@ -106,7 +106,7 @@ export default function FounderSection() {
 
             <div className="flex justify-start">
               <Link
-                href="/about"
+                href="/founder"
                 className="inline-flex items-center justify-center w-full sm:w-auto bg-black dark:bg-white hover:bg-black/90 dark:hover:bg-white/90 px-8 py-5 h-auto rounded-full transition-all duration-300 hover:scale-105 shadow-xl"
               >
                 <span className="text-white !text-white dark:text-black dark:!text-black text-[11px] font-bold tracking-[0.2em] uppercase">

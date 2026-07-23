@@ -39,7 +39,7 @@ export default function AboutPage() {
         >
           <div className="relative w-full aspect-[4/5] max-w-md mx-auto lg:max-w-none rounded-[2rem] overflow-hidden shadow-2xl group border border-border/50">
             <Image
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop"
+              src="/founder1.png"
               alt="Srishti - Founder"
               fill
               priority
@@ -143,119 +143,57 @@ export default function AboutPage() {
         </motion.div>
       </section>
 
-      {/* Mission Section */}
-      <section className="w-full max-w-[1400px] mx-auto px-6 md:px-16 py-24 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="order-2 lg:order-1"
-        >
-          <motion.p variants={fadeUp} className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-4">
-            Mission
-          </motion.p>
-          <motion.h2 variants={fadeUp} className="font-serif text-[clamp(40px,5vw,72px)] leading-[1.05] mb-8">
-            Empowering True Transformation
-          </motion.h2>
-          <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed max-w-xl">
-            <p>
-              At Skins By Srishti, our mission is to empower individuals to achieve lasting confidence, optimal wellness, and timeless beauty through science-backed aesthetic, regenerative, and holistic health solutions.
-            </p>
-            <p>
-              Inspired by founder Srishti's own journey of overcoming PCOD, metabolic challenges like — Thyroid issues, Diabetes, Fatty Liver, skin concerns (Dark, Active acne, Scars etc.), and lifestyle-related health issues, we believe that true transformation begins from within. Our purpose is to address not only the visible signs of aging and skin concerns but also the underlying factors that influence overall health, vitality, and well-being.
-            </p>
-            <p>
-              Through personalized care, advanced technologies, evidence-based treatments, and a commitment to excellence, we strive to deliver transformative experiences that help our clients look better, feel stronger, and live healthier.
-            </p>
-            <p>
-              We are dedicated to redefining modern aesthetics by creating a space where beauty meets wellness, luxury meets science, and every individual is empowered to become the most confident and healthiest version of themselves.
-            </p>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
-            <div className="flex flex-col gap-3">
-              <ShieldCheck className="text-primary w-8 h-8" />
-              <h4 className="font-bold text-foreground">Science-Backed</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">Evidence-based treatments leveraging modern clinical advancements.</p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <Sparkles className="text-primary w-8 h-8" />
-              <h4 className="font-bold text-foreground">Holistic Approach</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">Focusing on both aesthetic appeal and internal metabolic health.</p>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="order-1 lg:order-2 relative"
-        >
-          <div className="w-full aspect-[4/3] overflow-hidden rounded-[2rem] bg-card relative shadow-2xl group border border-border/50">
-            <Image
-              src="https://images.unsplash.com/photo-1614859324967-bdf3dcba108d?q=80&w=1200&auto=format&fit=crop"
-              alt="Mission and Wellness"
-              fill
-              className="object-cover transition-transform duration-1000 group-hover:scale-105"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
-          <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] -z-10 blur-xl" />
-        </motion.div>
-      </section>
-
-      {/* Vision Section */}
+      {/* Mission & Vision Section */}
       <section className="w-full relative py-24 md:py-40">
         <div className="absolute inset-0 bg-muted/30 -z-20" />
-        <div className="max-w-[1400px] mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeUp}
-            className="relative"
-          >
-            <div className="w-full aspect-square overflow-hidden rounded-[2rem] bg-card relative shadow-2xl group border border-border/50">
-              <Image
-                src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1200&auto=format&fit=crop"
-                alt="Vegan Stem Cell Innovation"
-                fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
 
-            {/* Glassmorphic Feature Card */}
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] bg-background/90 backdrop-blur-xl border border-border shadow-2xl p-6 md:p-8 rounded-3xl z-10">
-              <div className="flex items-center gap-4 mb-3">
-                <div className="bg-primary/20 p-2.5 rounded-full text-primary">
-                  <Leaf size={24} />
-                </div>
-                <h3 className="font-serif text-xl md:text-2xl text-foreground">Vegan Stem Cells</h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                India's first aesthetics brand to introduce 100% Vegan, Cruelty-free Stem Cells derived from Orchid flowers & Apples, possessing the ultimate power to regenerate your skin's building blocks.
-              </p>
-            </div>
-          </motion.div>
-
+          {/* Mission Column */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="pt-16 lg:pt-0"
+          >
+            <motion.p variants={fadeUp} className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-4">
+              Mission
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="font-serif text-[clamp(36px,4.5vw,60px)] leading-[1.05] mb-8 text-foreground">
+              Empowering True Transformation
+            </motion.h2>
+            <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed">
+              <p>
+                At Skins By Srishti, our mission is to empower individuals to achieve lasting confidence, optimal wellness, and timeless beauty through science-backed aesthetic, regenerative, and holistic health solutions.
+              </p>
+              <p>
+                Inspired by founder Srishti's own journey of overcoming PCOD, metabolic challenges like — Thyroid issues, Diabetes, Fatty Liver, skin concerns (Dark, Active acne, Scars etc.), and lifestyle-related health issues, we believe that true transformation begins from within. Our purpose is to address not only the visible signs of aging and skin concerns but also the underlying factors that influence overall health, vitality, and well-being.
+              </p>
+              <p>
+                Through personalized care, advanced technologies, evidence-based treatments, and a commitment to excellence, we strive to deliver transformative experiences that help our clients look better, feel stronger, and live healthier.
+              </p>
+              <p>
+                We are dedicated to redefining modern aesthetics by creating a space where beauty meets wellness, luxury meets science, and every individual is empowered to become the most confident and healthiest version of themselves.
+              </p>
+            </motion.div>
+
+           
+          </motion.div>
+
+          {/* Vision Column */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+            className="lg:border-l lg:border-border lg:pl-16"
           >
             <motion.p variants={fadeUp} className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-4">
               Vision
             </motion.p>
-            <motion.h2 variants={fadeUp} className="font-serif text-[clamp(40px,5vw,72px)] leading-[1.05] mb-8 text-foreground">
+            <motion.h2 variants={fadeUp} className="font-serif text-[clamp(36px,4.5vw,60px)] leading-[1.05] mb-8 text-foreground">
               Redefining Modern Aesthetics
             </motion.h2>
-            <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed max-w-xl">
+            <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed">
               <p>
                 To become India's most trusted destination for transformative aesthetic, regenerative, and wellness solutions, empowering individuals to achieve lifelong confidence, optimal health, and graceful aging.
               </p>
@@ -272,6 +210,8 @@ export default function AboutPage() {
                 At Skins By Srishti, we strive to lead the evolution of beauty and wellness by integrating advanced aesthetics, regenerative medicine, longevity-focused therapies, and personalized healthcare into a seamless luxury experience that inspires transformation from within.
               </p>
             </motion.div>
+
+        
           </motion.div>
         </div>
       </section>

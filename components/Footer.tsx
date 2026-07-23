@@ -139,7 +139,7 @@ export default function Footer() {
                   { name: "Magazines", href: "/magazines" },
                   { name: "Clinical Science", href: "/science" },
                   { name: "Blogs", href: "/blog" },
-                  { name: "Book Appointment", href: "/book" }
+                  { name: "Book Appointment", href: "/contact" }
                 ].map((item) => (
                   <li key={item.name}>
                     <Link
@@ -161,13 +161,11 @@ export default function Footer() {
               </h3>
               <ul className="flex flex-col gap-4">
                 {[
-                  { name: "Vegan Stem Cell IV Drip", href: "/services/vegan-stem-cell-iv-drip" },
-                  { name: "Skin Brightening IV Drip", href: "/services/skin-brightening-iv-drip" },
-                  { name: "GFC Hair Treatment", href: "/services/gfc-hair-treatment" },
-                  { name: "PRP Face Rejuvenation", href: "/services/prp-face-rejuvenation" },
-                  { name: "Carbon Facial Laser Therapy", href: "/services/carbon-facial-laser-therapy" },
-                  { name: "HIFU Face & Neck", href: "/services/hifu-face-neck" },
-                  { name: "Acne Treatment", href: "/services/acne-treatment" }
+                  { name: "Stem Cell IV Drips", href: "/services/stem-cell-iv-drips" },
+                  { name: "Face Treatments", href: "/services/face" },
+                  { name: "Skin Treatments", href: "/services/skin" },
+                  { name: "Hair Treatments", href: "/services/hair" },
+                  { name: "Non-Invasive Fat Loss", href: "/services/fat-loss" },
                 ].map((item) => (
                   <li key={item.name}>
                     <Link
@@ -245,7 +243,7 @@ export default function Footer() {
             href="https://wa.me/919773579126?text=Hi Srishti! I'd like to book a consultation at Skins By Srishti. Please let me know the available slots. 🙏"
             target="_blank"
             rel="noreferrer"
-            className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_40px_rgba(37,211,102,0.3)] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110"
+            className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary text-primary-foreground shadow-[0_10px_40px_rgba(1,64,62,0.35)] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110"
           >
             <FaWhatsapp size={28} />
           </Link>

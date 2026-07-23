@@ -43,7 +43,7 @@ export default function Navbar() {
             <img
               src="/logo.png"
               alt="Shrishti's Aesthetics Logo"
-              className="h-[40px] md:h-[50px] lg:h-[60px] w-auto object-contain dark:invert transition-transform duration-300 hover:scale-105"
+              className="h-[40px] md:h-[50px] lg:h-[60px] w-auto object-contain transition-transform duration-300 hover:scale-105"
             />
           </Link>
         </motion.div>

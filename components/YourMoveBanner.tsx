@@ -43,8 +43,7 @@ export default function YourMoveBanner() {
               color: "transparent",
             }}
           >
-            Timeless<br />Radiance
-          </h2>
+          Beyond skincare into regeneration          </h2>
           <span
             className="w-[clamp(18px,2.2vw,46px)] h-[clamp(18px,2.2vw,46px)] bg-primary rounded-full shrink-0 ml-[clamp(6px,1vw,14px)] mb-[clamp(4px,1vw,12px)] inline-block"
           />

@@ -16,6 +16,7 @@ export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const chevronRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   const frameCount = 240; // 240 frames extracted via FFmpeg
 
@@ -89,6 +90,20 @@ export default function Hero() {
       );
     }
 
+    // 3. Fade out the dark overlay in lockstep with the text, so once the copy
+    // is gone the video is at full, unobstructed brightness for the rest of the scrub
+    if (overlayRef.current) {
+      tl.to(
+        overlayRef.current,
+        {
+          opacity: 0,
+          ease: "power2.inOut",
+          duration: 0.3,
+        },
+        0
+      );
+    }
+
     return () => {
       tl.scrollTrigger?.kill();
       tl.kill();
@@ -108,8 +123,8 @@ export default function Hero() {
             ref={canvasRef}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          {/* Dark overlay to make text pop in both dark/light modes */}
-          <div className="absolute inset-0 bg-black/40" />
+          {/* Dark overlay to make text pop — fades out once the copy is gone so the video reads at full brightness */}
+          <div ref={overlayRef} className="absolute inset-0 bg-black/40" />
         </div>
 
         {/* Hero Copy */}

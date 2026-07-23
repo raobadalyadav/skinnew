@@ -2,25 +2,45 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { motion } from "framer-motion";
-import { Loader2, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { Loader2, ArrowUpRight, Sparkles, CheckCircle2, Stethoscope } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
-const DEFAULT_SERVICES = [
+const FALLBACK_SERVICES = [
   "Vegan Stem Cell IV Drip",
-  "Skin Brightening IV Drip",
+  "Skin Lightening IV Drip",
   "GFC Hair Treatment",
-  "PRP Face Rejuvenation",
   "Carbon Facial Laser Therapy",
   "HIFU Face & Neck",
-  "Acne Treatment",
-  "Other / Not Sure"
+  "Other / Not Sure",
 ];
+
+interface ServiceOption {
+  _id: string;
+  name: string;
+  slug: string;
+  signatureCategory?: string;
+  category: string;
+}
 
 function BookConsultationInner({ defaultService }: { defaultService?: string }) {
   const searchParams = useSearchParams();
-  const requestedService = defaultService || searchParams.get("service");
 
-  const [servicesList, setServicesList] = useState(DEFAULT_SERVICES);
+  // Structured booking context carried over from a treatment's detail page
+  const serviceId = defaultService ? undefined : searchParams.get("serviceId");
+  const serviceName = defaultService || searchParams.get("serviceName");
+  const serviceSlug = searchParams.get("serviceSlug") || "";
+  const serviceCategory = searchParams.get("serviceCategory") || "";
+  const variantName = searchParams.get("variantName") || "";
+  const variantArea = searchParams.get("variantArea") || "";
+  const variantSessions = searchParams.get("variantSessions") || "";
+  const variantPrice = searchParams.get("variantPrice") || "";
+  const isCustomPricing = searchParams.get("customPricing") === "true";
+
+  const hasLockedService = !!(serviceId && serviceName);
+
+  const [serviceOptions, setServiceOptions] = useState<ServiceOption[]>([]);
+  const [loadingServices, setLoadingServices] = useState(!hasLockedService);
+  const [selectedServiceId, setSelectedServiceId] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -28,25 +48,32 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     name: "",
     email: "",
     phone: "",
-    serviceOfInterest: "",
     message: "",
   });
   const [error, setError] = useState("");
 
-  // Auto-fill from URL
+  // When there's no locked service context, fetch the live catalog for the dropdown
   useEffect(() => {
-    if (requestedService) {
-      if (!DEFAULT_SERVICES.includes(requestedService)) {
-        setServicesList((prev) => {
-          if (prev.includes(requestedService)) return prev;
-          return [requestedService, ...prev];
-        });
+    if (hasLockedService) return;
+    let cancelled = false;
+    async function fetchServices() {
+      try {
+        const res = await fetch("/api/services?limit=100");
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data.data)) {
+          setServiceOptions(data.data);
+        }
+      } catch {
+        // Fall back silently to the plain-text "Other" option below
+      } finally {
+        if (!cancelled) setLoadingServices(false);
       }
-      setFormData((prev) => ({ ...prev, serviceOfInterest: requestedService }));
     }
-  }, [requestedService]);
+    fetchServices();
+    return () => { cancelled = true; };
+  }, [hasLockedService]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -54,7 +81,12 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     e.preventDefault();
     setError("");
 
-    if (!formData.name || !formData.email || !formData.phone || !formData.serviceOfInterest) {
+    const chosenService = serviceOptions.find((s) => s._id === selectedServiceId);
+    const effectiveServiceOfInterest = hasLockedService
+      ? `${serviceName}${variantName ? ` — ${variantName}` : ""}`
+      : chosenService?.name || selectedServiceId || "Other / Not Sure";
+
+    if (!formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedServiceId)) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -62,21 +94,47 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     setLoading(true);
 
     try {
+      const payload = {
+        ...formData,
+        serviceOfInterest: effectiveServiceOfInterest,
+        ...(hasLockedService
+          ? {
+              serviceId,
+              serviceName,
+              serviceSlug,
+              serviceCategory,
+              variantName,
+              variantArea,
+              variantSessions,
+              variantPrice,
+              isCustomPricing,
+            }
+          : chosenService
+          ? {
+              serviceId: chosenService._id,
+              serviceName: chosenService.name,
+              serviceSlug: chosenService.slug,
+              serviceCategory: chosenService.signatureCategory || chosenService.category,
+            }
+          : {}),
+      };
+
       const res = await fetch("/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
 
       if (data.success) {
         setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", serviceOfInterest: requestedService || "", message: "" });
+        setFormData({ name: "", email: "", phone: "", message: "" });
+        setSelectedServiceId("");
       } else {
         setError(data.message || "Something went wrong.");
       }
-    } catch (err) {
+    } catch {
       setError("Network error. Please try again later.");
     } finally {
       setLoading(false);
@@ -85,7 +143,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative z-10">
-      
+
       {/* Left Column: Text & Context */}
       <div className="lg:col-span-5 flex flex-col justify-center">
         <motion.span
@@ -97,8 +155,8 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         >
           <Sparkles size={12} className="fill-current" /> Begin Your Journey
         </motion.span>
-        
-        <motion.h2 
+
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -149,14 +207,14 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         >
           {submitted ? (
             <div className="flex flex-col items-center justify-center text-center py-20 relative">
-              
+
               {/* Firecracker (Fataka) Particles */}
               {[...Array(20)].map((_, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 1, scale: 0, x: 0, y: 0 }}
-                  animate={{ 
-                    opacity: 0, 
+                  animate={{
+                    opacity: 0,
                     scale: [0, 1, 0.5],
                     x: (Math.random() - 0.5) * 300,
                     y: (Math.random() - 0.5) * 300,
@@ -169,28 +227,28 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 />
               ))}
 
-              <motion.div 
+              <motion.div
                 initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", bounce: 0.5, duration: 0.8 }}
                 className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 relative z-10"
               >
                 <CheckCircle2 size={40} className="text-primary" />
               </motion.div>
 
-              <motion.h3 
+              <motion.h3
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
                 className="font-serif text-3xl font-bold text-foreground mb-4 relative z-10"
               >
                 Request Received.
               </motion.h3>
 
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
                 className="text-muted-foreground max-w-sm mx-auto mb-10 relative z-10"
               >
                 Thank you for reaching out. A member of our concierge team will contact you shortly to schedule your consultation.
               </motion.p>
-              
-              <button 
+
+              <button
                 onClick={() => setSubmitted(false)}
                 className="text-xs uppercase tracking-widest font-bold text-muted-foreground hover:text-foreground transition-colors relative z-10"
               >
@@ -199,21 +257,21 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-6 relative z-10">
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Full Name *</label>
-                  <input 
+                  <input
                     type="text" name="name" required
                     value={formData.name} onChange={handleChange}
                     className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
                     placeholder="Jane Doe"
                   />
                 </div>
-                
+
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Phone Number *</label>
-                  <input 
+                  <input
                     type="tel" name="phone" required
                     value={formData.phone} onChange={handleChange}
                     className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
@@ -224,7 +282,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
 
               <div className="flex flex-col gap-2">
                 <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address *</label>
-                <input 
+                <input
                   type="email" name="email" required
                   value={formData.email} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
@@ -232,21 +290,58 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
-                <select 
-                  name="serviceOfInterest" required
-                  value={formData.serviceOfInterest} onChange={handleChange}
-                  className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
-                >
-                  <option value="" disabled>Select a treatment...</option>
-                  {servicesList.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </div>
+              {hasLockedService ? (
+                <div className="flex flex-col gap-2">
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Booking Summary</label>
+                  <div className="flex items-start gap-4 bg-primary/5 border border-primary/20 px-5 py-4 rounded-xl">
+                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary/10 text-primary shrink-0">
+                      <Stethoscope size={16} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-serif text-base font-medium text-foreground leading-snug">{serviceName}</p>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-muted-foreground">
+                        {variantArea && <span>{variantArea}</span>}
+                        {variantSessions && <span>{variantSessions} Sessions</span>}
+                        {isCustomPricing ? (
+                          <span className="font-semibold text-primary">Custom Pricing</span>
+                        ) : variantPrice ? (
+                          <span className="font-semibold text-primary">₹{Number(variantPrice).toLocaleString("en-IN")}</span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
+                  <select
+                    required
+                    value={selectedServiceId}
+                    onChange={(e) => setSelectedServiceId(e.target.value)}
+                    disabled={loadingServices}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none disabled:opacity-60"
+                  >
+                    <option value="" disabled>
+                      {loadingServices ? "Loading treatments..." : "Select a treatment..."}
+                    </option>
+                    {serviceOptions.length > 0
+                      ? serviceOptions
+                          .slice()
+                          .sort((a, b) => a.name.localeCompare(b.name))
+                          .map((s) => (
+                            <option key={s._id} value={s._id}>{s.name}</option>
+                          ))
+                      : !loadingServices && FALLBACK_SERVICES.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                    <option value="other">Other / Not Sure</option>
+                  </select>
+                </div>
+              )}
 
               <div className="flex flex-col gap-2">
                 <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Additional Notes (Optional)</label>
-                <textarea 
+                <textarea
                   name="message" rows={4}
                   value={formData.message} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none resize-none"
@@ -258,7 +353,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 <p className="text-red-500 text-xs font-medium ml-1">{error}</p>
               )}
 
-              <button 
+              <button
                 type="submit" disabled={loading}
                 className="group w-full flex items-center justify-center gap-3 bg-black dark:bg-white hover:bg-black/90 dark:hover:bg-white/90 text-white !text-white dark:text-black dark:!text-black py-5 rounded-2xl transition-all duration-300 mt-4 disabled:opacity-70 disabled:cursor-not-allowed"
               >
@@ -288,7 +383,7 @@ export default function BookConsultation({ defaultService }: { defaultService?: 
     <section id="contact" className="py-24 md:py-32 bg-muted/30 border-t border-border/40 relative overflow-hidden">
       {/* Decorative Glow */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-      
+
       <Suspense fallback={<div className="h-[600px] w-full flex items-center justify-center"><Loader2 className="animate-spin text-primary" /></div>}>
         <BookConsultationInner defaultService={defaultService} />
       </Suspense>

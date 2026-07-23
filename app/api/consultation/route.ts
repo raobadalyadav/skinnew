@@ -7,7 +7,22 @@ export async function POST(req: Request) {
     await dbConnect();
     const body = await req.json();
 
-    const { name, email, phone, serviceOfInterest, message } = body;
+    const {
+      name,
+      email,
+      phone,
+      serviceOfInterest,
+      message,
+      serviceId,
+      serviceName,
+      serviceSlug,
+      serviceCategory,
+      variantName,
+      variantArea,
+      variantSessions,
+      variantPrice,
+      isCustomPricing,
+    } = body;
 
     // Basic validation
     if (!name || !email || !phone || !serviceOfInterest) {
@@ -18,18 +33,27 @@ export async function POST(req: Request) {
     }
 
     // Save to Database
-    const newConsultation = await Consultation.create({
+    await Consultation.create({
       name,
       email,
       phone,
       serviceOfInterest,
       message: message || "",
+      ...(serviceId ? { serviceId } : {}),
+      serviceName: serviceName || "",
+      serviceSlug: serviceSlug || "",
+      serviceCategory: serviceCategory || "",
+      variantName: variantName || "",
+      variantArea: variantArea || "",
+      variantSessions: variantSessions ? Number(variantSessions) : null,
+      variantPrice: variantPrice ? Number(variantPrice) : null,
+      isCustomPricing: !!isCustomPricing,
     });
 
     return NextResponse.json(
-      { 
-        success: true, 
-        message: "Your consultation request has been received. Our team will contact you shortly." 
+      {
+        success: true,
+        message: "Your consultation request has been received. Our team will contact you shortly."
       },
       { status: 201 }
     );

@@ -7,6 +7,18 @@ export interface IConsultation extends Document {
   serviceOfInterest: string;
   message?: string;
   status: "pending" | "contacted" | "booked" | "completed";
+
+  // Structured link to the exact service + variant/package the visitor was viewing when they booked
+  serviceId?: mongoose.Types.ObjectId;
+  serviceName?: string;
+  serviceSlug?: string;
+  serviceCategory?: string;      // signatureCategory slug, e.g. "face" — used to rebuild the public URL
+  variantName?: string;          // e.g. "8 Sessions – Full Face"
+  variantArea?: string;          // e.g. "Full Face"
+  variantSessions?: number;      // e.g. 8
+  variantPrice?: number;         // in INR, snapshot at time of booking
+  isCustomPricing?: boolean;
+
   createdAt: Date;
 }
 
@@ -16,13 +28,22 @@ const ConsultationSchema = new Schema<IConsultation>({
   phone: { type: String, required: true },
   serviceOfInterest: { type: String, required: true },
   message: { type: String, required: false },
-  status: { 
-    type: String, 
+  status: {
+    type: String,
     enum: ["pending", "contacted", "booked", "completed"],
-    default: "pending" 
+    default: "pending"
   },
+  serviceId: { type: Schema.Types.ObjectId, ref: "Service", required: false },
+  serviceName: { type: String, default: "" },
+  serviceSlug: { type: String, default: "" },
+  serviceCategory: { type: String, default: "" },
+  variantName: { type: String, default: "" },
+  variantArea: { type: String, default: "" },
+  variantSessions: { type: Number, default: null },
+  variantPrice: { type: Number, default: null },
+  isCustomPricing: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 
-export const Consultation: Model<IConsultation> = 
+export const Consultation: Model<IConsultation> =
   mongoose.models.Consultation || mongoose.model<IConsultation>("Consultation", ConsultationSchema);

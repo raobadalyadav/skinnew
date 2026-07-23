@@ -43,6 +43,7 @@ interface Service {
   description: string;
   tagline: string;
   category: string;
+  signatureCategory?: string;
   suitableFor: string;
   duration: string;
   image: string;
@@ -221,6 +222,22 @@ export default function ServiceDetailView() {
   const gifsToUse = gender === "him" && service.gifsMen?.length > 0 ? service.gifsMen : service.gifsWomen;
   const hasSeoOverview = !!(service.seoIntro || service.seoWhatIsIt);
 
+  // Carry the exact treatment + selected package/area through to the booking form
+  const bookingParams = new URLSearchParams();
+  bookingParams.set("serviceId", service._id);
+  bookingParams.set("serviceName", service.name);
+  bookingParams.set("serviceSlug", service.slug);
+  bookingParams.set("serviceCategory", service.signatureCategory || service.category);
+  if (service.isCustomPricing) {
+    bookingParams.set("customPricing", "true");
+  } else if (activeVariant) {
+    bookingParams.set("variantName", activeVariant.name);
+    if (activeVariant.area) bookingParams.set("variantArea", activeVariant.area);
+    if (activeVariant.sessions) bookingParams.set("variantSessions", String(activeVariant.sessions));
+    bookingParams.set("variantPrice", String(activeVariant.price));
+  }
+  const bookingHref = `/contact?${bookingParams.toString()}`;
+
   return (
     <main className="min-h-screen bg-background selection:bg-primary/20 relative">
       {/* Ambient Glow */}
@@ -337,6 +354,15 @@ export default function ServiceDetailView() {
                   </motion.div>
                 ))}
               </div>
+
+              <Link
+                href={bookingHref}
+                className="group mt-6 inline-flex items-center justify-center gap-2 px-8 py-4 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.02] shadow-xl w-fit"
+              >
+                <span className="flex items-center gap-2 text-white dark:text-black font-bold text-[11px] uppercase tracking-[0.2em]">
+                  Book {activeVariant ? activeVariant.name : "This Treatment"} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
             </motion.div>
           </div>
 
@@ -660,7 +686,7 @@ export default function ServiceDetailView() {
           </p>
           <div className="flex justify-center">
             <Link
-              href="/contact"
+              href={bookingHref}
               className="group flex items-center justify-center gap-2 px-10 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-xl"
             >
               <span className="flex items-center gap-2 text-white dark:text-black font-bold text-[11px] uppercase tracking-[0.2em]">

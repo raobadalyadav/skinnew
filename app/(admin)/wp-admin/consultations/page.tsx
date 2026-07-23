@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search, Phone, Mail, MoreHorizontal, Check, Clock, CalendarDays } from "lucide-react";
+import Link from "next/link";
+import { Search, Phone, Mail, MoreHorizontal, Check, Clock, CalendarDays, ExternalLink, Tag } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -51,6 +52,14 @@ export default function ConsultationsAdminPage() {
                   message
                   status
                   createdAt
+                  serviceName
+                  serviceSlug
+                  serviceCategory
+                  variantName
+                  variantArea
+                  variantSessions
+                  variantPrice
+                  isCustomPricing
                 }
                 meta {
                   totalPages
@@ -198,8 +207,43 @@ export default function ConsultationsAdminPage() {
                         <div className="flex items-center gap-1.5"><Mail size={12} /> {c.email}</div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm font-medium">
-                      {c.serviceOfInterest}
+                    <TableCell className="text-sm">
+                      {c.serviceName ? (
+                        <div className="flex flex-col gap-1 max-w-[220px]">
+                          {c.serviceSlug && c.serviceCategory ? (
+                            <Link
+                              href={`/services/${c.serviceCategory}/${c.serviceSlug}`}
+                              target="_blank"
+                              className="font-medium text-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+                            >
+                              {c.serviceName} <ExternalLink size={11} className="shrink-0 opacity-60" />
+                            </Link>
+                          ) : (
+                            <span className="font-medium text-foreground">{c.serviceName}</span>
+                          )}
+                          {(c.variantArea || c.variantSessions || c.variantName || c.isCustomPricing || c.variantPrice) && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {c.variantArea && (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-muted text-muted-foreground px-2 py-0.5 rounded-full">
+                                  <Tag size={9} /> {c.variantArea}
+                                </span>
+                              )}
+                              {c.variantSessions && (
+                                <span className="text-[10px] font-medium bg-muted text-muted-foreground px-2 py-0.5 rounded-full">
+                                  {c.variantSessions} Sessions
+                                </span>
+                              )}
+                              {c.isCustomPricing ? (
+                                <span className="text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">Custom Pricing</span>
+                              ) : c.variantPrice ? (
+                                <span className="text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">₹{Number(c.variantPrice).toLocaleString("en-IN")}</span>
+                              ) : null}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="font-medium">{c.serviceOfInterest}</span>
+                      )}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       {new Date(parseInt(c.createdAt)).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}

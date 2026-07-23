@@ -238,6 +238,15 @@ const typeDefs = `
     serviceOfInterest: String!
     message: String
     status: String!
+    serviceId: ID
+    serviceName: String
+    serviceSlug: String
+    serviceCategory: String
+    variantName: String
+    variantArea: String
+    variantSessions: Int
+    variantPrice: Float
+    isCustomPricing: Boolean
     createdAt: String
   }
 
@@ -247,6 +256,15 @@ const typeDefs = `
     phone: String!
     serviceOfInterest: String!
     message: String
+    serviceId: ID
+    serviceName: String
+    serviceSlug: String
+    serviceCategory: String
+    variantName: String
+    variantArea: String
+    variantSessions: Int
+    variantPrice: Float
+    isCustomPricing: Boolean
   }
 
   # ─── Newsletter ──────────────────────────────────────────────────────────────

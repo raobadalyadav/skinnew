@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useGender } from "@/context/GenderContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,13 +32,23 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 // Static editorial cover per Signature pillar — used here instead of the
-// gender-toggled treatment GIFs shown elsewhere on the site.
-const SIGNATURE_CATEGORY_IMAGES: Record<string, string> = {
+// gender-toggled treatment GIFs shown elsewhere on the site. The IV Drip photo
+// is shared across both genders (no separate men's shoot exists for it);
+// the other four pillars have distinct man/woman photography.
+const SIGNATURE_CATEGORY_IMAGES_HER: Record<string, string> = {
   "stem-cell-iv-drips": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830573/skinsbysrishti/signature-categories/stem-cell-iv-drips.png",
-  "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830578/skinsbysrishti/signature-categories/face.png",
-  "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830580/skinsbysrishti/signature-categories/skin.png",
-  "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830582/skinsbysrishti/signature-categories/hair.png",
-  "fat-loss": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830584/skinsbysrishti/signature-categories/fat-loss.png",
+  "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832097/skinsbysrishti/signature-categories/women/face.png",
+  "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832100/skinsbysrishti/signature-categories/women/skin.png",
+  "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832103/skinsbysrishti/signature-categories/women/hair.png",
+  "fat-loss": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832105/skinsbysrishti/signature-categories/women/fat-loss.png",
+};
+
+const SIGNATURE_CATEGORY_IMAGES_HIM: Record<string, string> = {
+  "stem-cell-iv-drips": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830573/skinsbysrishti/signature-categories/stem-cell-iv-drips.png",
+  "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832108/skinsbysrishti/signature-categories/men/face.png",
+  "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832110/skinsbysrishti/signature-categories/men/skin.png",
+  "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832112/skinsbysrishti/signature-categories/men/hair.png",
+  "fat-loss": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832113/skinsbysrishti/signature-categories/men/fat-loss.png",
 };
 
 // ─── GSAP scattered photo layout positions (Desktop only) ──────────────────────
@@ -71,6 +82,7 @@ const PHOTO_LAYOUTS = [
 
 // ─────────────────────────────────────────────────────────────────────────────
 export default function SignatureSection() {
+  const { gender } = useGender();
   const [services, setServices] = useState<Service[]>([]);
   const [, setLoading] = useState(true);
 
@@ -143,7 +155,8 @@ export default function SignatureSection() {
   const getImage = (service: Service | undefined) => {
     if (!service) return null;
     const key = service.signatureCategory || service.category;
-    return SIGNATURE_CATEGORY_IMAGES[key] || service.image || null;
+    const map = gender === "him" ? SIGNATURE_CATEGORY_IMAGES_HIM : SIGNATURE_CATEGORY_IMAGES_HER;
+    return map[key] || service.image || null;
   };
 
   return (

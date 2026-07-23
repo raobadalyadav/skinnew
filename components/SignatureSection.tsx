@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useGender } from "@/context/GenderContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,10 +14,12 @@ interface Service {
   _id: string;
   name: string;
   slug: string;
-  tagline?: string;
   category: string;
+  signatureCategory?: string;
   duration: string;
   image: string;
+  gifsWomen?: string[];
+  gifsMen?: string[];
   variants?: { name: string; price: number; label?: string }[];
 }
 
@@ -61,6 +64,7 @@ const PHOTO_LAYOUTS = [
 export default function SignatureSection() {
   const [services, setServices] = useState<Service[]>([]);
   const [, setLoading] = useState(true);
+  const { gender } = useGender();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const photoRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -128,7 +132,12 @@ export default function SignatureSection() {
     return () => ctx.revert();
   }, [services]);
 
-  const getImage = (idx: number) => services[idx]?.image || null;
+  const getImage = (service: Service | undefined) => {
+    if (!service) return null;
+    if (service.image) return service.image;
+    const gifs = gender === "him" && service.gifsMen && service.gifsMen.length > 0 ? service.gifsMen : service.gifsWomen;
+    return gifs && gifs.length > 0 ? gifs[0] : null;
+  };
 
   return (
     <section className="w-full bg-background relative">
@@ -143,7 +152,7 @@ export default function SignatureSection() {
       {/* ── 2. Mobile View: Sticky Stacking Cards ── */}
       <div className="block md:hidden relative w-full pb-16 px-4 space-y-4">
         {services.map((service, i) => {
-          const href = `/services/${service.slug}`;
+          const href = service.signatureCategory ? `/services/${service.signatureCategory}` : `/services/${service.category}`;
           return (
             <Link
               href={href}
@@ -152,13 +161,20 @@ export default function SignatureSection() {
               style={{ zIndex: i + 1 }}
             >
               <div className="absolute inset-0">
-                <Image
-                  src={service.image}
-                  alt={service.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
+                {getImage(service) ? (
+                  <Image
+                    src={getImage(service)!}
+                    alt={service.name}
+                    fill
+                    unoptimized
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-muted flex items-center justify-center">
+                    <Sparkles className="text-muted-foreground/30" size={40} />
+                  </div>
+                )}
               </div>
               <div className="absolute inset-0 bg-black/10" />
 
@@ -189,9 +205,9 @@ export default function SignatureSection() {
         className="hidden md:block relative w-full h-[100vh] min-h-[700px] overflow-hidden"
       >
         {PHOTO_LAYOUTS.map((layout, i) => {
-          const imgSrc = getImage(i);
           const service = services[i];
-          const href = service ? `/services/${service.slug}` : "#";
+          const imgSrc = getImage(service);
+          const href = service ? (service.signatureCategory ? `/services/${service.signatureCategory}` : `/services/${service.category}`) : "#";
 
           return (
             <Link
@@ -212,11 +228,14 @@ export default function SignatureSection() {
                   src={imgSrc}
                   alt={service?.name || `Treatment ${i + 1}`}
                   fill
+                  unoptimized
                   className="object-cover block transition-transform duration-500 group-hover:scale-110"
                   sizes="35vw"
                 />
               ) : (
-                <div className="w-full h-full bg-muted animate-pulse" />
+                <div className="w-full h-full bg-muted flex items-center justify-center">
+                  <Sparkles className="text-muted-foreground/30" size={40} />
+                </div>
               )}
 
               {/* Dark hover overlay */}

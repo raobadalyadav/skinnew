@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { useGender } from "@/context/GenderContext";
 const navLinks = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
@@ -21,7 +22,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [gender, setGender] = useState<'her' | 'him'>('her');
+  const { gender, setGender } = useGender();
   const router = useRouter();
 
   useEffect(() => {
@@ -72,8 +73,8 @@ export default function Navbar() {
           transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
           className="flex items-center gap-2 md:gap-5"
         >
-          {/* Mobile Specific Links */}
-          <div className="flex lg:hidden items-center gap-3 md:gap-4 ml-1 md:ml-2">
+          {/* HIM / HER Toggle — visible on ALL devices */}
+          <div className="flex items-center gap-3 md:gap-4 ml-1 md:ml-2">
 
             <div
               onClick={() => setGender(gender === 'her' ? 'him' : 'her')}
@@ -93,7 +94,8 @@ export default function Navbar() {
                 HER
               </span>
             </div>
-            <Link href="/services" className="text-[9px] md:text-[10px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
+            {/* Mobile-only: SERVICES text link (desktop already has it in the centre nav) */}
+            <Link href="/services" className="lg:hidden text-[9px] md:text-[10px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
               SERVICES
             </Link>
           </div>

@@ -4,9 +4,13 @@ export type ServiceCategory = "face" | "skin" | "hair" | "body" | "iv-therapy";
 export type ServiceSuitableFor = "Male & Female" | "Men Only" | "Women Only";
 
 export interface IServiceVariant {
-  name: string;
-  price: number;
-  label?: string;
+  name: string;       // e.g. "6 Sessions", "8 Sessions", "14+1 Sessions"
+  price: number;      // 0 means "Customized Pricing"
+  label?: string;     // e.g. area label "Full Face", "Under Arms"
+  area?: string;      // for area-based treatments
+  sessions?: number;  // numeric session count
+  duration?: string;  // session duration override
+  bestFor?: string[]; // concern-specific best for (area-based)
 }
 
 export interface IServiceBenefitCategory {
@@ -22,6 +26,8 @@ export interface IServiceFAQ {
 export interface IServiceProtocol {
   recommendedProgram?: string;
   frequency?: string;
+  duration?: string;        // session duration
+  downtime?: string;
   completeCourse?: string;
   combinationTreatments?: string;
 }
@@ -30,21 +36,28 @@ export interface IService extends Document {
   name: string;
   slug: string;
   description: string;           // Overview
+  tagline?: string;              // Short tagline for cards
   category: ServiceCategory;
+  signatureCategory?: "stem-cell-iv-drips" | "face" | "skin" | "hair" | "fat-loss";
   suitableFor: ServiceSuitableFor;
   duration: string;
-  image: string;
+  image: string;                 // fallback static image
+  gifsWomen: string[];           // Cloudinary URLs for women GIFs
+  gifsMen: string[];             // Cloudinary URLs for men GIFs
   isSignature: boolean;
+  isCustomPricing: boolean;      // true = "Contact for Pricing"
   order: number;
   isActive: boolean;
   variants: IServiceVariant[];
 
   benefits: IServiceBenefitCategory[];
+  bestFor: string[];             // top-level best for
   idealCandidates: string[];
   notRecommendedFor: string[];
   treatmentProtocol: IServiceProtocol;
   beforeTreatment: string[];
   afterTreatment: string[];
+  keyIngredients?: string[];     // for IV drips
   faqs: IServiceFAQ[];
 
   createdAt: Date;
@@ -67,45 +80,40 @@ const ServiceSchema = new Schema<IService>(
       trim: true,
       match: [/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"],
     },
-    description: {
-      type: String,
-      default: "",
-    },
+    description: { type: String, default: "" },
+    tagline: { type: String, default: "" },
     category: {
       type: String,
       enum: ["face", "skin", "hair", "body", "iv-therapy"],
       required: [true, "Category is required"],
+    },
+    signatureCategory: {
+      type: String,
+      enum: ["stem-cell-iv-drips", "face", "skin", "hair", "fat-loss"],
+      default: null,
     },
     suitableFor: {
       type: String,
       enum: ["Male & Female", "Men Only", "Women Only"],
       default: "Male & Female",
     },
-    duration: {
-      type: String,
-      default: "",
-    },
-    image: {
-      type: String,
-      default: "",
-    },
-    isSignature: {
-      type: Boolean,
-      default: false,
-    },
-    order: {
-      type: Number,
-      default: 0,
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    duration: { type: String, default: "" },
+    image: { type: String, default: "" },
+    gifsWomen: [{ type: String }],
+    gifsMen: [{ type: String }],
+    isSignature: { type: Boolean, default: false },
+    isCustomPricing: { type: Boolean, default: false },
+    order: { type: Number, default: 0 },
+    isActive: { type: Boolean, default: true },
     variants: [
       {
         name: { type: String, required: true },
-        price: { type: Number, required: true },
+        price: { type: Number, required: true, default: 0 },
         label: { type: String, default: "" },
+        area: { type: String, default: "" },
+        sessions: { type: Number, default: null },
+        duration: { type: String, default: "" },
+        bestFor: [{ type: String }],
       },
     ],
     benefits: [
@@ -114,16 +122,20 @@ const ServiceSchema = new Schema<IService>(
         items: [{ type: String }],
       }
     ],
+    bestFor: [{ type: String }],
     idealCandidates: [{ type: String }],
     notRecommendedFor: [{ type: String }],
     treatmentProtocol: {
       recommendedProgram: { type: String, default: "" },
       frequency: { type: String, default: "" },
+      duration: { type: String, default: "" },
+      downtime: { type: String, default: "" },
       completeCourse: { type: String, default: "" },
       combinationTreatments: { type: String, default: "" },
     },
     beforeTreatment: [{ type: String }],
     afterTreatment: [{ type: String }],
+    keyIngredients: [{ type: String }],
     faqs: [
       {
         question: { type: String, required: true },
@@ -131,13 +143,12 @@ const ServiceSchema = new Schema<IService>(
       }
     ],
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 // Indexes
 ServiceSchema.index({ category: 1, isActive: 1 });
+ServiceSchema.index({ signatureCategory: 1, isActive: 1 });
 ServiceSchema.index({ isSignature: 1, order: 1 });
 
 export default mongoose.models.Service || mongoose.model<IService>("Service", ServiceSchema);

@@ -23,21 +23,28 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
               name
               slug
               description
+              tagline
               category
+              signatureCategory
               suitableFor
               duration
               image
+              gifsWomen
+              gifsMen
               isSignature
+              isCustomPricing
               order
               isActive
-              variants { name price label }
+              variants { name price label area sessions duration bestFor }
               benefits { category items }
               faqs { question answer }
+              bestFor
               idealCandidates
               notRecommendedFor
+              keyIngredients
               beforeTreatment
               afterTreatment
-              treatmentProtocol { recommendedProgram frequency completeCourse combinationTreatments }
+              treatmentProtocol { recommendedProgram frequency duration downtime completeCourse combinationTreatments }
             }
           }
         `,

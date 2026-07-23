@@ -1,281 +1,326 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Droplets, Scan, Scissors, Sparkles, Zap } from "lucide-react";
+import { useGender } from "@/context/GenderContext";
 
 interface ServiceVariant {
-  name: string;
   price: number;
-  label?: string;
+  sessions?: number;
+  name: string;
 }
 
 interface Service {
   _id: string;
   name: string;
-  slug: string;
-  description: string;
-  category: string;
-  suitableFor: string;
-  duration: string;
-  image: string;
-  isSignature: boolean;
-  variants: ServiceVariant[];
+  signatureCategory?: string;
+  gifsWomen?: string[];
+  gifsMen?: string[];
+  isCustomPricing: boolean;
+  variants?: ServiceVariant[];
+  order: number;
 }
 
-const FILTERS = [
-  { key: "all", label: "All Therapies" },
-  { key: "face", label: "Face" },
-  { key: "skin", label: "Skin" },
-  { key: "hair", label: "Hair" },
-  { key: "body", label: "Body" },
-  { key: "iv-therapy", label: "IV" },
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.1 } },
+// ─── Static marketing copy for the 5 Signature Therapy pillars ────────────────
+// (Pricing, sessions, and imagery below are all pulled live from the database.)
+const SIGNATURE_META: Record<
+  string,
+  {
+    label: string;
+    tagline: string;
+    description: string;
+    icon: React.ElementType;
+    badgeColor: string;
+    href: string;
+  }
+> = {
+  "stem-cell-iv-drips": {
+    label: "Stem Cell IV Drips",
+    tagline: "Plant-based cellular renewal. 100% Vegan. 100% Effective.",
+    description:
+      "An advanced regenerative IV therapy delivering botanical stem cell extracts directly into the bloodstream for anti-ageing, skin rejuvenation, and systemic wellness.",
+    icon: Droplets,
+    badgeColor: "bg-sky-500/10 text-sky-700 border-sky-500/20",
+    href: "/services/stem-cell-iv-drips",
+  },
+  face: {
+    label: "Face Treatments",
+    tagline: "Sculpt. Brighten. Rejuvenate. Precision aesthetics for your face.",
+    description:
+      "From Carbon Facial Laser to HIFU, PRP, GFC, and MNRF — a curated suite of evidence-based treatments for flawless, luminous skin.",
+    icon: Scan,
+    badgeColor: "bg-rose-500/10 text-rose-700 border-rose-500/20",
+    href: "/services/face",
+  },
+  skin: {
+    label: "Skin Treatments",
+    tagline: "From within. Science-driven skin transformation.",
+    description:
+      "Target pigmentation, skin laxity, and body concerns with our advanced skin treatment protocols — including Skin Lightening IV Drips and HIFU Body.",
+    icon: Zap,
+    badgeColor: "bg-amber-500/10 text-amber-700 border-amber-500/20",
+    href: "/services/skin",
+  },
+  hair: {
+    label: "Hair Treatments",
+    tagline: "Restore. Strengthen. Revive your roots.",
+    description:
+      "GFC, MNRF, PRP, and Amino Acid combination protocols designed to reverse hair fall, improve density, and restore scalp health.",
+    icon: Scissors,
+    badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
+    href: "/services/hair",
+  },
+  "fat-loss": {
+    label: "Non-Invasive Fat Loss",
+    tagline: "Sculpt your body. No surgery. No downtime.",
+    description:
+      "Advanced non-surgical fat loss protocols combining IV Drip therapies, Cocktail Stem Cell treatments, and targeted injectables for body contouring.",
+    icon: Sparkles,
+    badgeColor: "bg-violet-500/10 text-violet-700 border-violet-500/20",
+    href: "/services/fat-loss",
+  },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
+const CATEGORY_ORDER = ["stem-cell-iv-drips", "face", "skin", "hair", "fat-loss"];
 
+// ─── GIF Cycler Component ──────────────────────────────────────────────────────
+function GifCycler({ gifs, className = "" }: { gifs: string[]; className?: string }) {
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  useEffect(() => {
+    setCurrentIdx(0);
+  }, [gifs]);
+
+  useEffect(() => {
+    if (gifs.length <= 1) return;
+    const interval = setInterval(() => {
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setCurrentIdx((prev) => (prev + 1) % gifs.length);
+        setIsTransitioning(false);
+      }, 400);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [gifs.length]);
+
+  if (gifs.length === 0) {
+    return (
+      <div className={`w-full h-full bg-muted flex items-center justify-center ${className}`}>
+        <Sparkles className="text-muted-foreground/30" size={40} />
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative w-full h-full overflow-hidden ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        key={currentIdx}
+        src={gifs[currentIdx]}
+        alt="Treatment preview"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isTransitioning ? "opacity-0" : "opacity-100"}`}
+      />
+      {gifs.length > 1 && (
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+          {gifs.map((_, i) => (
+            <div
+              key={i}
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === currentIdx ? "bg-white w-4" : "bg-white/50"}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Pricing / session helpers (derived purely from live DB data) ─────────────
+function formatPriceFrom(items: Service[]): string {
+  if (items.length === 0) return "Consult";
+  const allCustom = items.every((s) => s.isCustomPricing);
+  const prices = items.flatMap((s) => (s.variants || []).map((v) => v.price)).filter((p) => p > 0);
+  if (prices.length === 0) return allCustom ? "Custom Pricing" : "Consult";
+  return `From ₹${Math.min(...prices).toLocaleString("en-IN")}`;
+}
+
+function formatSessionsLabel(items: Service[]): string {
+  const sessionSet = new Set<number>();
+  items.forEach((s) => (s.variants || []).forEach((v) => { if (v.sessions) sessionSet.add(v.sessions); }));
+  if (sessionSet.size > 0) {
+    return `${[...sessionSet].sort((a, b) => a - b).join(" | ")} Sessions`;
+  }
+  const firstVariant = items.find((s) => s.variants && s.variants.length > 0)?.variants?.[0];
+  return firstVariant?.name || "Consult for Protocol";
+}
+
+// ─── Main Page ──────────────────────────────────────────────────────────────────
 export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const ITEMS_PER_PAGE = 9;
+  const { gender } = useGender();
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [activeFilter]);
-
-  useEffect(() => {
-    async function fetchServices() {
-      setLoading(true);
+    async function fetchAll() {
       try {
-        const res = await fetch(`/api/services?page=${currentPage}&limit=${ITEMS_PER_PAGE}&category=${activeFilter}`);
+        const res = await fetch("/api/services?limit=100");
         const data = await res.json();
-        setServices(data.data || []);
-        if (data.pagination) {
-          setTotalPages(data.pagination.totalPages);
-        }
+        setServices(Array.isArray(data.data) ? data.data : []);
       } catch (err) {
-        console.error("Failed to fetch services:", err);
+        console.error("Failed to load signature therapy categories:", err);
       } finally {
         setLoading(false);
       }
     }
-    fetchServices();
-  }, [currentPage, activeFilter]);
+    fetchAll();
+  }, []);
 
-  const filtered = services;
+  const groups = CATEGORY_ORDER.map((key) => {
+    const items = services
+      .filter((s) => s.signatureCategory === key)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const gifs = (gender === "him" ? items.flatMap((s) => s.gifsMen || []) : items.flatMap((s) => s.gifsWomen || [])).slice(0, 6);
+    return {
+      key,
+      meta: SIGNATURE_META[key],
+      gifs,
+      price: formatPriceFrom(items),
+      sessions: formatSessionsLabel(items),
+    };
+  }).filter((g) => g.meta);
+
+  const [hero, ...rest] = groups;
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary/20 relative">
-
-      {/* ── Abstract Ambient Glow ── */}
+      {/* Ambient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] max-w-4xl h-[60vh] bg-primary/5 rounded-[100%] blur-[120px] pointer-events-none z-0" />
 
-      {/* ── 1. Page Hero ── */}
+      {/* ── Hero Section ── */}
       <section className="relative z-10 pt-32 pb-16 md:pt-48 md:pb-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-serif text-5xl md:text-7xl lg:text-[6rem] text-foreground leading-[1] tracking-tight mb-6"
           >
-            Signature Therapies.
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="text-muted-foreground text-[10px] md:text-[11px] font-bold uppercase tracking-[0.25em] max-w-2xl leading-[1.8]"
-          >
-            Advanced regenerative aesthetics and wellness, rooted in science, delivered with absolute precision.
-          </motion.p>
-
+            <p className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-4">
+              Premium Aesthetics & Wellness
+            </p>
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-[6rem] text-foreground leading-[1] tracking-tight mb-6">
+              Our Signature<br className="hidden md:block" /> Therapies.
+            </h1>
+            <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed">
+              Five pillars of transformative care — each rooted in regenerative science, delivered with the highest precision.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* ── 2. Minimalist Filters ── */}
-      <section className="sticky top-[72px] md:top-[88px] z-40 bg-background/80 backdrop-blur-xl border-y border-border/30 py-4 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex items-center justify-start md:justify-center gap-4 md:gap-8 overflow-x-auto hide-scrollbar">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                onClick={() => setActiveFilter(f.key)}
-                className={`shrink-0 text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-300 pb-1 border-b-2 ${activeFilter === f.key
-                  ? "text-foreground border-foreground"
-                  : "text-muted-foreground border-transparent hover:text-foreground"
-                  }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. High-Fashion Editorial Grid ── */}
-      <section className="py-20 md:py-32 relative z-10">
+      {/* ── Signature Category Cards ── */}
+      <section className="relative z-10 pb-32">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="flex flex-col gap-6">
-                  <div className="h-[450px] md:h-[550px] rounded-2xl bg-muted animate-pulse" />
-                  <div className="h-6 w-3/4 bg-muted animate-pulse rounded" />
-                  <div className="h-4 w-full bg-muted animate-pulse rounded" />
-                </div>
-              ))}
+            <div className="flex justify-center items-center h-[40vh]">
+              <div className="w-10 h-10 border-[3px] border-primary/30 border-t-primary rounded-full animate-spin" />
             </div>
           ) : (
-            <motion.div
-              key={activeFilter}
-              variants={containerVariants}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20"
-            >
-              <AnimatePresence mode="popLayout">
-                {filtered.map((service) => (
-                  <motion.div key={service._id} variants={cardVariants} layout>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group flex flex-col gap-6"
-                    >
-                      {/* Editorial Image Container */}
-                      <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-muted">
-                        {service.image ? (
-                          <Image
-                            src={service.image}
-                            alt={service.name}
-                            fill
-                            className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center bg-card text-muted-foreground gap-3">
-                            <Sparkles size={24} className="opacity-40" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">Image Pending</span>
-                          </div>
-                        )}
+            <>
+              {/* Wide hero card (first category) */}
+              {hero && (
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8 }}
+                  className="mb-6"
+                >
+                  <Link href={hero.meta.href} className="group block">
+                    <div className="relative w-full h-[60vh] md:h-[70vh] rounded-[2rem] overflow-hidden bg-card border border-border/50 shadow-xl">
+                      <GifCycler gifs={hero.gifs} className="absolute inset-0" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
-                        {/* Subtle inner shadow for depth */}
-                        <div className="absolute inset-0 border border-black/5 dark:border-white/5 rounded-3xl pointer-events-none" />
-                      </div>
-
-                      {/* Ultra-Clean Typography Block */}
-                      <div className="flex flex-col px-2">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">
-                          {service.suitableFor}
+                      <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                        <span className={`self-start text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full border mb-4 ${hero.meta.badgeColor}`}>
+                          {hero.sessions}
                         </span>
-                        <div className="flex items-start justify-between gap-4 mb-3">
-                          <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-[1.1] tracking-tight group-hover:text-primary transition-colors duration-300">
-                            {service.name}
-                          </h2>
-                          <span className="shrink-0 font-sans text-sm font-medium text-foreground bg-muted/50 px-3 py-1 rounded-full">
-                            {service.variants && service.variants.length > 0 ? (service.variants[0].label ? `${service.variants[0].label} ₹${service.variants[0].price.toLocaleString()}` : `From ₹${service.variants[0].price.toLocaleString()}`) : "Consult"}
-                          </span>
-                        </div>
-                        <p className="text-muted-foreground text-sm md:text-[15px] leading-relaxed line-clamp-2 font-light">
-                          {service.description}
+                        <h2 className="font-serif text-4xl md:text-6xl text-white leading-[1.1] mb-3">
+                          {hero.meta.label}
+                        </h2>
+                        <p className="text-white/70 text-sm md:text-base max-w-2xl leading-relaxed mb-6">
+                          {hero.meta.tagline}
                         </p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-white font-serif text-xl">{hero.price}</span>
+                          <div className="flex items-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                            Explore <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              )}
+
+              {/* 2-col grid for remaining 4 categories */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {rest.map((cat, idx) => (
+                  <motion.div
+                    key={cat.key}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: idx * 0.1 }}
+                  >
+                    <Link href={cat.meta.href} className="group block">
+                      <div className="relative w-full h-[55vh] md:h-[65vh] rounded-[2rem] overflow-hidden bg-card border border-border/50 shadow-xl">
+                        <GifCycler gifs={cat.gifs} className="absolute inset-0" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/5" />
+
+                        <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
+                          <span className={`self-start text-[9px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full border mb-3 ${cat.meta.badgeColor}`}>
+                            {cat.sessions}
+                          </span>
+                          <h2 className="font-serif text-3xl md:text-4xl text-white leading-[1.1] mb-2">
+                            {cat.meta.label}
+                          </h2>
+                          <p className="text-white/70 text-sm leading-relaxed mb-5 line-clamp-2">
+                            {cat.meta.tagline}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-white font-serif">{cat.price}</span>
+                            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-full group-hover:bg-white group-hover:text-black transition-all duration-300">
+                              Explore <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </Link>
                   </motion.div>
                 ))}
-              </AnimatePresence>
-            </motion.div>
-          )}
-
-          {/* ── Pagination UI ── */}
-          {!loading && totalPages > 1 && (
-            <div className="flex justify-center items-center gap-4 mt-20">
-              <button
-                onClick={() => {
-                  setCurrentPage((p) => Math.max(1, p - 1));
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                disabled={currentPage === 1}
-                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
-              >
-                Prev
-              </button>
-              
-              <div className="flex items-center gap-1 md:gap-2">
-                {Array.from({ length: totalPages }).map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => {
-                      setCurrentPage(i + 1);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className={`w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full text-xs md:text-sm transition-all duration-300 ${
-                      currentPage === i + 1
-                        ? "bg-foreground text-background font-medium"
-                        : "hover:bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
               </div>
-
-              <button
-                onClick={() => {
-                  setCurrentPage((p) => Math.min(totalPages, p + 1));
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                disabled={currentPage === totalPages}
-                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
-              >
-                Next
-              </button>
-            </div>
-          )}
-
-          {!loading && filtered.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="text-center py-32 flex flex-col items-center justify-center border border-dashed border-border/60 rounded-3xl"
-            >
-              <Sparkles className="text-muted-foreground/30 w-12 h-12 mb-4" />
-              <p className="text-muted-foreground font-serif italic text-2xl">
-                No treatments found.
-              </p>
-            </motion.div>
+            </>
           )}
         </div>
       </section>
 
-      {/* ── 4. Footer CTA ── */}
+      {/* ── Footer CTA ── */}
       <section className="py-24 bg-background border-t border-border/20 text-center px-6 relative overflow-hidden">
         <div className="max-w-2xl mx-auto relative z-10">
           <h3 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Awaits your discovery.
+            Not sure where to start?
           </h3>
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-10 max-w-lg mx-auto font-light">
             Our clinical team will design a personalised protocol based on your unique needs and goals.
           </p>
           <div className="flex justify-center">
             <Link
-              href="/#contact"
+              href="/contact"
               className="group flex items-center justify-center gap-2 px-10 py-5 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-xl"
             >
-              <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-[11px] uppercase tracking-[0.2em]">
+              <span className="flex items-center gap-2 text-white dark:text-black font-bold text-[11px] uppercase tracking-[0.2em]">
                 Reserve Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </span>
             </Link>

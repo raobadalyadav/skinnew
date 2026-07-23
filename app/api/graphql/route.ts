@@ -94,6 +94,10 @@ const typeDefs = `
     name: String!
     price: Float!
     label: String
+    area: String
+    sessions: Int
+    duration: String
+    bestFor: [String!]
   }
 
   type ServiceBenefitCategory {
@@ -109,6 +113,8 @@ const typeDefs = `
   type ServiceProtocol {
     recommendedProgram: String
     frequency: String
+    duration: String
+    downtime: String
     completeCourse: String
     combinationTreatments: String
   }
@@ -118,20 +124,27 @@ const typeDefs = `
     name: String!
     slug: String!
     description: String!
+    tagline: String
     category: String!
+    signatureCategory: String
     suitableFor: String!
     duration: String!
     image: String
+    gifsWomen: [String!]!
+    gifsMen: [String!]!
     isSignature: Boolean
+    isCustomPricing: Boolean
     order: Int
     isActive: Boolean
     variants: [ServiceVariant!]!
     benefits: [ServiceBenefitCategory!]!
+    bestFor: [String!]!
     idealCandidates: [String!]!
     notRecommendedFor: [String!]!
     treatmentProtocol: ServiceProtocol
     beforeTreatment: [String!]!
     afterTreatment: [String!]!
+    keyIngredients: [String!]
     faqs: [ServiceFAQ!]!
     createdAt: String
     updatedAt: String
@@ -141,6 +154,10 @@ const typeDefs = `
     name: String!
     price: Float!
     label: String
+    area: String
+    sessions: Int
+    duration: String
+    bestFor: [String!]
   }
 
   input ServiceBenefitCategoryInput {
@@ -156,6 +173,8 @@ const typeDefs = `
   input ServiceProtocolInput {
     recommendedProgram: String
     frequency: String
+    duration: String
+    downtime: String
     completeCourse: String
     combinationTreatments: String
   }
@@ -164,20 +183,27 @@ const typeDefs = `
     name: String!
     slug: String!
     description: String!
+    tagline: String
     category: String!
+    signatureCategory: String
     suitableFor: String!
     duration: String!
     image: String
+    gifsWomen: [String!]
+    gifsMen: [String!]
     isSignature: Boolean
+    isCustomPricing: Boolean
     order: Int
     isActive: Boolean
     variants: [ServiceVariantInput!]
     benefits: [ServiceBenefitCategoryInput!]
+    bestFor: [String!]
     idealCandidates: [String!]
     notRecommendedFor: [String!]
     treatmentProtocol: ServiceProtocolInput
     beforeTreatment: [String!]
     afterTreatment: [String!]
+    keyIngredients: [String!]
     faqs: [ServiceFAQInput!]
   }
 

@@ -9,15 +9,17 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const signatureOnly = searchParams.get("signature") === "true";
     const category = searchParams.get("category");
+    const signatureCategory = searchParams.get("signatureCategory");
     
     // Pagination parameters
     const page = parseInt(searchParams.get("page") || "1");
-    const limit = parseInt(searchParams.get("limit") || "9");
+    const limit = parseInt(searchParams.get("limit") || "20");
     const skip = (page - 1) * limit;
 
     const filter: Record<string, unknown> = { isActive: true };
     if (signatureOnly) filter.isSignature = true;
     if (category && category !== "all") filter.category = category;
+    if (signatureCategory) filter.signatureCategory = signatureCategory;
 
     // Fetch total items for pagination
     const totalItems = await Service.countDocuments(filter);

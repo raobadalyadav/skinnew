@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useGender } from "@/context/GenderContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +28,16 @@ const CATEGORY_LABELS: Record<string, string> = {
   "hair": "Hair",
   "body": "Body",
   "iv-therapy": "IV Therapy",
+};
+
+// Static editorial cover per Signature pillar — used here instead of the
+// gender-toggled treatment GIFs shown elsewhere on the site.
+const SIGNATURE_CATEGORY_IMAGES: Record<string, string> = {
+  "stem-cell-iv-drips": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830573/skinsbysrishti/signature-categories/stem-cell-iv-drips.png",
+  "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830578/skinsbysrishti/signature-categories/face.png",
+  "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830580/skinsbysrishti/signature-categories/skin.png",
+  "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830582/skinsbysrishti/signature-categories/hair.png",
+  "fat-loss": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830584/skinsbysrishti/signature-categories/fat-loss.png",
 };
 
 // ─── GSAP scattered photo layout positions (Desktop only) ──────────────────────
@@ -64,7 +73,6 @@ const PHOTO_LAYOUTS = [
 export default function SignatureSection() {
   const [services, setServices] = useState<Service[]>([]);
   const [, setLoading] = useState(true);
-  const { gender } = useGender();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const photoRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -134,9 +142,8 @@ export default function SignatureSection() {
 
   const getImage = (service: Service | undefined) => {
     if (!service) return null;
-    if (service.image) return service.image;
-    const gifs = gender === "him" && service.gifsMen && service.gifsMen.length > 0 ? service.gifsMen : service.gifsWomen;
-    return gifs && gifs.length > 0 ? gifs[0] : null;
+    const key = service.signatureCategory || service.category;
+    return SIGNATURE_CATEGORY_IMAGES[key] || service.image || null;
   };
 
   return (

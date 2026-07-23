@@ -139,7 +139,8 @@ export default function Footer() {
                   { name: "Magazines", href: "/magazines" },
                   { name: "Clinical Science", href: "/science" },
                   { name: "Blogs", href: "/blog" },
-                  { name: "Book Appointment", href: "/contact" }
+                  { name: "Professional Journey", href: "/rofessional-journey" },
+                  { name: "Her Journey", href: "/founder" },
                 ].map((item) => (
                   <li key={item.name}>
                     <Link

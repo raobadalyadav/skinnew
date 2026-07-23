@@ -9,7 +9,8 @@
     "lint": "eslint",
     "seed:admin": "ts-node scripts/seed-admin.ts",
     "seed:services": "node scripts/seed-services.ts",
-    "seed:seo": "node scripts/seed-seo-content.ts"
+    "seed:seo": "node scripts/seed-seo-content.ts",
+    "seed:magazines": "node scripts/seed-magazines.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

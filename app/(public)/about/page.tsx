@@ -39,7 +39,7 @@ export default function AboutPage() {
         >
           <div className="relative w-full aspect-[4/5] max-w-md mx-auto lg:max-w-none rounded-[2rem] overflow-hidden shadow-2xl group border border-border/50">
             <Image
-              src="/founder1.png"
+              src="/about.png"
               alt="Srishti - Founder"
               fill
               priority

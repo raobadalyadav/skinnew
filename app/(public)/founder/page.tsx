@@ -67,7 +67,7 @@ export default function FounderPage() {
           <motion.div variants={fadeUp} className="flex flex-col items-center justify-center my-12 w-full">
             <div className="w-full relative rounded-3xl overflow-hidden shadow-2xl bg-card/50">
               <Image
-                src="/founder1.png"
+                src="/founder2.png"
                 alt="Srishti Founder"
                 width={1200}
                 height={800}

@@ -54,6 +54,10 @@ export const metadata: Metadata = {
     },
   },
 
+  verification: {
+    google: "9rPYSg0tnX7ebKTlGJihG0RkDPSgSKjo_xOVytV6eWo",
+  },
+
   other: {
     "geo.region": "IN-UP",
     "geo.placename": "Noida",

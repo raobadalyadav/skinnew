@@ -235,33 +235,36 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
     setLoading(true);
 
     const keywords = formData.keywords.split(",").map((k: string) => k.trim()).filter(Boolean);
-    const categoryIdsStr = JSON.stringify(selectedCategoryIds);
 
-    const baseFields = `
-      title: ${JSON.stringify(formData.title)}
-      slug: ${JSON.stringify(formData.slug)}
-      excerpt: ${JSON.stringify(formData.excerpt)}
-      content: ${JSON.stringify(formData.content)}
-      coverImage: ${JSON.stringify(formData.coverImage)}
-      status: ${JSON.stringify(formData.status)}
-      seoTitle: ${JSON.stringify(formData.seoTitle)}
-      seoDescription: ${JSON.stringify(formData.seoDescription)}
-      keywords: ${JSON.stringify(keywords)}
-      geoRegion: ${JSON.stringify(formData.geoRegion)}
-      geoPlacename: ${JSON.stringify(formData.geoPlacename)}
-      geoPosition: ${JSON.stringify(formData.geoPosition)}
-      categoryIds: ${categoryIdsStr}
-    `;
+    const input = {
+      title: formData.title,
+      slug: formData.slug,
+      excerpt: formData.excerpt,
+      content: formData.content,
+      coverImage: formData.coverImage,
+      status: formData.status,
+      seoTitle: formData.seoTitle,
+      seoDescription: formData.seoDescription,
+      keywords,
+      geoRegion: formData.geoRegion,
+      geoPlacename: formData.geoPlacename,
+      geoPosition: formData.geoPosition,
+      categoryIds: selectedCategoryIds,
+    };
 
-    const mutation = initialData
-      ? `mutation { updateBlog(id: "${initialData.id || initialData._id}", input: { ${baseFields} }) { id } }`
-      : `mutation { createBlog(authorId: "${authorId}", input: { ${baseFields} }) { id } }`;
+    const query = initialData
+      ? `mutation UpdateBlog($id: ID!, $input: BlogInput!) { updateBlog(id: $id, input: $input) { id } }`
+      : `mutation CreateBlog($authorId: String!, $input: BlogInput!) { createBlog(authorId: $authorId, input: $input) { id } }`;
+
+    const variables = initialData 
+      ? { id: initialData.id || initialData._id, input }
+      : { authorId, input };
 
     try {
       const res = await fetch("/api/graphql", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: mutation }),
+        body: JSON.stringify({ query, variables }),
       });
       const data = await res.json();
 

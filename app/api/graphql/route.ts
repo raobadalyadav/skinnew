@@ -928,6 +928,7 @@ const { handleRequest } = createYoga({
   schema,
   graphqlEndpoint: "/api/graphql",
   fetchAPI: { Response },
+  maskedErrors: false,
 });
 
 export async function GET(request: Request) {

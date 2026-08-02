@@ -12,7 +12,7 @@ import { useGender } from "@/context/GenderContext";
 const navLinks = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
-  { name: "JOURNAL", href: "/blog" },
+  { name: "BLOG", href: "/blog" },
   { name: "SERVICES", href: "/services" },
   { name: "MAGAZINES", href: "/magazines" },
   { name: "SCIENCE", href: "/science" },

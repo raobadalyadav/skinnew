@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Journal | Skins By Srishti",
+  title: "Blog | Skins By Srishti",
   description: "Read the latest insights on aesthetics, anti-aging, vegan stem cell regeneration, and skin rejuvenation from Skins By Srishti in Delhi NCR.",
   alternates: {
     canonical: "/blog",
@@ -28,7 +28,7 @@ export default async function BlogListingPage() {
       <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 md:px-16 py-12 md:py-20 text-foreground">
         <div className="mb-16 md:mb-24">
           <h1 className="font-serif text-[clamp(48px,8vw,90px)] leading-none tracking-tight mb-4">
-            The Journal.
+            The Blog.
           </h1>
           <p className="text-muted-foreground text-xs md:text-sm tracking-widest uppercase font-bold max-w-lg">
             Insights, education, and case studies from our aesthetic experts.

@@ -118,7 +118,7 @@ export default async function BlogDetailPage({ params }: Props) {
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-6 md:px-12 pb-12 pt-32">
           <Link href="/blog" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-muted-foreground hover:text-primary transition-colors mb-6 group">
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Journal
+            Back to Blog
           </Link>
           
           <h1 className="font-serif text-[clamp(40px,5vw,64px)] leading-[1.1] tracking-tight text-foreground mb-6 drop-shadow-sm">

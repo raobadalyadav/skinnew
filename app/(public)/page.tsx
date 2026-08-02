@@ -8,8 +8,8 @@ import TransFormation from "@/components/TransFormation";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Skins By Srishti | India's First Vegan Stem Cell Aesthetics",
-  description: "Experience premium, clinic-free, at-home cosmetology and wellness in Delhi NCR. Non-invasive, science-backed skin, hair, and body treatments by Srishti.",
+  title: "At-Home Skin & Aesthetic Treatments in Delhi NCR | Srishti",
+  description: "Clinic-grade skin, face and body treatments delivered at your home across Delhi, Noida and Gurgaon. HIFU, carbon laser and YAG toning by certified cosmetologist.",
   alternates: {
     canonical: "/",
   },
@@ -28,17 +28,52 @@ export default function Home() {
 
       {/* ── SEO Content Block (Hidden from UI, visible to crawlers) ── */}
       <section className="sr-only">
-        <div>
-          <p>
-            Welcome to Skins by Srishti, your premier destination for <strong>At-Home Clinical Aesthetics</strong> in Delhi NCR. Founded by certified cosmetologist Srishti, our brand redefines the modern beauty experience by bringing advanced, clinic-grade procedures directly to the comfort and privacy of your home. We understand that our discerning clients—ranging from corporate leaders to celebrities—require highly effective, science-backed treatments without the hassle of clinic wait times.
-          </p>
-          <p>
-            As India's first aesthetics brand to introduce Vegan Stem Cell and Vegetable Placenta therapy, we are at the forefront of regenerative wellness. Our comprehensive suite of non-invasive therapies includes cutting-edge IV drips for cellular repair, High-Intensity Focused Ultrasound (HIFU) for non-surgical face and neck lifting, and targeted Growth Factor Concentrate (GFC) protocols for evidence-based hair restoration. By combining these innovative modalities with custom amino acid supplementation and laser therapies, we ensure transformative results that enhance your natural beauty from the inside out.
-          </p>
-          <p>
-            Whether your goal is targeted fat loss through lipolytic injectables, achieving a flawless complexion with carbon laser therapy, or systemic revitalization via anti-ageing IV drips, Skins by Srishti provides a holistic, wellness-first approach. Every treatment is designed with precision, utilizing medical-grade protocols that require zero incisions and minimal downtime. Experience the future of personalized, at-home clinical aesthetics and embark on a journey toward refined, ageless radiance today.
-          </p>
-        </div>
+        <h2>Clinic-Grade Aesthetic Treatments, Delivered to Your Door</h2>
+        <p>What we do: Skins by Srishti brings non-invasive aesthetic treatments to your home across Delhi, Noida and Gurgaon. Instead of travelling to a clinic and waiting, the equipment and the practitioner come to you. Treatments include HIFU for non-surgical lifting, carbon laser facials, Nd:YAG laser toning for pigmentation, and targeted anti-ageing protocols, all delivered in a single private appointment.</p>
+        
+        <h3>Why at-home changes the experience</h3>
+        <p>Most people delay aesthetic treatment for reasons that have nothing to do with the treatment itself. Clinic waiting rooms, travel across NCR traffic, and the awkwardness of being seen. Removing those removes the main reason courses go unfinished.</p>
+        <ul>
+          <li>Total privacy. No reception, no waiting room, nobody you know sitting opposite you.</li>
+          <li>Your schedule. Appointments arranged around your day rather than a clinic rota.</li>
+          <li>One practitioner throughout. The same person assesses you, treats you and reviews your progress, so nothing is lost between sessions.</li>
+          <li>Same equipment. The devices used are the same class of professional equipment used in clinics. The location changes, the technology does not.</li>
+        </ul>
+
+        <h3>Our treatment areas</h3>
+        <ul>
+          <li>Face: HIFU lifting, anti-ageing protocols</li>
+          <li>Skin: Carbon laser facial, Nd:YAG toning, pigmentation and acne protocols</li>
+          <li>Hair: Hair fall assessment and treatment protocols</li>
+          <li>Body: Non-surgical contouring and fat reduction</li>
+        </ul>
+
+        <h3>How it works</h3>
+        <ol>
+          <li>Consultation. We assess your concern, your skin type and your history, and tell you honestly what is achievable.</li>
+          <li>Protocol. You receive a plan with the number of sessions, the interval between them and what to expect at each stage.</li>
+          <li>Treatment at home. Equipment is brought to you and set up in a clean, prepared space.</li>
+          <li>Review. Progress is assessed between sessions and the protocol adjusted.</li>
+        </ol>
+
+        <h3>Where we operate</h3>
+        <p>Delhi, Noida, Gurgaon, Ghaziabad and Faridabad. Call or WhatsApp +91 97735 79126 to check availability in your area, or reserve a consultation.</p>
+
+        <h3>FAQs</h3>
+        <h4>What is at-home skin treatment?</h4>
+        <p>At-home skin treatment means professional aesthetic procedures delivered at your residence rather than at a clinic. The practitioner brings the equipment, sets up in a prepared space in your home, performs the treatment and clears everything afterwards. The treatment protocol is the same as it would be in a clinic.</p>
+        
+        <h4>Which areas of Delhi NCR do you cover?</h4>
+        <p>We cover Delhi, Noida, Gurgaon, Ghaziabad and Faridabad. Availability varies by date and location, so message +91 97735 79126 with your area and we will confirm.</p>
+        
+        <h4>Is at-home treatment as effective as a clinic?</h4>
+        <p>For device-based treatments such as HIFU, carbon laser and Nd:YAG toning, the result depends on the device, the settings and the operator, none of which change with location. What changes is convenience and privacy.</p>
+        
+        <h4>What do I need to prepare at home?</h4>
+        <p>A clean room with space for the equipment, access to a power point, and good lighting. We confirm the specific requirements when your appointment is booked.</p>
+        
+        <h4>How do I book a consultation?</h4>
+        <p>Call or WhatsApp +91 97735 79126, or use the consultation booking page. Consultations can be done remotely before you commit to any treatment.</p>
       </section>
     </main>
   );

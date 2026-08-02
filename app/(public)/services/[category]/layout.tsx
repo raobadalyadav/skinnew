@@ -3,6 +3,8 @@ import { Metadata } from "next";
 const CATEGORY_META: Record<string, {
   label: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }> = {
   "stem-cell-iv-drips": {
     label: "Stem Cell IV Drips",
@@ -11,10 +13,14 @@ const CATEGORY_META: Record<string, {
   "face": {
     label: "Face Treatments",
     description: "Science-backed aesthetic treatments targeting pigmentation, ageing, acne, and skin texture.",
+    seoTitle: "HIFU Face Lift at Home in Delhi NCR | Non-Surgical Lifting",
+    seoDescription: "Non-surgical HIFU face and neck lifting delivered at home across Delhi, Noida and Gurgaon. How it works, session count, downtime and what results to expect.",
   },
   "skin": {
     label: "Skin Treatments",
     description: "Advanced protocols for skin brightening, body contouring, and skin tightening.",
+    seoTitle: "Carbon Laser & Pigmentation Treatment at Home | Delhi NCR",
+    seoDescription: "Carbon laser facials and Nd:YAG laser toning for pigmentation, acne and dull skin, delivered at home in Delhi, Noida and Gurgaon. Sessions, cost and results.",
   },
   "hair": {
     label: "Hair Treatments",
@@ -35,14 +41,14 @@ export async function generateMetadata(
   if (!meta) return {};
 
   return {
-    title: `${meta.label} | Skins By Srishti`,
-    description: meta.description,
+    title: meta.seoTitle || `${meta.label} | Skins By Srishti`,
+    description: meta.seoDescription || meta.description,
     alternates: {
       canonical: `/services/${category}`,
     },
     openGraph: {
-      title: `${meta.label} | Skins By Srishti`,
-      description: meta.description,
+      title: meta.seoTitle || `${meta.label} | Skins By Srishti`,
+      description: meta.seoDescription || meta.description,
       url: `/services/${category}`,
     }
   };

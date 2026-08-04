@@ -277,7 +277,7 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
                 const isCustom = t.isCustomPricing;
                 // Format price: e.g. "From ₹17,00,000"
                 const firstVariantPrice = t.variants?.[0]?.price;
-                const priceString = isCustom ? "Custom Pricing" : (firstVariantPrice ? `From ₹${firstVariantPrice.toLocaleString()}` : "Consult");
+                const priceString = isCustom ? "Custom Pricing" : (firstVariantPrice ? `From ₹${firstVariantPrice.toLocaleString('en-IN')}` : "Consult");
                 
                 // Format Sessions: e.g. "6 | 8 | 10 Sessions"
                 let sessionsStr = "Consult for Protocol";
@@ -348,7 +348,7 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
 
                         {/* Price + CTA */}
                         <div className="flex items-center justify-between pt-4 border-t border-border/50">
-                          <span className="font-serif text-lg text-foreground">{priceString}</span>
+                          <span suppressHydrationWarning className="font-serif text-lg text-foreground">{priceString}</span>
                           <div className="flex items-center gap-1.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                             {isCustom ? "Get Quote" : "Explore"} <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
                           </div>

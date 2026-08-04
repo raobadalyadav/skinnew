@@ -282,7 +282,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
               {/* Premium Glass Stats */}
               <div className="flex flex-wrap gap-4">
                 {[
-                  { icon: Droplets, label: "Price", value: service.isCustomPricing ? "Custom Pricing" : (activeVariant ? `₹${activeVariant.price.toLocaleString()}` : "Consult") },
+                  { icon: Droplets, label: "Price", value: service.isCustomPricing ? "Custom Pricing" : (activeVariant ? `₹${activeVariant.price.toLocaleString('en-IN')}` : "Consult") },
                   { icon: Clock, label: "Duration", value: activeVariant?.duration || service.duration || "—" },
                   { icon: Users, label: "Suitable For", value: service.suitableFor },
                 ].map((stat, i) => (
@@ -296,7 +296,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
                     </div>
                     <div>
                       <p className="text-muted-foreground text-[9px] font-bold uppercase tracking-[0.15em] mb-0.5">{stat.label}</p>
-                      <p className="font-serif text-base font-medium text-foreground leading-none">{stat.value}</p>
+                      <p suppressHydrationWarning className="font-serif text-base font-medium text-foreground leading-none">{stat.value}</p>
                     </div>
                   </motion.div>
                 ))}

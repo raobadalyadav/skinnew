@@ -16,8 +16,60 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.skinsbysrishti.com/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is at-home skin treatment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At-home skin treatment means professional aesthetic procedures delivered at your residence rather than at a clinic. The practitioner brings the equipment, sets up in a prepared space in your home, performs the treatment and clears everything afterwards. The treatment protocol is the same as it would be in a clinic."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which areas of Delhi NCR do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover Delhi, Noida, Gurgaon, Ghaziabad and Faridabad. Availability varies by date and location, so message +91 97735 79126 with your area and we will confirm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is at-home treatment as effective as a clinic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For device-based treatments such as HIFU, carbon laser and Nd:YAG toning, the result depends on the device, the settings and the operator, none of which change with location. What changes is convenience and privacy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I need to prepare at home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A clean room with space for the equipment, access to a power point, and good lighting. We confirm the specific requirements when your appointment is booked."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I book a consultation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Call or WhatsApp +91 97735 79126, or use the consultation booking page. Consultations can be done remotely before you commit to any treatment."
+        }
+      }
+    ]
+  };
+
   return (
     <main className="min-h-screen w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Hero />
       <SignatureSection />
       <TransFormation />

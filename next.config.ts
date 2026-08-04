@@ -51,6 +51,52 @@ const nextConfig: NextConfig = {
         destination: '/services/face/hifu-face-neck',
         permanent: true,
       },
+      // Broken SEO URLs fixed via 301 Redirects
+      {
+        source: '/services/skin/hifu',
+        destination: '/services/face/hifu-face-neck',
+        permanent: true,
+      },
+      {
+        source: '/services/face/pigmentation',
+        destination: '/services/face/carbon-facial-laser-therapy',
+        permanent: true,
+      },
+      {
+        source: '/services/face/acne',
+        destination: '/services/face/carbon-facial-laser-therapy',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc',
+        destination: '/services/hair/gfc-therapy-hair',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-mnrf',
+        destination: '/services/hair/gfc-mnrf-hair',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-amino-acids',
+        destination: '/services/hair/gfc-amino-acids-hair',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-mnrf-amino-acids',
+        destination: '/services/hair/gfc-mnrf-amino-acids-hair',
+        permanent: true,
+      },
+      {
+        source: '/services/skin/carbon-laser-therapy',
+        destination: '/services/face/carbon-facial-laser-therapy',
+        permanent: true,
+      },
+      {
+        source: '/acne-treatment',
+        destination: '/services/face/carbon-facial-laser-therapy',
+        permanent: true,
+      },
     ];
   },
 };

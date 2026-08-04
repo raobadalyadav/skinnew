@@ -69,10 +69,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
     },
     other: {
-      "geo.region": blog.geoRegion || "GB-BKM",
-      "geo.placename": blog.geoPlacename || "Milton Keynes",
-      "geo.position": blog.geoPosition || "52.0406;-0.7594",
-      "ICBM": blog.geoPosition ? blog.geoPosition.replace(";", ", ") : "52.0406, -0.7594"
+      "geo.region": blog.geoRegion || "IN-UP",
+      "geo.placename": blog.geoPlacename || "Delhi NCR",
+      "geo.position": blog.geoPosition || "28.5355;77.3910",
+      "ICBM": blog.geoPosition ? blog.geoPosition.replace(";", ", ") : "28.5355, 77.3910"
     }
   };
 }

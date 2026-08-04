@@ -146,65 +146,12 @@ function GifBanner({ gifs }: { gifs: string[] }) {
 }
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
-export default function ServiceDetailView() {
-  const params = useParams();
-  const slug = params?.slug as string;
-  const categoryPath = params?.category as string;
+export default function ServiceDetailView({ initialData, categoryPath }: { initialData: Service; categoryPath: string }) {
   const { gender } = useGender();
-
-  const [service, setService] = useState<Service | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-
+  const service = initialData;
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState<number>(0);
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!slug) return;
-    async function fetchService() {
-      try {
-        const res = await fetch(`/api/services/${slug}`);
-        if (!res.ok) {
-          setNotFound(true);
-          return;
-        }
-        const data = await res.json();
-        setService(data);
-      } catch {
-        setNotFound(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchService();
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-full border-[3px] border-primary/30 border-t-primary animate-spin" />
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold animate-pulse">Loading Experience</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (notFound || !service) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-8 text-center px-6">
-        <Sparkles className="text-muted-foreground/30 w-16 h-16" strokeWidth={1} />
-        <div>
-          <h1 className="font-serif text-5xl font-bold text-foreground mb-3">Not Found</h1>
-          <p className="text-muted-foreground max-w-sm mx-auto">The therapy you're looking for doesn't exist.</p>
-        </div>
-        <Link href="/services" className="inline-flex items-center gap-3 px-8 py-4 bg-muted hover:bg-muted/80 text-foreground text-xs font-bold uppercase tracking-widest rounded-full transition-all">
-          <ArrowLeft size={14} /> Discover Therapies
-        </Link>
-      </div>
-    );
-  }
 
   const bgGradient = CATEGORY_GRADIENTS[service.category] || "from-primary/5 via-background to-background";
   const badgeColor = CATEGORY_COLORS[service.category] || "bg-muted text-foreground border-border";

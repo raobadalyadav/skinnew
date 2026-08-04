@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import dbConnect from "@/lib/db";
 import Service from "@/models/Service";
 import ServiceDetailView from "./ServiceDetailView";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string; slug: string }> }
@@ -36,6 +37,17 @@ export async function generateMetadata(
   };
 }
 
-export default function ServiceDetailPage() {
-  return <ServiceDetailView />;
+export default async function ServiceDetailPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
+  const { slug, category } = await params;
+  await dbConnect();
+  let service = await Service.findOne({ slug, isActive: true }).lean<any>();
+  
+  if (!service) {
+    notFound();
+  }
+  
+  // Deep serialize Mongoose ObjectIDs for Next.js client component boundary
+  service = JSON.parse(JSON.stringify(service));
+  
+  return <ServiceDetailView initialData={service} categoryPath={category} />;
 }

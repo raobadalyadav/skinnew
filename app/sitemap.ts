@@ -45,14 +45,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const serviceRoutes = services.map((service: any) => ({
-    url: `${baseUrl}/services/${service.slug}`,
+    url: `${baseUrl}/services/${service.signatureCategory || service.category}/${service.slug}`,
     lastModified: service.updatedAt || new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
 
   const categoryRoutes = categories.map((category: any) => ({
-    url: `${baseUrl}/services/category/${category.slug}`,
+    url: `${baseUrl}/services/${category.slug}`,
     lastModified: category.updatedAt || new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.6,

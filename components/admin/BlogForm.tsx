@@ -96,6 +96,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
     initialData?.categories?.map((c: any) => c.id ?? c._id ?? c) || []
   );
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(!!initialData?.slug);
 
   const [formData, setFormData] = useState({
     title: initialData?.title || "",
@@ -189,12 +190,17 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
   // Auto-generate slug from title
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
-    if (!initialData) {
+    if (!isSlugManuallyEdited) {
       const slug = title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
       setFormData((prev) => ({ ...prev, title, slug }));
     } else {
       setFormData((prev) => ({ ...prev, title }));
     }
+  };
+
+  const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIsSlugManuallyEdited(true);
+    handleChange(e);
   };
 
   const toggleCategory = (id: string) => {
@@ -357,7 +363,7 @@ export default function BlogForm({ initialData, authorId }: BlogFormProps) {
 
             <div className="space-y-1.5">
               <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">URL Slug *</Label>
-              <Input required type="text" name="slug" value={formData.slug} onChange={handleChange} className="font-mono text-xs" />
+              <Input required type="text" name="slug" value={formData.slug} onChange={handleSlugChange} className="font-mono text-xs" />
             </div>
 
             <div className="space-y-1.5">

@@ -61,7 +61,8 @@ export default function UsersAdminPage() {
       router.replace("/login");
     } else if (status === "authenticated") {
       // Basic role protection check for Users page
-      if ((session?.user as any)?.role !== "ADMIN") {
+      const userRole = (session?.user as any)?.role;
+      if (!userRole || userRole.toUpperCase() !== "ADMIN") {
         router.replace("/wp-admin");
       } else {
         fetchUsers();

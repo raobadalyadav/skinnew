@@ -10,26 +10,14 @@ import { useGender } from "@/context/GenderContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface Service {
-  _id: string;
-  name: string;
-  slug: string;
-  category: string;
-  signatureCategory?: string;
-  duration: string;
-  image: string;
-  gifsWomen?: string[];
-  gifsMen?: string[];
-  variants?: { name: string; price: number; label?: string }[];
-}
-
-const CATEGORY_LABELS: Record<string, string> = {
-  "face": "Face",
-  "skin": "Skin",
-  "hair": "Hair",
-  "body": "Body",
-  "iv-therapy": "IV Therapy",
-};
+// Static list of signature categories as requested by the user
+const SIGNATURE_CATEGORIES = [
+  { id: "stem-cell-iv-drips", name: "VEGAN STEM CELL (IV DRIP)", href: "/services/stem-cell-iv-drips", imageKey: "stem-cell-iv-drips" },
+  { id: "face", name: "FACE", href: "/services/face", imageKey: "face" },
+  { id: "skin", name: "SKIN", href: "/services/skin", imageKey: "skin" },
+  { id: "hair", name: "Hair", href: "/services/hair", imageKey: "hair" },
+  { id: "fat-loss", name: "NON INVASIVE FAT LOSS", href: "/services/fat-loss", imageKey: "fat-loss" },
+];
 
 // Static editorial cover per Signature pillar — used here instead of the
 // gender-toggled treatment GIFs shown elsewhere on the site. The IV Drip photo
@@ -83,27 +71,8 @@ const PHOTO_LAYOUTS = [
 // ─────────────────────────────────────────────────────────────────────────────
 export default function SignatureSection() {
   const { gender } = useGender();
-  const [services, setServices] = useState<Service[]>([]);
-  const [, setLoading] = useState(true);
-
   const containerRef = useRef<HTMLDivElement>(null);
   const photoRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-
-  // ── Fetch signature services ─────────────────────────────────────────────
-  useEffect(() => {
-    async function fetchSignature() {
-      try {
-        const res = await fetch("/api/services?signature=true");
-        const data = await res.json();
-        setServices(Array.isArray(data.data) ? data.data.slice(0, 5) : []);
-      } catch (err) {
-        console.error("Failed to load signature therapies:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchSignature();
-  }, []);
 
   // ── GSAP pinned scroll animation (Desktop ONLY) ─────────────────────────
   useEffect(() => {
@@ -150,13 +119,11 @@ export default function SignatureSection() {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [services]);
+  }, []);
 
-  const getImage = (service: Service | undefined) => {
-    if (!service) return null;
-    const key = service.signatureCategory || service.category;
+  const getImage = (imageKey: string) => {
     const map = gender === "him" ? SIGNATURE_CATEGORY_IMAGES_HIM : SIGNATURE_CATEGORY_IMAGES_HER;
-    return map[key] || service.image || null;
+    return map[imageKey] || null;
   };
 
   return (
@@ -165,26 +132,25 @@ export default function SignatureSection() {
       {/* ── 1. Static Heading at the Top ── */}
       <div className="pt-8 md:pt-10 pb-2 text-center px-6 max-w-4xl mx-auto">
         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-          SIGNATURE NATURAL PRECISION
+          OUR SIGNATURE THERAPIES
         </h2>
       </div>
 
       {/* ── 2. Mobile View: Sticky Stacking Cards ── */}
       <div className="block md:hidden relative w-full pb-16 px-4 space-y-4">
-        {services.map((service, i) => {
-          const href = service.signatureCategory ? `/services/${service.signatureCategory}` : `/services/${service.category}`;
+        {SIGNATURE_CATEGORIES.map((category, i) => {
           return (
             <Link
-              href={href}
-              key={service._id}
+              href={category.href}
+              key={category.id}
               className="group sticky top-[90px] h-[calc(100svh-110px)] w-full block rounded-3xl overflow-hidden shadow-[0_-10px_30px_rgba(0,0,0,0.2)] bg-card border border-border/20 transition-transform duration-300"
               style={{ zIndex: i + 1 }}
             >
               <div className="absolute inset-0">
-                {getImage(service) ? (
+                {getImage(category.imageKey) ? (
                   <Image
-                    src={getImage(service)!}
-                    alt={service.name}
+                    src={getImage(category.imageKey)!}
+                    alt={category.name}
                     fill
                     unoptimized
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -200,12 +166,12 @@ export default function SignatureSection() {
 
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pt-20 pb-6 px-6 z-20">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary mb-2 drop-shadow-md">
-                  {CATEGORY_LABELS[service.category] || "Signature Therapy"}
+                  Signature Therapy
                 </p>
                 <div className="flex items-end justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-[18px] sm:text-xl font-bold uppercase tracking-[0.04em] text-white leading-snug line-clamp-2 drop-shadow-md">
-                      {service.name}
+                      {category.name}
                     </p>
                   </div>
 
@@ -225,13 +191,12 @@ export default function SignatureSection() {
         className="hidden md:block relative w-full h-[100vh] min-h-[700px] overflow-hidden"
       >
         {PHOTO_LAYOUTS.map((layout, i) => {
-          const service = services[i];
-          const imgSrc = getImage(service);
-          const href = service ? (service.signatureCategory ? `/services/${service.signatureCategory}` : `/services/${service.category}`) : "#";
+          const category = SIGNATURE_CATEGORIES[i];
+          const imgSrc = getImage(category.imageKey);
 
           return (
             <Link
-              href={href}
+              href={category.href}
               key={i}
               ref={(el) => { photoRefs.current[i] = el as HTMLAnchorElement; }}
               className="absolute aspect-[3/4] rounded-xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] origin-center group block"
@@ -246,7 +211,7 @@ export default function SignatureSection() {
               {imgSrc ? (
                 <Image
                   src={imgSrc}
-                  alt={service?.name || `Treatment ${i + 1}`}
+                  alt={category.name}
                   fill
                   unoptimized
                   className="object-cover block transition-transform duration-500 group-hover:scale-110"
@@ -262,16 +227,14 @@ export default function SignatureSection() {
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 z-10" />
 
               {/* Service name label on each photo */}
-              {service && (
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12 z-20 transition-opacity duration-300">
-                  <p className="text-primary text-[9px] uppercase tracking-[0.2em] font-bold mb-1 drop-shadow-md">
-                    {CATEGORY_LABELS[service.category] || service.category}
-                  </p>
-                  <span className="text-white text-xs font-bold uppercase tracking-widest leading-tight block drop-shadow-lg">
-                    {service.name}
-                  </span>
-                </div>
-              )}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12 z-20 transition-opacity duration-300">
+                <p className="text-primary text-[9px] uppercase tracking-[0.2em] font-bold mb-1 drop-shadow-md">
+                  Signature Therapy
+                </p>
+                <span className="text-white text-xs font-bold uppercase tracking-widest leading-tight block drop-shadow-lg">
+                  {category.name}
+                </span>
+              </div>
             </Link>
           );
         })}

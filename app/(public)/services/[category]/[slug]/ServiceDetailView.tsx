@@ -332,47 +332,25 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 xl:grid-cols-12 gap-16 lg:gap-24">
 
           {/* Main Clinical Data (Left) */}
-          <div className="xl:col-span-8 space-y-24">
+          <div className="xl:col-span-8 flex flex-col gap-16 xl:gap-24 order-2 xl:order-1">
 
-            {/* Overview (uses richer SEO copy when available, otherwise the short clinical description) */}
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            {/* Overview */}
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-5 xl:order-none">
               <h2 className="font-serif text-3xl font-bold text-foreground mb-6 flex items-center gap-3">
                 <Info className="text-primary" size={24} /> Overview
               </h2>
               <div className="text-muted-foreground leading-[2] text-base space-y-6 font-light max-w-4xl">
-                {hasSeoOverview ? (
-                  <>
-                    {service.seoIntro && <p className="text-lg text-foreground/90">{service.seoIntro}</p>}
-                    {service.seoWhatIsIt && <p>{service.seoWhatIsIt}</p>}
-                  </>
-                ) : (
-                  service.description.split("\n").filter(Boolean).map((para, i) => (
-                    <p key={i} className="first:text-lg first:text-foreground/90">{para}</p>
-                  ))
-                )}
+                {service.description.split("\n").filter(Boolean).map((para, i) => (
+                  <p key={i} className="first:text-lg first:text-foreground/90">{para}</p>
+                ))}
               </div>
             </motion.div>
 
-            {/* How the Treatment Works */}
-            {service.seoHowItWorks && service.seoHowItWorks.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                  <ListOrdered className="text-primary" size={24} /> How The Treatment Works
-                </h2>
-                <ol className="space-y-5">
-                  {service.seoHowItWorks.map((step, i) => (
-                    <li key={i} className="flex items-start gap-4">
-                      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-bold shrink-0">{i + 1}</span>
-                      <span className="text-muted-foreground leading-relaxed pt-1">{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </motion.div>
-            )}
+
 
             {/* Benefits */}
             {service.benefits && service.benefits.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-2 xl:order-none">
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
                   <ShieldCheck className="text-primary" size={24} /> Clinical Benefits
                 </h2>
@@ -398,7 +376,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
 
             {/* Best For (variant-specific when an area is selected, otherwise treatment-wide) */}
             {variantBestFor && variantBestFor.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-3 xl:order-none">
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
                   <Target className="text-primary" size={24} /> Best For{activeArea ? ` — ${activeArea}` : ""}
                 </h2>
@@ -412,36 +390,39 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
               </motion.div>
             )}
 
-            {/* Who This Is Suited For (SEO copy) */}
-            {service.seoWhoItsFor && service.seoWhoItsFor.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            {/* How It Works */}
+            {service.seoHowItWorks && service.seoHowItWorks.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-4 xl:order-none">
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                  <Users className="text-primary" size={24} /> Who This Is Suited For
+                  <ListOrdered className="text-primary" size={24} /> How The Treatment Works
                 </h2>
-                <ul className="space-y-4">
-                  {service.seoWhoItsFor.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <CheckCircle2 size={18} className="text-primary shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-
-            {/* What to Expect */}
-            {service.seoWhatToExpect && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-serif text-3xl font-bold text-foreground mb-6 flex items-center gap-3">
-                  <Sparkles className="text-primary" size={24} /> What To Expect
-                </h2>
-                <p className="text-muted-foreground leading-[2] text-base font-light max-w-4xl">{service.seoWhatToExpect}</p>
+                <div className="flex overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+                  {service.seoHowItWorks.map((step, i) => {
+                    const parts = step.split(" — ");
+                    const hasTitle = parts.length > 1;
+                    return (
+                      <div key={i} className="w-[38vw] flex-none sm:w-[300px] md:w-auto md:flex-auto snap-center h-full bg-background border border-border/50 rounded-2xl p-4 sm:p-6 lg:p-8 hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center whitespace-normal overflow-hidden">
+                        <h4 className="text-foreground font-semibold text-xs sm:text-[13px] uppercase tracking-widest mb-3 sm:mb-4">
+                          STEP {i + 1}
+                        </h4>
+                        {hasTitle ? (
+                          <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed font-light">
+                            <span className="font-semibold text-foreground/90 block mb-1">{parts[0]}</span>
+                            {parts.slice(1).join(" — ")}
+                          </p>
+                        ) : (
+                          <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed font-light">{step}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </motion.div>
             )}
 
             {/* Before / After Treatment Care */}
             {((service.beforeTreatment && service.beforeTreatment.length > 0) || (service.afterTreatment && service.afterTreatment.length > 0)) && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-7 xl:order-none">
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
                   <CalendarCheck2 className="text-primary" size={24} /> Treatment Care
                 </h2>
@@ -480,29 +461,11 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
               </motion.div>
             )}
 
-            {/* Cost Note (SEO copy) */}
-            {service.seoCostNote && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-serif text-3xl font-bold text-foreground mb-6 flex items-center gap-3">
-                  <Wallet className="text-primary" size={24} /> {service.name} Cost
-                </h2>
-                <p className="text-muted-foreground leading-[2] text-base font-light max-w-4xl">{service.seoCostNote}</p>
-              </motion.div>
-            )}
 
-            {/* Why Book With Us (SEO copy, supports internal [text](/path) links) */}
-            {service.seoWhyBookWithUs && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-serif text-3xl font-bold text-foreground mb-6 flex items-center gap-3">
-                  <Award className="text-primary" size={24} /> Why Book This With Skins by Srishti
-                </h2>
-                <p className="text-muted-foreground leading-[2] text-base font-light max-w-4xl">{renderWithLinks(service.seoWhyBookWithUs)}</p>
-              </motion.div>
-            )}
 
             {/* FAQs */}
             {service.faqs && service.faqs.length > 0 && (
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="order-10 xl:order-none">
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
                   <HelpCircle className="text-primary" size={24} /> Frequently Asked Questions
                 </h2>
@@ -532,7 +495,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
           </div>
 
           {/* Sticky Sidebar (Right) */}
-          <div className="xl:col-span-4">
+          <div className="xl:col-span-4 order-1 xl:order-2">
             <div className="sticky top-32 space-y-8">
 
               {/* Protocol Card */}
@@ -642,6 +605,50 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* SEO Content Block (Hidden from UI, visible to crawlers) */}
+      <section className="sr-only">
+        {service.seoIntro && (
+          <div>
+            <h2>Introduction to {service.name}</h2>
+            <p>{service.seoIntro}</p>
+          </div>
+        )}
+        {service.seoWhatIsIt && (
+          <div>
+            <h2>What is {service.name}?</h2>
+            <p>{service.seoWhatIsIt}</p>
+          </div>
+        )}
+        {service.seoWhoItsFor && service.seoWhoItsFor.length > 0 && (
+          <div>
+            <h2>Who This Is Suited For</h2>
+            <ul>
+              {service.seoWhoItsFor.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {service.seoWhatToExpect && (
+          <div>
+            <h2>What To Expect</h2>
+            <p>{service.seoWhatToExpect}</p>
+          </div>
+        )}
+        {service.seoCostNote && (
+          <div>
+            <h2>{service.name} Cost</h2>
+            <p>{service.seoCostNote}</p>
+          </div>
+        )}
+        {service.seoWhyBookWithUs && (
+          <div>
+            <h2>Why Book With Us</h2>
+            <p>{service.seoWhyBookWithUs}</p>
+          </div>
+        )}
       </section>
     </main>
   );

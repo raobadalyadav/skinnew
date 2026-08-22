@@ -346,9 +346,8 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
                           </div>
                         </div>
 
-                        {/* Price + CTA */}
-                        <div className="flex items-center justify-between pt-4 border-t border-border/50">
-                          <span suppressHydrationWarning className="font-serif text-lg text-foreground">{priceString}</span>
+                        {/* CTA */}
+                        <div className="flex items-center justify-end pt-4 border-t border-border/50">
                           <div className="flex items-center gap-1.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                             {isCustom ? "Get Quote" : "Explore"} <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
                           </div>

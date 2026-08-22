@@ -1,6 +1,5 @@
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
-import Category from "@/models/Category";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
@@ -15,11 +14,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogListingPage() {
+export default async function BlogListingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   await dbConnect();
-  
+
+  const resolvedParams = await searchParams;
+  const page = Number(resolvedParams?.page) || 1;
+  const limit = 9; // 3 columns x 3 rows
+  const skip = (page - 1) * limit;
+
   // Only fetch published blogs
-  const blogs = await Blog.find({ status: "PUBLISHED" }).sort({ createdAt: -1 });
+  const [blogs, totalCount] = await Promise.all([
+    Blog.find({ status: "PUBLISHED" }).sort({ createdAt: -1 }).skip(skip).limit(limit),
+    Blog.countDocuments({ status: "PUBLISHED" })
+  ]);
+  const totalPages = Math.ceil(totalCount / limit) || 1;
 
   return (
     <main className="min-h-screen overflow-x-hidden flex flex-col pt-[120px]">
@@ -45,12 +57,12 @@ export default async function BlogListingPage() {
               <Link href={`/blog/${blog.slug}`} key={blog._id.toString()} className="group flex flex-col gap-4">
                 <div className="w-full aspect-[4/3] rounded-lg overflow-hidden bg-card relative">
                   {blog.coverImage ? (
-                    <Image 
-                      src={blog.coverImage} 
-                      alt={blog.title} 
+                    <Image
+                      src={blog.coverImage}
+                      alt={blog.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
@@ -73,6 +85,33 @@ export default async function BlogListingPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        )}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-4 mt-20">
+            {page > 1 ? (
+              <Link href={`/blog?page=${page - 1}`} className="px-6 py-2.5 border border-border rounded-full hover:bg-accent text-xs font-bold uppercase tracking-widest transition-colors">
+                Previous
+              </Link>
+            ) : (
+              <span className="px-6 py-2.5 border border-border/40 text-muted-foreground/40 rounded-full text-xs font-bold uppercase tracking-widest cursor-not-allowed">
+                Previous
+              </span>
+            )}
+
+            <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest px-2">
+              Page {page} of {totalPages}
+            </span>
+
+            {page < totalPages ? (
+              <Link href={`/blog?page=${page + 1}`} className="px-6 py-2.5 border border-border rounded-full hover:bg-accent text-xs font-bold uppercase tracking-widest transition-colors">
+                Next
+              </Link>
+            ) : (
+              <span className="px-6 py-2.5 border border-border/40 text-muted-foreground/40 rounded-full text-xs font-bold uppercase tracking-widest cursor-not-allowed">
+                Next
+              </span>
+            )}
           </div>
         )}
       </div>

@@ -51,6 +51,13 @@ export async function POST(req: NextRequest) {
 
     await Analytics.create(analyticsData);
 
+    // Auto-cleanup: keep only 50 pages (2500 records) max to prevent DB bloat
+    const MAX_RECORDS = 2500;
+    const cutoffRecord = await Analytics.find().sort({ createdAt: -1 }).skip(MAX_RECORDS).limit(1).select('_id');
+    if (cutoffRecord.length > 0) {
+      await Analytics.deleteMany({ _id: { $lte: cutoffRecord[0]._id } });
+    }
+
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error: any) {
     console.error("Analytics Tracking Error:", error);

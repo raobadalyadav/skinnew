@@ -252,8 +252,7 @@ export default function ServicesPage() {
                         <p className="text-white/70 text-sm md:text-base max-w-2xl leading-relaxed mb-6">
                           {hero.meta.tagline}
                         </p>
-                        <div className="flex items-center justify-between">
-                          <span className="text-white font-serif text-xl">{hero.price}</span>
+                        <div className="flex items-center justify-end mt-4">
                           <div className="flex items-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full group-hover:bg-primary group-hover:text-white transition-all duration-300">
                             Explore <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                           </div>
@@ -289,8 +288,7 @@ export default function ServicesPage() {
                           <p className="text-white/70 text-sm leading-relaxed mb-5 line-clamp-2">
                             {cat.meta.tagline}
                           </p>
-                          <div className="flex items-center justify-between">
-                            <span className="text-white font-serif">{cat.price}</span>
+                          <div className="flex items-center justify-end mt-4">
                             <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-full group-hover:bg-white group-hover:text-black transition-all duration-300">
                               Explore <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                             </div>

@@ -18,7 +18,7 @@ export default function Hero() {
   const chevronRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  const frameCount = 240; // 240 frames extracted via FFmpeg
+  const frameCount = 170; // 170 frames extracted via FFmpeg
 
   useEffect(() => {
     if (typeof window === "undefined" || !canvasRef.current || !containerRef.current) return;

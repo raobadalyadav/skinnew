@@ -24,7 +24,7 @@ const SIGNATURE_CATEGORIES = [
 // is shared across both genders (no separate men's shoot exists for it);
 // the other four pillars have distinct man/woman photography.
 const SIGNATURE_CATEGORY_IMAGES_HER: Record<string, string> = {
-  "stem-cell-iv-drips": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830573/skinsbysrishti/signature-categories/stem-cell-iv-drips.png",
+  "stem-cell-iv-drips": "/VEGAN-STEM-CELL.png",
   "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832097/skinsbysrishti/signature-categories/women/face.png",
   "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832100/skinsbysrishti/signature-categories/women/skin.png",
   "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832103/skinsbysrishti/signature-categories/women/hair.png",
@@ -32,7 +32,7 @@ const SIGNATURE_CATEGORY_IMAGES_HER: Record<string, string> = {
 };
 
 const SIGNATURE_CATEGORY_IMAGES_HIM: Record<string, string> = {
-  "stem-cell-iv-drips": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784830573/skinsbysrishti/signature-categories/stem-cell-iv-drips.png",
+  "stem-cell-iv-drips": "/VEGAN-STEM-CELL.png",
   "face": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832108/skinsbysrishti/signature-categories/men/face.png",
   "skin": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832110/skinsbysrishti/signature-categories/men/skin.png",
   "hair": "https://res.cloudinary.com/dajj6sld5/image/upload/v1784832112/skinsbysrishti/signature-categories/men/hair.png",

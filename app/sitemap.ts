@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch dynamic content
   const [blogs, services, categories, pages] = await Promise.all([
     Blog.find({ status: 'PUBLISHED' }).select('slug updatedAt').lean(),
-    Service.find({ isActive: true }).select('slug updatedAt category signatureCategory').lean(),
+    Service.find({ isActive: true, seoIntro: { $exists: true, $ne: "" }, seoWhatIsIt: { $exists: true, $ne: "" } }).select('slug updatedAt category signatureCategory').lean(),
     Category.find().select('slug updatedAt').lean(),
     Page.find({ isActive: true }).select('slug updatedAt').lean(),
   ]);

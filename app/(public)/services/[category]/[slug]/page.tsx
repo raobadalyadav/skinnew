@@ -23,11 +23,17 @@ export async function generateMetadata(
   const canonical = `/services/${service.signatureCategory || service.category}/${service.slug}`;
   const image = service.gifsWomen?.[0] || service.gifsMen?.[0] || service.image || undefined;
 
+  // Thin/duplicate variant pages (e.g. GFC+MNRF, GFC+Amino Acids) lack unique
+  // SEO content like seoIntro/seoWhatIsIt. Mark them noindex to avoid
+  // diluting topical authority across near-identical pages.
+  const isThinPage = !service.seoIntro || !service.seoWhatIsIt;
+
   return {
     title,
     description,
     keywords: keywords.length ? keywords : undefined,
     alternates: { canonical },
+    robots: isThinPage ? 'noindex' : undefined,
     openGraph: {
       title,
       description,

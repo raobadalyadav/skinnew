@@ -97,6 +97,37 @@ const nextConfig: NextConfig = {
         destination: '/services/face/carbon-facial-laser-therapy',
         permanent: true,
       },
+      // Removed 404 pages — redirect to closest valid section
+      {
+        source: '/certifications',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/treatments/pigmentation',
+        destination: '/services/face',
+        permanent: true,
+      },
+      {
+        source: '/body-contouring',
+        destination: '/services/fat-loss',
+        permanent: true,
+      },
+      {
+        source: '/treatments/chemical-peels',
+        destination: '/services/face',
+        permanent: true,
+      },
+      {
+        source: '/anti-ageing',
+        destination: '/services/skin',
+        permanent: true,
+      },
+      {
+        source: '/hair-treatments',
+        destination: '/services/hair',
+        permanent: true,
+      },
     ];
   },
 };

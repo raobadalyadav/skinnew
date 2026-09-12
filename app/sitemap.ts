@@ -15,13 +15,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   await connectDB();
 
-  // Static routes
+   // Static routes
   const staticRoutes = [
     '',
     '/about',
+    '/founder',
+    '/professional-journey',
     '/contact',
     '/services',
     '/blog',
+    '/science',
+    '/magazines',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -51,15 +55,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  const categoryRoutes = categories.map((category: any) => ({
-    url: `${baseUrl}/services/${category.slug}`,
-    lastModified: category.updatedAt || new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
+  // Only the 5 real signature categories have actual routes.
+  // The rest are SEO keyword categories with no page — including them would create broken sitemap URLs.
+  const VALID_SERVICE_CATEGORIES = ['stem-cell-iv-drips', 'face', 'skin', 'hair', 'fat-loss'];
+  const categoryRoutes = categories
+    .filter((category: any) => VALID_SERVICE_CATEGORIES.includes(category.slug))
+    .map((category: any) => ({
+      url: `${baseUrl}/services/${category.slug}`,
+      lastModified: category.updatedAt || new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
 
   const pageRoutes = pages.map((page: any) => ({
-    url: `${baseUrl}/${page.slug}`,
+    url: `${baseUrl}/pages/${page.slug}`,
     lastModified: page.updatedAt || new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.5,

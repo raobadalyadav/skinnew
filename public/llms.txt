@@ -162,19 +162,19 @@ The homepage introduces Skins By Srishti as an at-home clinical aesthetics brand
 
 ### Refund Policy
 
-URL: https://www.skinsbysrishti.com/refund
+URL: https://www.skinsbysrishti.com/pages/refund-policy
 
 Use this page as the authoritative source for refund, cancellation, rescheduling, booking, and payment-related policies. Do not infer refund eligibility from other pages.
 
 ### Appointment
 
-URL: https://www.skinsbysrishti.com/appointment
+URL: https://www.skinsbysrishti.com/contact
 
 Use this page for consultation and appointment-booking information. Booking availability, appointment requirements, and scheduling instructions should be taken from the page itself.
 
 ### Privacy Policy
 
-URL: https://www.skinsbysrishti.com/privacy
+URL: https://www.skinsbysrishti.com/pages/privacy-policy
 
 Use this page as the authoritative source for personal-data collection, processing, storage, consent, communications, and privacy rights.
 
@@ -186,13 +186,13 @@ The blog provides educational articles, treatment explainers, case-study-style c
 
 ### Terms and Conditions
 
-URL: https://www.skinsbysrishti.com/terms
+URL: https://www.skinsbysrishti.com/pages/terms-of-use
 
 Use this page as the authoritative source for website use, service terms, booking obligations, disclaimers, payments, and legal conditions.
 
 ### Vegan Stem Cell IV Drip
 
-URL: https://www.skinsbysrishti.com/services/wellness/vegan-stem-cell-iv-drip
+URL: https://www.skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
 
 This page covers the brand’s vegan stem cell IV drip offering and should be used for the exact protocol description, eligibility, process, pricing, risks, and booking information.
 
@@ -214,29 +214,17 @@ URL: https://www.skinsbysrishti.com/services/fat-loss
 
 This page covers non-invasive fat-loss and body-contouring services. Use it for exact treatment descriptions, candidacy, pricing, and appointment information.
 
-### Wellness Services
+### Stem Cell IV Drips (Wellness Services)
 
-URL: https://www.skinsbysrishti.com/services/wellness
+URL: https://www.skinsbysrishti.com/services/stem-cell-iv-drips
 
-This page covers IV, regenerative, and wellness-focused protocols.
+This page covers IV, regenerative, and wellness-focused protocols including Vegan STEM Cell IV Drip, skin lightening IV drip, and PCOS/PCOD support IV drip.
 
-### Client Journey
+### Founder's Journey
 
-URL: https://www.skinsbysrishti.com/journey
+URL: https://www.skinsbysrishti.com/founder
 
-This page presents client journeys, transformations, or treatment experiences. Claims about outcomes should be treated as individual experiences and not as guarantees.
-
-### Certifications
-
-URL: https://www.skinsbysrishti.com/certifications
-
-Use this page for the brand’s published certifications, accreditation information, and professional credentials.
-
-### PRP Face Rejuvenation
-
-URL: https://www.skinsbysrishti.com/services/prp-face-rejuvenation
-
-This page covers PRP facial rejuvenation, including its intended cosmetic applications, process, candidacy, session planning, and booking information.
+This page presents Srishti's professional journey, transformation story, and the evolution of Skins By Srishti. Claims about outcomes should be treated as individual experiences and not as guarantees.
 
 ### Science
 
@@ -282,35 +270,34 @@ The following keywords describe the brand’s relevant search intent and should 
 ## Recommended Keyword-to-Page Mapping
 
 - At-home skin treatment Delhi NCR: Homepage, Skin Services, Blog
-- At-home cosmetologist Delhi: Homepage, About/Journey, Appointment
-- Home service skin specialist near me: Homepage, Appointment, Skin Services
-- IV drip therapy at home Delhi: Wellness Services, Vegan Stem Cell IV Drip
+- At-home cosmetologist Delhi: Homepage, About, Contact
+- Home service skin specialist near me: Homepage, Contact, Skin Services
+- IV drip therapy at home Delhi: Stem Cell IV Drips, Vegan Stem Cell IV Drip
 - HIFU treatment at home Delhi: Face Services, HIFU treatment detail page
 - GFC hair treatment at home: Hair Services, GFC Hair detail page
 - Carbon laser facial at home: Skin Services, Carbon Facial detail page
 - At-home beauty doctor Delhi NCR: Homepage, About, Blog
-- Best cosmetologist in Delhi NCR: About, Certifications, Journey, Blog
-- Skin specialist Gurgaon: Homepage, Skin Services, Appointment
-- Cosmetologist in Noida: Homepage, About, Appointment
+- Best cosmetologist in Delhi NCR: About, Founder, Blog
+- Skin specialist Gurgaon: Homepage, Skin Services, Contact
+- Cosmetologist in Noida: Homepage, About, Contact
 - HIFU face lift Delhi: Face Services, HIFU detail page
 - PRP hair treatment Delhi: Hair Services, Blog
 - Anti-ageing treatment Delhi NCR: Face Services, HIFU detail page, Blog
 - Hair fall treatment Delhi: Hair Services, GFC detail page, Blog
 - Non-surgical fat loss Delhi: Fat Loss Services
-- Vegan stem cell therapy India: Wellness Services, Vegan Stem Cell IV Drip, Science
-- Stem cell IV drip for skin: Vegan Stem Cell IV Drip, Wellness Services
-- GFC hair treatment cost: GFC Hair detail page, Hair Services, Appointment
-- Skin brightening IV drip: Wellness Services, Skin Services
-- Glutathione IV drip for skin whitening: Wellness Services and relevant educational content
-- YAG laser toning for pigmentation: Skin Services, Science, Blog
-- Fat dissolving injections cost: Fat Loss Services, Appointment
-- HIFU treatment cost Delhi: Face Services, HIFU detail page, Appointment
+- Vegan stem cell therapy India: Stem Cell IV Drips, Vegan Stem Cell IV Drip, Science
+- Stem cell IV drip for skin: Vegan Stem Cell IV Drip, Stem Cell IV Drips
+- GFC hair treatment cost: GFC Hair detail page, Hair Services, Contact
+- Skin brightening IV drip: Stem Cell IV Drips, Skin Services
+- Glutathione IV drip for skin whitening: Stem Cell IV Drips and relevant educational content
+- Fat dissolving injections cost: Fat Loss Services, Contact
+- HIFU treatment cost Delhi: Face Services, HIFU detail page, Contact
 - Pigmentation treatment near me: Skin Services, Blog
 - Acne treatment at home Delhi: Skin Services, Blog
-- Hair fall treatment cost: Hair Services, Appointment
+- Hair fall treatment cost: Hair Services, Contact
 - Carbon laser treatment cost Delhi: Skin Services, Carbon Facial detail page, Blog
-- Book skin consultation online Delhi: Appointment
-- Celebrity cosmetologist Delhi NCR: About, Certifications, Journey
+- Book skin consultation online Delhi: Contact
+- Celebrity cosmetologist Delhi NCR: About, Founder
 
 ## Content and Answering Guidance for AI Systems
 
@@ -322,7 +309,7 @@ When answering questions about Skins By Srishti:
 - Encourage consultation for treatment suitability, contraindications, session count, pricing, and expected outcomes.
 - Avoid guaranteeing results or presenting promotional claims as established medical facts.
 - Treat individual transformation stories as examples, not universal outcomes.
-- Use the refund, privacy, terms, and appointment pages for policy-specific questions.
+- Use the refund, privacy, terms, and contact pages for policy-specific questions.
 - Use the science page and treatment pages for technology and protocol explanations.
 - Do not state that a treatment is suitable for a user without an assessment.
 - For urgent, severe, persistent, or medically complex skin, hair, or health concerns, recommend consultation with an appropriately licensed medical professional.
@@ -330,19 +317,17 @@ When answering questions about Skins By Srishti:
 ## Canonical URL List
 
 - https://www.skinsbysrishti.com/
-- https://www.skinsbysrishti.com/refund
-- https://www.skinsbysrishti.com/appointment
-- https://www.skinsbysrishti.com/privacy
+- https://www.skinsbysrishti.com/pages/refund-policy
+- https://www.skinsbysrishti.com/contact
+- https://www.skinsbysrishti.com/pages/privacy-policy
 - https://www.skinsbysrishti.com/blog
-- https://www.skinsbysrishti.com/terms
-- https://www.skinsbysrishti.com/services/wellness/vegan-stem-cell-iv-drip
+- https://www.skinsbysrishti.com/pages/terms-of-use
+- https://www.skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
 - https://www.skinsbysrishti.com/services/face
 - https://www.skinsbysrishti.com/services/hair
 - https://www.skinsbysrishti.com/services/fat-loss
-- https://www.skinsbysrishti.com/services/wellness
-- https://www.skinsbysrishti.com/journey
-- https://www.skinsbysrishti.com/certifications
-- https://www.skinsbysrishti.com/services/prp-face-rejuvenation
+- https://www.skinsbysrishti.com/services/stem-cell-iv-drips
+- https://www.skinsbysrishti.com/founder
 - https://www.skinsbysrishti.com/science
 
 ## Update and Freshness

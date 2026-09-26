@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Droplets, Scan, Scissors, Sparkles, Zap } from "lucide-react";
 import { useGender } from "@/context/GenderContext";
 import { CONCERNS } from "@/lib/concerns";
+import OfferBadge, { formatLakh } from "@/components/OfferBadge";
 
 interface ServiceVariant {
   price: number;
@@ -145,7 +146,8 @@ function formatPriceFrom(items: Service[]): string {
   const allCustom = items.every((s) => s.isCustomPricing);
   const prices = items.flatMap((s) => (s.variants || []).map((v) => v.price)).filter((p) => p > 0);
   if (prices.length === 0) return allCustom ? "Custom Pricing" : "Consult";
-  return `From ₹${Math.min(...prices).toLocaleString("en-IN")}`;
+  const min = formatLakh(Math.min(...prices));
+  return new Set(prices).size === 1 ? min : `From ${min}`;
 }
 
 function formatSessionsLabel(items: Service[]): string {
@@ -257,11 +259,7 @@ export default function ServicesPage() {
                         </p>
                         <div className="flex flex-wrap items-center gap-3">
                           <span className="text-white text-xl md:text-2xl font-semibold">{hero.price}</span>
-                          {hero.offerLabel && (
-                            <span className="bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
-                              {hero.offerLabel}
-                            </span>
-                          )}
+                          {hero.offerLabel && <OfferBadge label={hero.offerLabel} />}
                         </div>
                         <div className="flex items-center justify-end mt-4">
                           <div className="flex items-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full group-hover:bg-primary group-hover:text-white transition-all duration-300">

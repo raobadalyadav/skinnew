@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import OfferBadge, { formatLakh } from "@/components/OfferBadge";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -220,11 +221,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
                     <Sparkles size={10} className="fill-current" /> Signature
                   </span>
                 )}
-                {service.offerLabel && (
-                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-primary text-primary">
-                    {service.offerLabel}
-                  </span>
-                )}
+                {service.offerLabel && <OfferBadge label={service.offerLabel} />}
               </div>
 
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-4 tracking-tight">
@@ -288,7 +285,8 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
               {/* Premium Glass Stats */}
               <div className="flex flex-wrap gap-4">
                 {[
-                  { icon: Droplets, label: "Price", value: service.isCustomPricing ? "Custom Pricing" : (activeVariant ? `₹${activeVariant.price.toLocaleString('en-IN')}` : "Consult") },
+                  { icon: Droplets, label: "Price", value: service.isCustomPricing ? "Custom Pricing" : !activeVariant ? "Consult"
+                    : service.offerLabel ? formatLakh(activeVariant.price) : `₹${activeVariant.price.toLocaleString('en-IN')}` },
                   { icon: Clock, label: "Duration", value: activeVariant?.duration || service.duration || "—" },
                   { icon: Users, label: "Suitable For", value: service.suitableFor },
                 ].map((stat, i) => (

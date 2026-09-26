@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Users, Sparkles } from "lucide-react";
 import { useGender } from "@/context/GenderContext";
 import { CONCERNS, type ConcernCard } from "@/lib/concerns";
+import OfferBadge, { formatLakh } from "@/components/OfferBadge";
 
 // ─── Category metadata ────────────────────────────────────────────────────────
 const CATEGORY_META: Record<string, {
@@ -332,7 +333,7 @@ export default function CategoryClientView({ category, initialTreatments, concer
       <section className="relative z-10 pb-32 min-h-[40vh]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           
-          {concerns ? (
+          {concerns && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {concerns.map((c, idx) => (
                 <motion.div
@@ -351,7 +352,9 @@ export default function CategoryClientView({ category, initialTreatments, concer
                 </motion.div>
               ))}
             </div>
-          ) : treatments.length === 0 ? (
+          )}
+
+          {!concerns && treatments.length === 0 ? (
             <div className="text-center py-20 text-muted-foreground">
               <Sparkles size={48} className="mx-auto mb-4 opacity-30" />
               <p>No treatments available in this category yet.</p>
@@ -362,7 +365,8 @@ export default function CategoryClientView({ category, initialTreatments, concer
                 const isCustom = t.isCustomPricing;
                 // Format price: e.g. "From ₹12,00,000"
                 const firstVariantPrice = t.variants?.[0]?.price;
-                const priceString = isCustom ? "Custom Pricing" : (firstVariantPrice ? `From ₹${firstVariantPrice.toLocaleString('en-IN')}` : "Consult");
+                const priceString = isCustom ? "Custom Pricing" : !firstVariantPrice ? "Consult"
+                  : t.offerLabel ? formatLakh(firstVariantPrice) : `From ₹${firstVariantPrice.toLocaleString('en-IN')}`;
                 
                 // Format Sessions: e.g. "6 | 8 | 10 Sessions"
                 let sessionsStr = "Consult for Protocol";
@@ -399,11 +403,7 @@ export default function CategoryClientView({ category, initialTreatments, concer
                         <GifCycler gifs={gifsToUse} />
                         {/* overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
-                        {t.offerLabel && (
-                          <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full z-10">
-                            {t.offerLabel}
-                          </div>
-                        )}
+                        {t.offerLabel && <OfferBadge label={t.offerLabel} className="absolute top-3 left-3 z-10" />}
                         {isCustom && (
                           <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full z-10">
                             Custom Pricing
@@ -434,7 +434,7 @@ export default function CategoryClientView({ category, initialTreatments, concer
                             <Sparkles size={12} className="text-primary shrink-0" />
                             <span>{sessionsStr}</span>
                           </div>
-                          <div className="col-span-2 text-sm font-semibold text-foreground">{priceString}</div>
+                          <div className={`col-span-2 font-semibold text-foreground ${t.offerLabel ? "text-2xl font-serif" : "text-sm"}`}>{priceString}</div>
                         </div>
 
                         {/* CTA */}

@@ -1,12 +1,12 @@
-// Limited-period offer chip. Gold on purpose: red is reserved for BEST SELLER.
+// Limited-period offer chip. Bright amber so it reads on dark image overlays; red is reserved for BEST SELLER.
 export default function OfferBadge({ label, className = "" }: { label: string; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full shadow-[0_4px_14px_rgba(202,163,86,0.4)] ${className}`}
+      className={`inline-flex items-center gap-2 bg-amber-400 text-black text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full ring-2 ring-amber-200/60 shadow-[0_4px_18px_rgba(251,191,36,0.55)] ${className}`}
     >
       <span className="relative flex w-2 h-2">
-        <span className="absolute inline-flex w-full h-full rounded-full bg-white opacity-75 animate-ping" />
-        <span className="relative inline-flex w-2 h-2 rounded-full bg-white" />
+        <span className="absolute inline-flex w-full h-full rounded-full bg-black opacity-60 animate-ping" />
+        <span className="relative inline-flex w-2 h-2 rounded-full bg-black" />
       </span>
       {label}
     </span>

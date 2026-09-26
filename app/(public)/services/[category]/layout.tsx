@@ -17,8 +17,8 @@ const CATEGORY_META: Record<string, {
     seoDescription: "Non-surgical HIFU face and neck lifting delivered at home across Delhi, Noida and Gurgaon. How it works, session count, downtime and what results to expect.",
   },
   "skin": {
-    label: "Skin Treatments",
-    description: "Advanced protocols for skin brightening, body contouring, and skin tightening.",
+    label: "Body Treatments",
+    description: "Fat loss, pigmented areas and stretch marks — a customised plan for every body concern.",
     seoTitle: "Carbon Laser & Pigmentation Treatment at Home | Delhi NCR",
     seoDescription: "Carbon laser facials and Nd:YAG laser toning for pigmentation, acne and dull skin, delivered at home in Delhi, Noida and Gurgaon. Sessions, cost and results.",
   },

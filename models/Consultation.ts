@@ -2,7 +2,7 @@ import mongoose, { Document, Schema, Model } from "mongoose";
 
 export interface IConsultation extends Document {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   serviceOfInterest: string;
   message?: string;
@@ -19,12 +19,17 @@ export interface IConsultation extends Document {
   variantPrice?: number;         // in INR, snapshot at time of booking
   isCustomPricing?: boolean;
 
+  // Concern-led lead flow
+  concern?: string;
+  areaOfConcern?: string;
+  callbackTime?: string;
+
   createdAt: Date;
 }
 
 const ConsultationSchema = new Schema<IConsultation>({
   name: { type: String, required: true },
-  email: { type: String, required: true },
+  email: { type: String, default: "" },
   phone: { type: String, required: true },
   serviceOfInterest: { type: String, required: true },
   message: { type: String, required: false },
@@ -42,6 +47,9 @@ const ConsultationSchema = new Schema<IConsultation>({
   variantSessions: { type: Number, default: null },
   variantPrice: { type: Number, default: null },
   isCustomPricing: { type: Boolean, default: false },
+  concern: { type: String, default: "" },
+  areaOfConcern: { type: String, default: "" },
+  callbackTime: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now },
 });
 

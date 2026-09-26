@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Droplets, Scan, Scissors, Sparkles, Zap } from "lucide-react";
 import { useGender } from "@/context/GenderContext";
+import { CONCERNS } from "@/lib/concerns";
 
 interface ServiceVariant {
   price: number;
@@ -19,6 +20,7 @@ interface Service {
   gifsWomen?: string[];
   gifsMen?: string[];
   isCustomPricing: boolean;
+  offerLabel?: string;
   variants?: ServiceVariant[];
   order: number;
 }
@@ -46,35 +48,35 @@ const SIGNATURE_META: Record<
     href: "/services/stem-cell-iv-drips",
   },
   face: {
-    label: "Face Treatments",
-    tagline: "Sculpt. Brighten. Rejuvenate. Precision aesthetics for your face.",
+    label: "Face",
+    tagline: "Acne, pigmentation and acne scars — a customised plan for your skin.",
     description:
-      "From Carbon Facial Laser to HIFU, PRP, GFC, and MNRF — a curated suite of evidence-based treatments for flawless, luminous skin.",
+      "Choose your face concern and we design a customised plan around it.",
     icon: Scan,
     badgeColor: "bg-rose-500/10 text-rose-700 border-rose-500/20",
     href: "/services/face",
   },
   skin: {
-    label: "Skin Treatments",
-    tagline: "From within. Science-driven skin transformation.",
+    label: "Body",
+    tagline: "Fat loss, pigmented areas and stretch marks — customised for every body part.",
     description:
-      "Target pigmentation, skin laxity, and body concerns with our advanced skin treatment protocols — including Skin Lightening IV Drips and HIFU Body.",
+      "Choose your body concern and we design a customised plan around it.",
     icon: Zap,
     badgeColor: "bg-amber-500/10 text-amber-700 border-amber-500/20",
     href: "/services/skin",
   },
   hair: {
-    label: "Hair Treatments",
-    tagline: "Restore. Strengthen. Revive your roots.",
+    label: "Hair",
+    tagline: "Hair loss, hair growth, or both — a customised plan for your roots.",
     description:
-      "GFC, MNRF, PRP, and Amino Acid combination protocols designed to reverse hair fall, improve density, and restore scalp health.",
+      "Choose your hair concern and we design a customised plan around it.",
     icon: Scissors,
     badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
     href: "/services/hair",
   },
   "fat-loss": {
     label: "Non-Invasive Fat Loss",
-    tagline: "Sculpt your body. No surgery. No downtime.",
+    tagline: "Inch loss, weight loss and whole-body reversal programmes.",
     description:
       "Advanced non-surgical fat loss protocols combining IV Drip therapies, Cocktail Stem Cell treatments, and targeted injectables for body contouring.",
     icon: Sparkles,
@@ -187,7 +189,8 @@ export default function ServicesPage() {
       meta: SIGNATURE_META[key],
       gifs,
       price: formatPriceFrom(items),
-      sessions: formatSessionsLabel(items),
+      sessions: CONCERNS[key] ? `${CONCERNS[key].length} Concerns` : formatSessionsLabel(items),
+      offerLabel: items.find((s) => s.offerLabel)?.offerLabel,
     };
   }).filter((g) => g.meta);
 
@@ -213,7 +216,7 @@ export default function ServicesPage() {
               Our Signature<br className="hidden md:block" /> Therapies.
             </h1>
             <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed">
-              Five pillars of transformative care — each rooted in regenerative science, delivered with the highest precision.
+              Choose your concern — face, hair, body or fat loss — and we design a customised plan around it.
             </p>
           </motion.div>
         </div>
@@ -252,6 +255,14 @@ export default function ServicesPage() {
                         <p className="text-white/70 text-sm md:text-base max-w-2xl leading-relaxed mb-6">
                           {hero.meta.tagline}
                         </p>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="text-white text-xl md:text-2xl font-semibold">{hero.price}</span>
+                          {hero.offerLabel && (
+                            <span className="bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
+                              {hero.offerLabel}
+                            </span>
+                          )}
+                        </div>
                         <div className="flex items-center justify-end mt-4">
                           <div className="flex items-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full group-hover:bg-primary group-hover:text-white transition-all duration-300">
                             Explore <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

@@ -24,6 +24,7 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
               slug
               description
               tagline
+              offerLabel
               category
               signatureCategory
               suitableFor

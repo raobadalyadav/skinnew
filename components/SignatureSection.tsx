@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SIGNATURE_CATEGORIES = [
   { id: "stem-cell-iv-drips", name: "VEGAN STEM CELL (IV DRIP)", href: "/services/stem-cell-iv-drips", imageKey: "stem-cell-iv-drips" },
   { id: "face", name: "FACE", href: "/services/face", imageKey: "face" },
-  { id: "skin", name: "SKIN", href: "/services/skin", imageKey: "skin" },
+  { id: "skin", name: "BODY", href: "/services/skin", imageKey: "skin" },
   { id: "hair", name: "Hair", href: "/services/hair", imageKey: "hair" },
   { id: "fat-loss", name: "NON INVASIVE FAT LOSS", href: "/services/fat-loss", imageKey: "fat-loss" },
 ];

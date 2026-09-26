@@ -22,10 +22,13 @@ export async function POST(req: Request) {
       variantSessions,
       variantPrice,
       isCustomPricing,
+      concern,
+      areaOfConcern,
+      callbackTime,
     } = body;
 
     // Basic validation
-    if (!name || !email || !phone || !serviceOfInterest) {
+    if (!name || !phone || !serviceOfInterest || (concern && !message)) {
       return NextResponse.json(
         { success: false, message: "Please fill in all required fields." },
         { status: 400 }
@@ -35,7 +38,7 @@ export async function POST(req: Request) {
     // Save to Database
     await Consultation.create({
       name,
-      email,
+      email: email || "",
       phone,
       serviceOfInterest,
       message: message || "",
@@ -48,6 +51,9 @@ export async function POST(req: Request) {
       variantSessions: variantSessions ? Number(variantSessions) : null,
       variantPrice: variantPrice ? Number(variantPrice) : null,
       isCustomPricing: !!isCustomPricing,
+      concern: concern || "",
+      areaOfConcern: areaOfConcern || "",
+      callbackTime: callbackTime || "",
     });
 
     return NextResponse.json(

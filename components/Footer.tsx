@@ -163,7 +163,7 @@ export default function Footer() {
                 {[
                   { name: "Stem Cell IV Drips", href: "/services/stem-cell-iv-drips" },
                   { name: "Face Treatments", href: "/services/face" },
-                  { name: "Skin Treatments", href: "/services/skin" },
+                  { name: "Body Treatments", href: "/services/skin" },
                   { name: "Hair Treatments", href: "/services/hair" },
                   { name: "Non-Invasive Fat Loss", href: "/services/fat-loss" },
                 ].map((item) => (

@@ -60,6 +60,9 @@ export default function ConsultationsAdminPage() {
                   variantSessions
                   variantPrice
                   isCustomPricing
+                  concern
+                  areaOfConcern
+                  callbackTime
                 }
                 meta {
                   totalPages
@@ -204,7 +207,8 @@ export default function ConsultationsAdminPage() {
                     <TableCell>
                       <div className="flex flex-col gap-1 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1.5"><Phone size={12} /> {c.phone}</div>
-                        <div className="flex items-center gap-1.5"><Mail size={12} /> {c.email}</div>
+                        {c.email && <div className="flex items-center gap-1.5"><Mail size={12} /> {c.email}</div>}
+                        {c.callbackTime && <div className="flex items-center gap-1.5"><Clock size={12} /> {c.callbackTime}</div>}
                       </div>
                     </TableCell>
                     <TableCell className="text-sm">
@@ -240,6 +244,18 @@ export default function ConsultationsAdminPage() {
                               ) : null}
                             </div>
                           )}
+                        </div>
+                      ) : c.concern ? (
+                        <div className="flex flex-col gap-1 max-w-[220px]">
+                          <span className="font-medium text-foreground">{c.concern}</span>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">Concern Lead</span>
+                            {c.areaOfConcern && (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-muted text-muted-foreground px-2 py-0.5 rounded-full">
+                                <Tag size={9} /> {c.areaOfConcern}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       ) : (
                         <span className="font-medium">{c.serviceOfInterest}</span>

@@ -37,6 +37,7 @@ export interface IService extends Document {
   slug: string;
   description: string;           // Overview
   tagline?: string;              // Short tagline for cards
+  offerLabel?: string;           // e.g. "Special Offer — Limited Period"
   category: ServiceCategory;
   signatureCategory?: "stem-cell-iv-drips" | "face" | "skin" | "hair" | "fat-loss";
   suitableFor: ServiceSuitableFor;
@@ -95,6 +96,7 @@ const ServiceSchema = new Schema<IService>(
     },
     description: { type: String, default: "" },
     tagline: { type: String, default: "" },
+    offerLabel: { type: String, default: "" },
     category: {
       type: String,
       enum: ["face", "skin", "hair", "body", "iv-therapy"],

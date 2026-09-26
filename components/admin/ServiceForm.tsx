@@ -32,6 +32,7 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
     slug: initialData?.slug || "",
     description: initialData?.description || "",
     tagline: initialData?.tagline || "",
+    offerLabel: initialData?.offerLabel || "",
     category: initialData?.category || "face",
     signatureCategory: initialData?.signatureCategory || "",
     suitableFor: initialData?.suitableFor || "Male & Female",
@@ -163,6 +164,7 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
       slug: ${gqlStr(formData.slug)}
       description: ${gqlStr(formData.description)}
       tagline: ${gqlStr(formData.tagline)}
+      offerLabel: ${gqlStr(formData.offerLabel)}
       category: ${gqlStr(formData.category)}
       signatureCategory: ${formData.signatureCategory ? gqlStr(formData.signatureCategory) : "null"}
       suitableFor: ${gqlStr(formData.suitableFor)}
@@ -263,6 +265,11 @@ export default function ServiceForm({ initialData }: ServiceFormProps) {
             <div className="space-y-1.5">
               <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Tagline</Label>
               <Input type="text" name="tagline" value={formData.tagline} onChange={handleChange} placeholder="Short punchy line for cards" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Offer Label</Label>
+              <Input type="text" name="offerLabel" value={formData.offerLabel} onChange={handleChange} placeholder="e.g. Special Offer — Limited Period" />
             </div>
 
             <div className="space-y-1.5">

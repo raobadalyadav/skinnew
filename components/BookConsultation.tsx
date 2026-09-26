@@ -4,6 +4,9 @@ import React, { useState, useEffect, Suspense } from "react";
 import { motion } from "framer-motion";
 import { Loader2, ArrowUpRight, Sparkles, CheckCircle2, Stethoscope } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { findConcern } from "@/lib/concerns";
+
+const CALLBACK_TIMES = ["Morning (9am – 12pm)", "Afternoon (12pm – 4pm)", "Evening (4pm – 8pm)"];
 
 const FALLBACK_SERVICES = [
   "Vegan Stem Cell IV Drip",
@@ -38,8 +41,16 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
 
   const hasLockedService = !!(serviceId && serviceName);
 
+  // Concern-led lead flow: /contact?concern=<id>&area=<area>
+  const concern = defaultService ? undefined : findConcern(searchParams.get("concern"));
+  const initialArea = searchParams.get("area") || "";
+  const [areaOfConcern, setAreaOfConcern] = useState(
+    concern?.areas?.includes(initialArea) ? initialArea : concern?.areas?.[0] || ""
+  );
+  const [callbackTime, setCallbackTime] = useState("");
+
   const [serviceOptions, setServiceOptions] = useState<ServiceOption[]>([]);
-  const [loadingServices, setLoadingServices] = useState(!hasLockedService);
+  const [loadingServices, setLoadingServices] = useState(!hasLockedService && !concern);
   const [selectedServiceId, setSelectedServiceId] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -54,7 +65,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
 
   // When there's no locked service context, fetch the live catalog for the dropdown
   useEffect(() => {
-    if (hasLockedService) return;
+    if (hasLockedService || concern) return;
     let cancelled = false;
     async function fetchServices() {
       try {
@@ -71,7 +82,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     }
     fetchServices();
     return () => { cancelled = true; };
-  }, [hasLockedService]);
+  }, [hasLockedService, concern]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -82,11 +93,16 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     setError("");
 
     const chosenService = serviceOptions.find((s) => s._id === selectedServiceId);
-    const effectiveServiceOfInterest = hasLockedService
+    const effectiveServiceOfInterest = concern
+      ? `${concern.title}${areaOfConcern ? ` — ${areaOfConcern}` : ""}`
+      : hasLockedService
       ? `${serviceName}${variantName ? ` — ${variantName}` : ""}`
       : chosenService?.name || selectedServiceId || "Other / Not Sure";
 
-    if (!formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedServiceId)) {
+    const missing = concern
+      ? !formData.name || !formData.phone || !formData.message.trim()
+      : !formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedServiceId);
+    if (missing) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -97,7 +113,10 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
       const payload = {
         ...formData,
         serviceOfInterest: effectiveServiceOfInterest,
-        ...(hasLockedService
+        callbackTime,
+        ...(concern
+          ? { concern: concern.title, areaOfConcern }
+          : hasLockedService
           ? {
               serviceId,
               serviceName,
@@ -131,6 +150,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", message: "" });
         setSelectedServiceId("");
+        setCallbackTime("");
       } else {
         setError(data.message || "Something went wrong.");
       }
@@ -270,7 +290,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Phone Number *</label>
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Phone / WhatsApp *</label>
                   <input
                     type="tel" name="phone" required
                     value={formData.phone} onChange={handleChange}
@@ -281,16 +301,41 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address *</label>
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address {concern ? "(Optional)" : "*"}</label>
                 <input
-                  type="email" name="email" required
+                  type="email" name="email" required={!concern}
                   value={formData.email} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
                   placeholder="jane@example.com"
                 />
               </div>
 
-              {hasLockedService ? (
+              {concern ? (
+                <div className="flex flex-col gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Selected Concern</label>
+                    <div className="flex items-center gap-4 bg-primary/5 border border-primary/20 px-5 py-4 rounded-xl">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary/10 text-primary shrink-0">
+                        <Stethoscope size={16} />
+                      </div>
+                      <p className="font-serif text-base font-medium text-foreground leading-snug">{concern.title}</p>
+                    </div>
+                  </div>
+                  {concern.areas && (
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="areaOfConcern" className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Area of Concern *</label>
+                      <select
+                        id="areaOfConcern" required
+                        value={areaOfConcern}
+                        onChange={(e) => setAreaOfConcern(e.target.value)}
+                        className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
+                      >
+                        {concern.areas.map((a) => <option key={a} value={a}>{a}</option>)}
+                      </select>
+                    </div>
+                  )}
+                </div>
+              ) : hasLockedService ? (
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Booking Summary</label>
                   <div className="flex items-start gap-4 bg-primary/5 border border-primary/20 px-5 py-4 rounded-xl">
@@ -340,13 +385,28 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
               )}
 
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Additional Notes (Optional)</label>
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">
+                  {concern ? "Tell us your concern in detail *" : "Additional Notes (Optional)"}
+                </label>
                 <textarea
-                  name="message" rows={4}
+                  name="message" rows={4} required={!!concern}
                   value={formData.message} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none resize-none"
-                  placeholder="Tell us a bit about your goals..."
+                  placeholder={concern ? "How long, how severe, anything you have tried before..." : "Tell us a bit about your goals..."}
                 />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="callbackTime" className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Preferred Callback Time (Optional)</label>
+                <select
+                  id="callbackTime"
+                  value={callbackTime}
+                  onChange={(e) => setCallbackTime(e.target.value)}
+                  className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
+                >
+                  <option value="">Any time</option>
+                  {CALLBACK_TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
               </div>
 
               {error && (

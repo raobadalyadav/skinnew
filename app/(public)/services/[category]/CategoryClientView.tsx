@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Users, Sparkles } from "lucide-react";
 import { useGender } from "@/context/GenderContext";
+import { CONCERNS, type ConcernCard } from "@/lib/concerns";
 
 // ─── Category metadata ────────────────────────────────────────────────────────
 const CATEGORY_META: Record<string, {
@@ -17,20 +18,20 @@ const CATEGORY_META: Record<string, {
     description: "Plant-based regenerative IV therapies for cellular renewal, anti-ageing, and whole-body wellness.",
   },
   "face": {
-    label: "Face Treatments",
-    description: "Science-backed aesthetic treatments targeting pigmentation, ageing, acne, and skin texture.",
+    label: "Face",
+    description: "Choose your concern — we build a customised plan around your skin.",
   },
   "skin": {
-    label: "Skin Treatments",
-    description: "Advanced protocols for skin brightening, body contouring, and skin tightening.",
+    label: "Body",
+    description: "Fat loss, pigmented areas and stretch marks — a customised plan for every body concern.",
   },
   "hair": {
-    label: "Hair Treatments",
-    description: "Regenerative hair therapies to combat hair fall, improve density, and restore scalp health.",
+    label: "Hair",
+    description: "Hair loss, hair growth, or both — tell us your concern and we will design your plan.",
   },
   "fat-loss": {
     label: "Non-Invasive Fat Loss",
-    description: "Non-surgical body sculpting and fat loss protocols using IV therapies, injectables, and stem cells.",
+    description: "Non-surgical programmes for inch loss, weight loss and whole-body reversal.",
   },
 };
 
@@ -168,7 +169,71 @@ interface Service {
   gifsMen: string[];
   isSignature: boolean;
   isCustomPricing: boolean;
+  offerLabel?: string;
   variants: ServiceVariant[];
+}
+
+// ─── Concern Card ───────────────────────────────────────────────────────────────
+function ConcernCardView({ card, category, price, gifs }: { card: ConcernCard; category: string; price?: number; gifs: string[] }) {
+  const [area, setArea] = useState(card.areas?.[0] || "");
+  const href = card.serviceSlug
+    ? `/services/${category}/${card.serviceSlug}`
+    : `/contact?${new URLSearchParams({ concern: card.id, ...(area ? { area } : {}) })}#contact`;
+  const priceLabel = card.priceText || (price ? `Treatment starts from ₹${price.toLocaleString("en-IN")}` : "");
+
+  return (
+    <div className="flex flex-col bg-card border border-border rounded-3xl overflow-hidden h-full hover:border-primary/50 hover:shadow-xl transition-all duration-500">
+      <div className="relative h-52 md:h-60 overflow-hidden bg-muted shrink-0" role="img" aria-label={card.title}>
+        <GifCycler gifs={gifs} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+        {card.bestSeller && (
+          <span className="absolute top-3 left-3 z-10 bg-red-600 text-white text-[9px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
+            Best Seller
+          </span>
+        )}
+      </div>
+      <div className="flex flex-col flex-grow p-6 md:p-8">
+      <h3 className="font-serif text-2xl text-foreground leading-snug mb-2">{card.title}</h3>
+      {card.treatment && (
+        <p className="text-primary text-[10px] font-bold uppercase tracking-[0.2em] mb-3">{card.treatment}</p>
+      )}
+      <p className="text-muted-foreground text-sm leading-relaxed mb-5">{card.blurb}</p>
+
+      {card.areas && (
+        <div className="mb-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-2">Area of Concern</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Area of Concern">
+            {card.areas.map((a) => (
+              <button
+                key={a}
+                type="button"
+                aria-pressed={area === a}
+                onClick={() => setArea(a)}
+                className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                  area === a ? "bg-foreground text-background border-foreground" : "border-border text-muted-foreground hover:border-foreground"
+                }`}
+              >
+                {a}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-auto pt-4 border-t border-border/50 flex flex-col gap-4">
+        {priceLabel && <p className="text-sm font-semibold text-foreground">{priceLabel}</p>}
+        <Link
+          href={href}
+          className="group flex items-center justify-center bg-black dark:bg-white px-6 py-3.5 rounded-full hover:scale-[1.02] transition-transform"
+        >
+          <span className="flex items-center gap-2 text-white dark:text-black text-[11px] font-bold uppercase tracking-[0.2em]">
+            {card.serviceSlug ? "View Treatment" : "Customised Plan"} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+          </span>
+        </Link>
+      </div>
+      </div>
+    </div>
+  );
 }
 
 // ─── GIF Cycler ─────────────────────────────────────────────────────────────────
@@ -207,13 +272,14 @@ function GifCycler({ gifs }: { gifs: string[] }) {
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
-export default function CategoryClientView({ category, initialTreatments }: { category: string; initialTreatments: Service[] }) {
+export default function CategoryClientView({ category, initialTreatments, concernPrices = {}, concernGifs = {} }: { category: string; initialTreatments: Service[]; concernPrices?: Record<string, number>; concernGifs?: Record<string, { women: string[]; men: string[] }> }) {
   const { gender } = useGender();
   const treatments = initialTreatments;
 
 
 
   const meta = CATEGORY_META[category];
+  const concerns = CONCERNS[category];
 
   if (!meta) {
     return (
@@ -250,7 +316,7 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <p className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-3">
-              Signature Therapy
+              {concerns ? "Select Your Concern" : "Signature Therapy"}
             </p>
             <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-foreground leading-[1.1] tracking-tight mb-4">
               {meta.label}
@@ -266,7 +332,26 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
       <section className="relative z-10 pb-32 min-h-[40vh]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           
-          {treatments.length === 0 ? (
+          {concerns ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {concerns.map((c, idx) => (
+                <motion.div
+                  key={c.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: idx * 0.08 }}
+                >
+                  <ConcernCardView
+                    card={c}
+                    category={category}
+                    price={concernPrices[c.id]}
+                    gifs={gender === "him" && concernGifs[c.id]?.men.length ? concernGifs[c.id].men : concernGifs[c.id]?.women || []}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          ) : treatments.length === 0 ? (
             <div className="text-center py-20 text-muted-foreground">
               <Sparkles size={48} className="mx-auto mb-4 opacity-30" />
               <p>No treatments available in this category yet.</p>
@@ -275,7 +360,7 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {treatments.map((t, idx) => {
                 const isCustom = t.isCustomPricing;
-                // Format price: e.g. "From ₹17,00,000"
+                // Format price: e.g. "From ₹12,00,000"
                 const firstVariantPrice = t.variants?.[0]?.price;
                 const priceString = isCustom ? "Custom Pricing" : (firstVariantPrice ? `From ₹${firstVariantPrice.toLocaleString('en-IN')}` : "Consult");
                 
@@ -314,6 +399,11 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
                         <GifCycler gifs={gifsToUse} />
                         {/* overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+                        {t.offerLabel && (
+                          <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full z-10">
+                            {t.offerLabel}
+                          </div>
+                        )}
                         {isCustom && (
                           <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full z-10">
                             Custom Pricing
@@ -344,6 +434,7 @@ export default function CategoryClientView({ category, initialTreatments }: { ca
                             <Sparkles size={12} className="text-primary shrink-0" />
                             <span>{sessionsStr}</span>
                           </div>
+                          <div className="col-span-2 text-sm font-semibold text-foreground">{priceString}</div>
                         </div>
 
                         {/* CTA */}

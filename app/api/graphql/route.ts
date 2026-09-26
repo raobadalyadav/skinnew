@@ -125,6 +125,7 @@ const typeDefs = `
     slug: String!
     description: String!
     tagline: String
+    offerLabel: String
     category: String!
     signatureCategory: String
     suitableFor: String!
@@ -195,6 +196,7 @@ const typeDefs = `
     slug: String!
     description: String!
     tagline: String
+    offerLabel: String
     category: String!
     signatureCategory: String
     suitableFor: String!
@@ -233,7 +235,7 @@ const typeDefs = `
   type Consultation {
     id: ID!
     name: String!
-    email: String!
+    email: String
     phone: String!
     serviceOfInterest: String!
     message: String
@@ -247,12 +249,15 @@ const typeDefs = `
     variantSessions: Int
     variantPrice: Float
     isCustomPricing: Boolean
+    concern: String
+    areaOfConcern: String
+    callbackTime: String
     createdAt: String
   }
 
   input ConsultationInput {
     name: String!
-    email: String!
+    email: String
     phone: String!
     serviceOfInterest: String!
     message: String
@@ -265,6 +270,9 @@ const typeDefs = `
     variantSessions: Int
     variantPrice: Float
     isCustomPricing: Boolean
+    concern: String
+    areaOfConcern: String
+    callbackTime: String
   }
 
   # ─── Newsletter ──────────────────────────────────────────────────────────────

@@ -51,6 +51,7 @@ interface Service {
   gifsMen: string[];
   isSignature: boolean;
   isCustomPricing: boolean;
+  offerLabel?: string;
   variants: ServiceVariant[];
   benefits: ServiceBenefitCategory[];
   bestFor: string[];
@@ -219,6 +220,11 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
                     <Sparkles size={10} className="fill-current" /> Signature
                   </span>
                 )}
+                {service.offerLabel && (
+                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-primary text-primary">
+                    {service.offerLabel}
+                  </span>
+                )}
               </div>
 
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-4 tracking-tight">
@@ -307,7 +313,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
                 className="group mt-6 inline-flex items-center justify-center gap-2 px-8 py-4 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.02] shadow-xl w-fit"
               >
                 <span className="flex items-center gap-2 text-white dark:text-black font-bold text-[11px] uppercase tracking-[0.2em]">
-                  Book {activeVariant ? activeVariant.name : "This Treatment"} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  {categoryPath === "stem-cell-iv-drips" ? "Customised Plan" : `Book ${activeVariant ? activeVariant.name : "This Treatment"}`} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
             </motion.div>

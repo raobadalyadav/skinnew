@@ -8,22 +8,21 @@ import { findConcern } from "@/lib/concerns";
 
 const CALLBACK_TIMES = ["Morning (9am – 12pm)", "Afternoon (12pm – 4pm)", "Evening (4pm – 8pm)"];
 
-const FALLBACK_SERVICES = [
-  "Vegan Stem Cell IV Drip",
-  "Skin Lightening IV Drip",
-  "GFC Hair Treatment",
-  "Carbon Facial Laser Therapy",
-  "HIFU Face & Neck",
-  "Other / Not Sure",
+const CONCERN_OPTIONS = [
+  "Acne - All Types",
+  "Pigmentation",
+  "Acne Scars",
+  "HIFU - Non Invasive Fat loss Program",
+  "Treatment for Pigmented Areas",
+  "Stretch Marks Healing Program",
+  "Hair Loss",
+  "Hair Growth",
+  "Hair Loss + Hair Growth",
+  "Fat loss (Inch loss) Program",
+  "Weight loss Program",
+  "Reversal of All Symptoms Program",
+  "Reversal of Symptoms + Fat loss",
 ];
-
-interface ServiceOption {
-  _id: string;
-  name: string;
-  slug: string;
-  signatureCategory?: string;
-  category: string;
-}
 
 function BookConsultationInner({ defaultService }: { defaultService?: string }) {
   const searchParams = useSearchParams();
@@ -49,9 +48,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   );
   const [callbackTime, setCallbackTime] = useState("");
 
-  const [serviceOptions, setServiceOptions] = useState<ServiceOption[]>([]);
-  const [loadingServices, setLoadingServices] = useState(!hasLockedService && !concern);
-  const [selectedServiceId, setSelectedServiceId] = useState("");
+  const [selectedConcern, setSelectedConcern] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -63,26 +60,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   });
   const [error, setError] = useState("");
 
-  // When there's no locked service context, fetch the live catalog for the dropdown
-  useEffect(() => {
-    if (hasLockedService || concern) return;
-    let cancelled = false;
-    async function fetchServices() {
-      try {
-        const res = await fetch("/api/services?limit=100");
-        const data = await res.json();
-        if (!cancelled && Array.isArray(data.data)) {
-          setServiceOptions(data.data);
-        }
-      } catch {
-        // Fall back silently to the plain-text "Other" option below
-      } finally {
-        if (!cancelled) setLoadingServices(false);
-      }
-    }
-    fetchServices();
-    return () => { cancelled = true; };
-  }, [hasLockedService, concern]);
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -92,16 +70,15 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
     e.preventDefault();
     setError("");
 
-    const chosenService = serviceOptions.find((s) => s._id === selectedServiceId);
     const effectiveServiceOfInterest = concern
       ? `${concern.title}${areaOfConcern ? ` — ${areaOfConcern}` : ""}`
       : hasLockedService
       ? `${serviceName}${variantName ? ` — ${variantName}` : ""}`
-      : chosenService?.name || selectedServiceId || "Other / Not Sure";
+      : selectedConcern || "Other / Not Sure";
 
     const missing = concern
       ? !formData.name || !formData.phone || !formData.message.trim()
-      : !formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedServiceId);
+      : !formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedConcern);
     if (missing) {
       setError("Please fill in all required fields.");
       return;
@@ -128,13 +105,6 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
               variantPrice,
               isCustomPricing,
             }
-          : chosenService
-          ? {
-              serviceId: chosenService._id,
-              serviceName: chosenService.name,
-              serviceSlug: chosenService.slug,
-              serviceCategory: chosenService.signatureCategory || chosenService.category,
-            }
           : {}),
       };
 
@@ -149,7 +119,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
       if (data.success) {
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", message: "" });
-        setSelectedServiceId("");
+        setSelectedConcern("");
         setCallbackTime("");
       } else {
         setError(data.message || "Something went wrong.");
@@ -361,25 +331,14 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                   <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
                   <select
                     required
-                    value={selectedServiceId}
-                    onChange={(e) => setSelectedServiceId(e.target.value)}
-                    disabled={loadingServices}
-                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none disabled:opacity-60"
+                    value={selectedConcern}
+                    onChange={(e) => setSelectedConcern(e.target.value)}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
                   >
-                    <option value="" disabled>
-                      {loadingServices ? "Loading treatments..." : "Select a treatment..."}
-                    </option>
-                    {serviceOptions.length > 0
-                      ? serviceOptions
-                          .slice()
-                          .sort((a, b) => a.name.localeCompare(b.name))
-                          .map((s) => (
-                            <option key={s._id} value={s._id}>{s.name}</option>
-                          ))
-                      : !loadingServices && FALLBACK_SERVICES.map((s) => (
-                          <option key={s} value={s}>{s}</option>
-                        ))}
-                    <option value="other">Other / Not Sure</option>
+                    <option value="" disabled>Select a concern...</option>
+                    {CONCERN_OPTIONS.map((concern) => (
+                      <option key={concern} value={concern}>{concern}</option>
+                    ))}
                   </select>
                 </div>
               )}

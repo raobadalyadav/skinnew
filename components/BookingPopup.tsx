@@ -9,20 +9,27 @@ const FIRST_SHOW_DELAY_MS = 6 * 1000;   // first popup, shortly after the site l
 const REPEAT_INTERVAL_MS = 2 * 60 * 1000; // then every 2 minutes
 const STORAGE_KEY = "sbs_booking_popup_done";
 
-interface ServiceOption {
-  _id: string;
-  name: string;
-  slug: string;
-  signatureCategory?: string;
-  category: string;
-}
+const CONCERN_OPTIONS = [
+  "Acne - All Types",
+  "Pigmentation",
+  "Acne Scars",
+  "HIFU - Non Invasive Fat loss Program",
+  "Treatment for Pigmented Areas",
+  "Stretch Marks Healing Program",
+  "Hair Loss",
+  "Hair Growth",
+  "Hair Loss + Hair Growth",
+  "Fat loss (Inch loss) Program",
+  "Weight loss Program",
+  "Reversal of All Symptoms Program",
+  "Reversal of Symptoms + Fat loss",
+];
 
 export default function BookingPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [stopShowing, setStopShowing] = useState(false);
-  const [serviceOptions, setServiceOptions] = useState<ServiceOption[]>([]);
-  const [selectedServiceId, setSelectedServiceId] = useState("");
+  const [selectedConcern, setSelectedConcern] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -46,13 +53,7 @@ export default function BookingPopup() {
     };
   }, [shouldSkip, stopShowing]);
 
-  useEffect(() => {
-    if (shouldSkip) return;
-    fetch("/api/services?limit=100")
-      .then((res) => res.json())
-      .then((data) => setServiceOptions(Array.isArray(data.data) ? data.data : []))
-      .catch(() => {});
-  }, [shouldSkip]);
+
 
   // Close on Escape key press
   useEffect(() => {
@@ -75,8 +76,7 @@ export default function BookingPopup() {
     e.preventDefault();
     setError("");
 
-    const chosenService = serviceOptions.find((s) => s._id === selectedServiceId);
-    if (!formData.name || !formData.email || !formData.phone || !selectedServiceId) {
+    if (!formData.name || !formData.email || !formData.phone || !selectedConcern) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -88,15 +88,7 @@ export default function BookingPopup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          serviceOfInterest: chosenService?.name || "Other / Not Sure",
-          ...(chosenService
-            ? {
-                serviceId: chosenService._id,
-                serviceName: chosenService.name,
-                serviceSlug: chosenService.slug,
-                serviceCategory: chosenService.signatureCategory || chosenService.category,
-              }
-            : {}),
+          serviceOfInterest: selectedConcern,
         }),
       });
       const data = await res.json();
@@ -205,17 +197,14 @@ export default function BookingPopup() {
                   </div>
                   <select
                     required
-                    value={selectedServiceId}
-                    onChange={(e) => setSelectedServiceId(e.target.value)}
+                    value={selectedConcern}
+                    onChange={(e) => setSelectedConcern(e.target.value)}
                     className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-4 py-3 rounded-xl text-sm transition-all outline-none appearance-none"
                   >
-                    <option value="" disabled>Treatment of Interest...</option>
-                    {serviceOptions
-                      .slice()
-                      .sort((a, b) => a.name.localeCompare(b.name))
-                      .map((s) => (
-                        <option key={s._id} value={s._id}>{s.name}</option>
-                      ))}
+                    <option value="" disabled>Concern of Interest...</option>
+                    {CONCERN_OPTIONS.map((concern) => (
+                      <option key={concern} value={concern}>{concern}</option>
+                    ))}
                   </select>
 
                   {error && <p className="text-red-500 text-xs font-medium">{error}</p>}

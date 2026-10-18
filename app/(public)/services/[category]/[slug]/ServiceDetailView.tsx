@@ -148,7 +148,7 @@ function GifBanner({ gifs }: { gifs: string[] }) {
 }
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
-export default function ServiceDetailView({ initialData, categoryPath }: { initialData: Service; categoryPath: string }) {
+export default function ServiceDetailView({ initialData, categoryPath, hideLegacySeo = false }: { initialData: Service; categoryPath: string; hideLegacySeo?: boolean }) {
   const { gender } = useGender();
   const service = initialData;
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -611,8 +611,8 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
         </div>
       </section>
 
-      {/* SEO Content Block (Hidden from UI, visible to crawlers) */}
-      <section className="sr-only">
+      {/* SEO Content Block (Hidden from UI, visible to crawlers); superseded by lib/seo brief where one exists */}
+      {!hideLegacySeo && <section className="sr-only">
         {service.seoIntro && (
           <div>
             <h2>Introduction to {service.name}</h2>
@@ -653,7 +653,7 @@ export default function ServiceDetailView({ initialData, categoryPath }: { initi
             <p>{service.seoWhyBookWithUs}</p>
           </div>
         )}
-      </section>
+      </section>}
     </main>
   );
 }

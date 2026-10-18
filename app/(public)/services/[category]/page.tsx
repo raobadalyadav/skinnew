@@ -1,6 +1,7 @@
 import dbConnect from "@/lib/db";
 import Service from "@/models/Service";
 import { CONCERNS } from "@/lib/concerns";
+import { SeoContent } from "@/lib/seo";
 import CategoryClientView from "./CategoryClientView";
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
@@ -33,7 +34,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       if (candidates.length) prices[c.id] = Math.min(...candidates);
     }
 
-    return <CategoryClientView category={category} initialTreatments={[]} concernPrices={prices} concernGifs={gifs} />;
+    return (
+      <>
+        <CategoryClientView category={category} initialTreatments={[]} concernPrices={prices} concernGifs={gifs} />
+        <SeoContent path={`/services/${category}`} />
+      </>
+    );
   }
 
   const treatments = await Service.find({ signatureCategory: category, isActive: true })
@@ -42,5 +48,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   // Deeply serialize Mongoose ObjectIds for Next.js client component boundary
   const serializedTreatments = JSON.parse(JSON.stringify(treatments));
 
-  return <CategoryClientView category={category} initialTreatments={serializedTreatments} />;
+  return (
+    <>
+      <CategoryClientView category={category} initialTreatments={serializedTreatments} />
+      <SeoContent path={`/services/${category}`} />
+    </>
+  );
 }

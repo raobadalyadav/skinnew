@@ -3,6 +3,7 @@ import dbConnect from "@/lib/db";
 import Service from "@/models/Service";
 import ServiceDetailView from "./ServiceDetailView";
 import { notFound } from "next/navigation";
+import { getSeoPage, SeoContent, seoMetadata } from "@/lib/seo";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string; slug: string }> }
@@ -26,9 +27,9 @@ export async function generateMetadata(
   // Thin/duplicate variant pages (e.g. GFC+MNRF, GFC+Amino Acids) lack unique
   // SEO content like seoIntro/seoWhatIsIt. Mark them noindex to avoid
   // diluting topical authority across near-identical pages.
-  const isThinPage = !service.seoIntro || !service.seoWhatIsIt;
+  const isThinPage = (!service.seoIntro || !service.seoWhatIsIt) && !getSeoPage(canonical);
 
-  return {
+  return seoMetadata(canonical, {
     title,
     description,
     keywords: keywords.length ? keywords : undefined,
@@ -40,7 +41,7 @@ export async function generateMetadata(
       url: canonical,
       images: image ? [{ url: image }] : undefined,
     },
-  };
+  });
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
@@ -55,5 +56,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   // Deep serialize Mongoose ObjectIDs for Next.js client component boundary
   service = JSON.parse(JSON.stringify(service));
   
-  return <ServiceDetailView initialData={service} categoryPath={category} />;
+  const canonical = `/services/${service.signatureCategory || service.category}/${service.slug}`;
+  const hasBrief = !!getSeoPage(canonical);
+
+  return (
+    <>
+      <ServiceDetailView initialData={service} categoryPath={category} hideLegacySeo={hasBrief} />
+      <SeoContent path={canonical} />
+    </>
+  );
 }

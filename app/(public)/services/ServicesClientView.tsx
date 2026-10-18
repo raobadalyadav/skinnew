@@ -161,7 +161,7 @@ function formatSessionsLabel(items: Service[]): string {
 }
 
 // ─── Main Page ──────────────────────────────────────────────────────────────────
-export default function ServicesPage() {
+export default function ServicesClientView() {
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const { gender } = useGender();

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 
 const CATEGORY_META: Record<string, {
   label: string;
@@ -40,7 +41,7 @@ export async function generateMetadata(
 
   if (!meta) return {};
 
-  return {
+  return seoMetadata(`/services/${category}`, {
     title: meta.seoTitle || `${meta.label} | Skins By Srishti`,
     description: meta.seoDescription || meta.description,
     alternates: {
@@ -51,7 +52,7 @@ export async function generateMetadata(
       description: meta.seoDescription || meta.description,
       url: `/services/${category}`,
     }
-  };
+  });
 }
 
 export default function CategoryLayout({ children }: { children: React.ReactNode }) {

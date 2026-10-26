@@ -1,0 +1,32 @@
+/* Ported from design magazines.html — scoped to .pg-magazines */
+.v2 .pg-magazines{margin:0;background:#F2EEE8;font-family:var(--v2-garamond),Georgia,serif;color:#14110F}
+.v2 .pg-magazines *{box-sizing:border-box}
+.v2 .pg-magazines a{color:inherit;text-decoration:none}
+.v2 .pg-magazines a:hover{color:#4A3F37}
+.v2 .pg-magazines .dsp{font-family:var(--v2-bodoni),'Didot',serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1.02;letter-spacing:-0.01em;color:#14110F}
+.v2 .pg-magazines .eb{font:500 11px/1.2 var(--v2-jost),sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4A3F37;margin:0}
+.v2 .pg-magazines .bd{font-family:var(--v2-garamond),Georgia,serif;font-size:18px;line-height:1.55;color:#3A322C;margin:0}
+.v2 .pg-magazines .btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 28px;border-radius:999px;font:500 11px/1 var(--v2-jost),sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;background:transparent}
+.v2 .pg-magazines .btn.dk{background:#14110F;color:#F4F0EA;border:1px solid #14110F}
+.v2 .pg-magazines .btn.dk:hover{background:#2E2621;color:#F4F0EA}
+.v2 .pg-magazines .btn.ol{border:1px solid #14110F;color:#14110F}
+.v2 .pg-magazines .btn.ol:hover{background:#14110F;color:#F4F0EA}
+.v2 .pg-magazines .circ{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid #14110F;display:inline-flex;align-items:center;justify-content:center;color:#14110F;background:transparent;cursor:pointer}
+.v2 .pg-magazines .circ:hover{background:#14110F;color:#F4F0EA}
+.v2 .pg-magazines .lbl{font:500 10px/1.5 var(--v2-jost),sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#14110F;margin:0}
+.v2 .pg-magazines .chip{min-height:44px;padding:0 22px;border-radius:999px;font:500 10.5px/1 var(--v2-jost),sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:#14110F;background:transparent;border:1px solid #CFC4B6}
+.v2 .pg-magazines .chip:hover{border-color:#14110F}
+.v2 .pg-magazines .ph{position:relative;overflow:hidden;background:#8A5A3E}
+.v2 .pg-magazines .t1{background:radial-gradient(110% 80% at 72% 18%,#E0B08A 0%,#A8714F 45%,#5A3523 100%)}
+.v2 .pg-magazines .t2{background:radial-gradient(100% 80% at 30% 20%,#EFE4D6 0%,#CDBBA6 60%,#A99580 100%)}
+.v2 .pg-magazines .t3{background:radial-gradient(90% 80% at 40% 40%,#4A392E 0%,#1E1612 60%,#0E0A08 100%)}
+.v2 .pg-magazines .t4{background:radial-gradient(120% 90% at 60% 25%,#F0D4B2 0%,#C9A47F 55%,#8E6B4E 100%)}
+.v2 .pg-magazines .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.v2 .pg-magazines .cover{position:relative;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 40px -24px rgba(20,17,15,.55)}
+.v2 .pg-magazines .cover .mast{position:absolute;left:0;right:0;top:0;padding:18px 18px 40px;background:linear-gradient(rgba(20,17,15,.55),rgba(20,17,15,0));color:#F4F0EA;font:500 22px/1 var(--v2-bodoni),serif;text-transform:uppercase;letter-spacing:.06em}
+.v2 .pg-magazines .cover .cl{position:absolute;left:18px;right:18px;bottom:18px;color:#F4F0EA;font:500 10px/1.4 var(--v2-jost),sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.v2 .pg-magazines .card-btn{display:flex;flex-direction:column;gap:18px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:#14110F;width:100%}
+.v2 .pg-magazines .card-btn:hover .cover{transform:translateY(-4px)}
+.v2 .pg-magazines .cover{transition:transform .25s}
+.v2 .pg-magazines .modal{position:fixed;inset:0;z-index:100;background:rgba(20,17,15,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+@media (max-width:820px){.v2 .pg-magazines .hero-stack{min-height:420px !important}}

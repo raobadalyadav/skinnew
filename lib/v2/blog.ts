@@ -1,30 +1,11 @@
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
+import { topicFor, type V2Post } from "./blog-topics";
+
+export { TOPIC_LABEL, topicFor, type BlogTopic, type V2Post } from "./blog-topics";
 
 // Read-only blog access for v2. The DB's categories are SEO keywords, so v2 groups posts into
 // the design's five topics by title keywords (first match wins).
-
-export type BlogTopic = "skin" | "regen" | "hairbody" | "home" | "guides";
-export const TOPIC_LABEL: Record<BlogTopic, string> = {
-  skin: "Skin", regen: "Regenerative & IV", hairbody: "Hair & body", home: "At-home care", guides: "Guides",
-};
-const RULES: [BlogTopic, RegExp][] = [
-  ["regen", /stem cell|iv drip|iv therapy|glutathione|regenerative|placenta|pcos|gut health/i],
-  ["hairbody", /hair|prp|body contour|fat|inch loss|weight|wedding/i],
-  ["home", /at[- ]home|home vs|living room|clinic[- ]grade/i],
-  ["skin", /skin|acne|pigment|hifu|laser|pollution|polynucleotide|ageing|aging|face/i],
-];
-export const topicFor = (title: string): BlogTopic => RULES.find(([, re]) => re.test(title))?.[0] ?? "guides";
-
-export interface V2Post {
-  slug: string;
-  title: string;
-  excerpt: string;
-  coverImage?: string;
-  coverImageAlt?: string;
-  date: string;
-  topic: BlogTopic;
-}
 
 const fmt = (d?: string | Date) =>
   d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";

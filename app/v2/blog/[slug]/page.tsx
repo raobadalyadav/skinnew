@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { getPost, getPosts, TOPIC_LABEL } from "@/lib/v2/blog";
-import "./styles.css";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import CopyLinkButton from "@/components/v2/CopyLinkButton";
+import { Display, Eyebrow, Label, Photo, PillLink } from "@/components/v2/ui";
 
 // Ported from design blog-acne-treatment-at-home-delhi.html, driven by published DB posts.
 
@@ -32,6 +35,10 @@ function prepare(content: string) {
   return { html, toc };
 }
 
+// Design article typography on top of Tailwind Typography
+const prose = "prose prose-lg max-w-none font-garamond text-bark prose-headings:text-ink prose-h2:mb-[18px] prose-h2:mt-16 prose-h2:scroll-mt-28 prose-h2:font-bodoni prose-h2:text-[clamp(26px,2.6vw,34px)] prose-h2:font-normal prose-h2:uppercase prose-h2:leading-[1.12] prose-h3:mb-3 prose-h3:mt-8 prose-h3:font-jost prose-h3:text-[11px] prose-h3:font-medium prose-h3:uppercase prose-h3:tracking-[0.2em] prose-p:text-[19px] prose-p:leading-[1.7] prose-li:text-[19px] prose-li:leading-[1.7] prose-strong:font-medium prose-strong:text-ink prose-a:underline-offset-4 prose-img:rounded-none";
+const tocLink = "block border-l border-stone py-2.5 pl-4 font-garamond text-[17px] leading-snug text-umber! hover:border-ink hover:text-ink!";
+
 export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
   const [post, posts] = await Promise.all([getPost(slug), getPosts()]);
@@ -40,127 +47,117 @@ export default async function BlogPostPage({ params }: Params) {
   const i = posts.findIndex((p) => p.slug === slug);
   const prev = posts[i + 1];
   const next = i > 0 ? posts[i - 1] : undefined;
-  const related = posts.filter((p) => p.slug !== slug && p.topic === post.topic).concat(posts.filter((p) => p.slug !== slug && p.topic !== post.topic)).slice(0, 3);
+  const related = [...posts.filter((p) => p.slug !== slug && p.topic === post.topic), ...posts.filter((p) => p.slug !== slug && p.topic !== post.topic)].slice(0, 3);
   const shareUrl = `https://www.skinsbysrishti.com/blog/${post.slug}`;
+  const tocLinks = toc.map((t) => <a key={t.id} href={`#${t.id}`} className={tocLink}>{t.text}</a>);
 
   return (
-    <main className="pg-blog-acne-treatment-at-home-delhi">
-      <section style={{ padding: "48px 5vw", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "24px" }}>
+    <main>
+      <section className="flex flex-col items-center gap-6 px-[5vw] py-12 text-center">
         <nav aria-label="Breadcrumb">
-          <ol style={{ listStyle: "none", margin: "0px", padding: "0px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px" }}>
-            <li><Link className="lbl" href="/v2/blog" style={{ color: "rgb(107, 93, 81)" }}>Blog</Link></li>
-            <li className="lbl" aria-hidden="true" style={{ color: "rgb(156, 142, 128)" }}>/</li>
-            <li><Link className="lbl" href="/v2/blog" style={{ color: "rgb(107, 93, 81)" }}>{TOPIC_LABEL[post.topic]}</Link></li>
+          <ol className="flex flex-wrap justify-center gap-2.5">
+            <li><Link href="/v2/blog" className="font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-taupe!">Blog</Link></li>
+            <li aria-hidden className="text-[#9C8E80]">/</li>
+            <li><Label className="text-taupe">{TOPIC_LABEL[post.topic]}</Label></li>
           </ol>
         </nav>
-        <h1 className="dsp" style={{ fontSize: "clamp(34px, 4.6vw, 68px)", maxWidth: "1040px", lineHeight: "1.05" }}>{post.title}</h1>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "10px 22px" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span className="ph t1" style={{ width: "36px", height: "36px", borderRadius: "50%" }}><img className="im" src="/v2/images/founder-23.jpg" alt="" /></span>
-            <span className="lbl">By Srishti</span>
+        <Display as="h1" className="max-w-[1040px] text-[clamp(34px,4.6vw,68px)] leading-[1.05]">{post.title}</Display>
+        <div className="flex flex-wrap items-center justify-center gap-x-[22px] gap-y-2.5">
+          <span className="flex items-center gap-2.5">
+            <Photo src="/v2/images/founder-23.jpg" sizes="36px" className="size-9 rounded-full" />
+            <Label>By Srishti</Label>
           </span>
-          <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>{post.date}</span>
-          <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>{post.minutes} min read</span>
+          <Label className="text-taupe">{post.date}</Label>
+          <Label className="text-taupe">{post.minutes} min read</Label>
         </div>
       </section>
+
       {post.coverImage && (
-        <div style={{ padding: "0px 5vw" }}>
-          <div className="ph t1" style={{ height: "clamp(280px, 42vw, 600px)", borderRadius: "min(400px, 40vw) min(400px, 40vw) 0px 0px" }}>
-            <img className="im" src={post.coverImage} alt={post.coverImageAlt || ""} style={{ objectPosition: "50% 45%" }} />
-          </div>
+        <div className="px-[5vw]">
+          <Photo src={post.coverImage} alt={post.coverImageAlt || ""} priority sizes="90vw" imgClassName="object-[50%_45%]"
+            className="h-[clamp(280px,42vw,600px)] rounded-t-[min(400px,40vw)]" />
         </div>
       )}
-      <section style={{ display: "flex", gap: "64px", padding: "64px 5vw 96px", alignItems: "flex-start" }}>
-        <aside className="side" style={{ flex: "0 0 260px", alignSelf: "stretch" }}>
-          <div className="toc-side" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-            {toc.length > 0 && (
-              <>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>In this article</p>
-                <nav className="toc" aria-label="Table of contents">
-                  {toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.text}</a>)}
-                </nav>
-              </>
-            )}
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "20px", borderTop: "1px solid rgb(207, 196, 182)" }}>
-              <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>Share</p>
-              <div style={{ display: "flex", gap: "8px" }}>
-                <a className="circ" href={`https://wa.me/?text=${encodeURIComponent(`${post.title} ${shareUrl}`)}`} aria-label="Share on WhatsApp">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /></svg>
-                </a>
-                <a className="circ" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} aria-label="Share on LinkedIn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M7 10v7M7 7v.01M11 17v-7M11 13c0-2 1.5-3 3-3s3 1 3 3v4" /></svg>
-                </a>
-                <button className="circ" data-copy={shareUrl} aria-label="Copy link">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
-                </button>
+
+      <section className="flex gap-16 px-[5vw] pb-24 pt-16">
+        <aside className="hidden w-[260px] flex-none self-stretch lg:block">
+          <div className="sticky top-32 flex flex-col gap-6">
+            {toc.length > 0 && (<><Label className="text-taupe">In this article</Label><nav aria-label="Table of contents">{tocLinks}</nav></>)}
+            <div className="flex flex-col gap-3 border-t border-stone pt-5">
+              <Label className="text-taupe">Share</Label>
+              <div className="flex gap-2">
+                <a href={`https://wa.me/?text=${encodeURIComponent(`${post.title} ${shareUrl}`)}`} aria-label="Share on WhatsApp" className="flex size-12 items-center justify-center rounded-full border border-ink text-ink! hover:bg-ink hover:text-ivory!"><FaWhatsapp className="size-4" /></a>
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} aria-label="Share on LinkedIn" className="flex size-12 items-center justify-center rounded-full border border-ink text-ink! hover:bg-ink hover:text-ivory!"><FaLinkedinIn className="size-4" /></a>
+                <CopyLinkButton url={shareUrl} />
               </div>
-              <p className="lbl" role="status" data-copied="" style={{ color: "rgb(138, 90, 62)", minHeight: "15px" }} />
             </div>
           </div>
         </aside>
-        <article className="art" style={{ flex: "1 1 0px", minWidth: "0px", maxWidth: "760px" }}>
+
+        <article className="min-w-0 max-w-[760px] flex-1">
           {toc.length > 0 && (
-            <details className="toc-m">
-              <summary>
-                {"In this article "}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </summary>
-              <nav className="toc" aria-label="Table of contents">
-                {toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.text}</a>)}
-              </nav>
-            </details>
+            <Accordion className="mb-8 border border-stone px-5 lg:hidden">
+              <AccordionItem value="toc">
+                <AccordionTrigger className="min-h-[52px] items-center font-jost text-[10.5px] font-medium uppercase tracking-[0.2em] hover:no-underline">In this article</AccordionTrigger>
+                <AccordionContent><nav aria-label="Table of contents">{tocLinks}</nav></AccordionContent>
+              </AccordionItem>
+            </Accordion>
           )}
           {/* Admin-authored post HTML, rendered as on v1's /blog/[slug] */}
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-          <aside style={{ background: "rgb(20, 17, 15)", padding: "36px", margin: "36px 0px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
-            <div style={{ flex: "1 1 280px", minWidth: "0px" }}>
-              <p className="lbl" style={{ color: "rgb(205, 185, 162)" }}>Get assessed properly</p>
-              <p className="dsp" style={{ fontSize: "24px", color: "rgb(244, 240, 234)", marginTop: "10px", lineHeight: "1.15" }}>A plan built around you</p>
+          <div className={prose} dangerouslySetInnerHTML={{ __html: html }} />
+
+          <aside className="my-9 flex flex-wrap items-center justify-between gap-5 bg-ink p-9">
+            <div className="min-w-0 flex-[1_1_280px]">
+              <Label className="text-sand">Get assessed properly</Label>
+              <p className="mt-2.5 font-bodoni text-2xl uppercase leading-tight text-ivory">A plan built around you</p>
             </div>
-            <Link className="btn lt" href="/v2/book-consultation">Customised plan</Link>
+            <PillLink href="/v2/book-consultation" tone="light">Customised plan</PillLink>
           </aside>
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "20px", padding: "32px 0px", marginTop: "48px", borderTop: "1px solid rgb(207, 196, 182)", borderBottom: "1px solid rgb(207, 196, 182)" }}>
-            <div className="ph t1" style={{ width: "72px", height: "72px", borderRadius: "50%", flex: "0 0 auto" }}><img className="im" src="/v2/images/founder-23.jpg" alt="Srishti" /></div>
-            <div style={{ flex: "1 1 240px", minWidth: "0px" }}>
-              <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>Written by</p>
-              <p className="dsp" style={{ fontSize: "22px", margin: "6px 0px" }}>Srishti</p>
-              <p style={{ margin: "0px", fontSize: "17px" }}>USA–IAO accredited, certified non-invasive cosmetologist and founder of Skins by Srishti.</p>
+
+          <div className="mt-12 flex flex-wrap items-center gap-5 border-y border-stone py-8">
+            <Photo src="/v2/images/founder-23.jpg" alt="Srishti" sizes="72px" className="size-[72px] flex-none rounded-full" />
+            <div className="min-w-0 flex-[1_1_240px]">
+              <Label className="text-taupe">Written by</Label>
+              <p className="my-1.5 font-bodoni text-[22px] uppercase">Srishti</p>
+              <p className="font-garamond text-[17px] text-bark">USA–IAO accredited, certified non-invasive cosmetologist and founder of Skins by Srishti.</p>
             </div>
-            <Link className="btn ol" href="/v2/professional-journey">Her journey</Link>
+            <PillLink href="/v2/professional-journey" tone="outline">Her journey</PillLink>
           </div>
+
           {(prev || next) && (
-            <nav aria-label="More articles" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "20px", paddingTop: "28px" }}>
+            <nav aria-label="More articles" className="flex flex-wrap justify-between gap-5 pt-7">
               {prev ? (
-                <Link href={`/v2/blog/${prev.slug}`} style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>← Previous</span>
-                  <span className="dsp" style={{ fontSize: "18px", lineHeight: "1.2" }}>{prev.title}</span>
+                <Link href={`/v2/blog/${prev.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-ink!">
+                  <Label className="text-taupe">← Previous</Label>
+                  <span className="font-bodoni text-lg uppercase leading-tight">{prev.title}</span>
                 </Link>
               ) : <span />}
               {next && (
-                <Link href={`/v2/blog/${next.slug}`} style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px", textAlign: "right" }}>
-                  <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>Next →</span>
-                  <span className="dsp" style={{ fontSize: "18px", lineHeight: "1.2" }}>{next.title}</span>
+                <Link href={`/v2/blog/${next.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-right text-ink!">
+                  <Label className="text-taupe">Next →</Label>
+                  <span className="font-bodoni text-lg uppercase leading-tight">{next.title}</span>
                 </Link>
               )}
             </nav>
           )}
         </article>
       </section>
+
       {related.length > 0 && (
-        <section style={{ background: "rgb(232, 225, 216)", padding: "96px 5vw", display: "flex", flexDirection: "column", gap: "40px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "20px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <p className="eb">Keep reading</p>
-              <h2 className="dsp" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>Related articles</h2>
+        <section className="flex flex-col gap-10 bg-linen px-[5vw] py-24">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div className="flex flex-col gap-4">
+              <Eyebrow>Keep reading</Eyebrow>
+              <Display className="text-[clamp(30px,3.4vw,48px)]">Related articles</Display>
             </div>
-            <Link className="btn ol" href="/v2/blog">All articles</Link>
+            <PillLink href="/v2/blog" tone="outline">All articles</PillLink>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "32px" }}>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
-              <Link key={r.slug} className="rel" href={`/v2/blog/${r.slug}`} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div className="ph t2" style={{ aspectRatio: "4 / 3" }}><img className="im" src={r.coverImage || "/v2/images/home-09.jpg"} alt={r.coverImageAlt || ""} loading="lazy" /></div>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>{TOPIC_LABEL[r.topic]} · {r.date}</p>
-                <h3 className="dsp ttl" style={{ fontSize: "21px", lineHeight: "1.18" }}>{r.title}</h3>
+              <Link key={r.slug} href={`/v2/blog/${r.slug}`} className="group flex flex-col gap-4 text-ink!">
+                <Photo src={r.coverImage || "/v2/images/home-09.jpg"} alt={r.coverImageAlt || ""} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/3]" />
+                <Label className="text-taupe">{TOPIC_LABEL[r.topic]} · {r.date}</Label>
+                <Display as="h3" className="text-[21px] leading-[1.18] group-hover:underline group-hover:underline-offset-4">{r.title}</Display>
               </Link>
             ))}
           </div>

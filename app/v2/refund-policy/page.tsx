@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LegalPage, { getLegalPage } from "@/components/v2/LegalPage";
-import "./styles.css";
 
 // DB-backed: refresh at most every 5 minutes so admin edits show without a redeploy
 export const revalidate = 300;
@@ -12,5 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <LegalPage slug="refund-policy" className="pg-refund-policy" />;
+  return <LegalPage slug="refund-policy" />;
 }

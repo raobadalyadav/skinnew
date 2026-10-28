@@ -1,485 +1,146 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import "./styles.css";
+import { Award, BadgeCheck } from "lucide-react";
+import CtaBanner from "@/components/v2/CtaBanner";
+import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
 
-// Ported from design professional-journey.html
+// Ported from design professional-journey.html (unknown years/certificates omitted; only verified facts)
 export const metadata: Metadata = {
   title: { absolute: "The Professional Journey of Srishti | Skins by Srishti" },
-  description: "USA\u2013IAO accredited, certified non-invasive cosmetologist. Mission, vision, milestones and credentials.",
+  description: "USA–IAO accredited, certified non-invasive cosmetologist. Mission, vision, milestones and credentials.",
 };
+
+const STATS = [["100%", "Non-invasive"], ["16+", "Advanced therapies"], ["1000+", "Transformations"]];
+const MILESTONES = [
+  { mark: "I", stage: "The beginning", title: "Healing herself first", text: "Living with PCOD — weight gain, persistent acne, hair loss and metabolic concerns — led Srishti to look for answers beyond quick fixes.", img: "/v2/images/founder-19.jpg" },
+  { mark: "II", stage: "Study", title: "Learning the science", text: "Self-directed research and professional education in skin science, aesthetic medicine, nutrition and preventive healthcare.", img: "/v2/images/founder-21.jpg" },
+  { mark: "III", stage: "Accreditation", title: "USA–IAO accredited cosmetologist", text: "Advanced training and certification in non-invasive cosmetology and regenerative wellness.", img: "/v2/images/founder-28.jpg" },
+  { mark: "IV", stage: "Founding", title: "Skins by Srishti is born", text: "A premium, clinic-free cosmetology brand bringing clinic-grade equipment and one consistent practitioner into clients’ homes across Delhi NCR.", img: "/v2/images/founder-20.jpg" },
+  { mark: "Today", stage: "Regenerative wellness", title: "Beyond the skin", text: "16+ advanced therapies — from HIFU and laser toning to vegan stem cell IV drips — and more than 1000 transformations.", img: "/v2/images/founder-24.jpg" },
+];
+const DISCIPLINES = ["Skin science", "Aesthetic medicine", "Nutrition", "Regenerative wellness", "Preventive healthcare"];
+const PROTOCOLS = ["Vegan stem cell IV drip", "HIFU lifting", "Carbon laser facial", "Nd:YAG toning", "Anti-ageing protocols", "Non-invasive fat loss"];
+const CREDENTIALS = [
+  { icon: BadgeCheck, title: "USA–IAO accreditation", text: "Accredited and certified non-invasive cosmetologist." },
+  { icon: Award, title: "First in India", text: "The first aesthetics brand in India to introduce Vegan Stem Cell (Placenta) therapy." },
+];
+const PRESS = ["Forbes", "The Times of India", "The Hindu", "Hindustan Times", "Mid-Day"];
 
 export default function ProfessionalJourneyPage() {
   return (
-    <main className="pg-professional-journey">
-      <section className="sk-mflush" style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: "40px", padding: "0px 0px 0px 5vw" }}>
-        <div className="sk-mpad" style={{ flex: "1 1 460px", minWidth: "0px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "26px", padding: "64px 0px" }}>
-          <p className="eb">
-            About · Professional journey
-          </p>
-          <h1 className="dsp" style={{ fontSize: "clamp(42px, 5.4vw, 82px)" }}>
-            The professional journey of Srishti
-          </h1>
-          <p className="bd" style={{ maxWidth: "480px" }}>
-            USA–IAO accredited and certified non-invasive celebrity cosmetologist, and founder of Skins by Srishti — at-home clinical aesthetics for Delhi NCR.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-            <Link className="btn dk" href="/v2/book-consultation">
-              {"Book a consultation "}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-            <Link className="btn ol" href="/v2/founder">
-              Read her story
-            </Link>
+    <main>
+      <section className="flex flex-col md:min-h-[640px] md:flex-row md:gap-10 md:pl-[5vw]">
+        <div className="flex flex-col justify-center gap-7 px-[5vw] py-10 md:flex-1 md:px-0">
+          <Eyebrow>About · Professional journey</Eyebrow>
+          <Display as="h1" className="text-[clamp(42px,5.4vw,84px)]">The professional journey of Srishti</Display>
+          <Body className="max-w-[460px]">USA–IAO accredited and certified non-invasive celebrity cosmetologist, and founder of Skins by Srishti — at-home clinical aesthetics for Delhi NCR.</Body>
+          <div className="flex flex-wrap gap-3.5">
+            <PillLink href="/v2/book-consultation" arrow>Book a consultation</PillLink>
+            <PillLink href="/v2/founder" tone="outline">Read her story</PillLink>
           </div>
-          <dl className="sk-m2" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0px, 1fr))", gap: "20px", margin: "18px 0px 0px", paddingTop: "24px", borderTop: "1px solid rgb(207, 196, 182)", maxWidth: "560px" }}>
-            <div>
-              <dd className="dsp" style={{ margin: "0px", fontSize: "40px" }}>
-                100%
-              </dd>
-              <dt className="lbl" style={{ color: "rgb(107, 93, 81)", marginTop: "8px" }}>
-                Non-invasive
-              </dt>
-            </div>
-            <div>
-              <dd className="dsp" style={{ margin: "0px", fontSize: "40px" }}>
-                16+
-              </dd>
-              <dt className="lbl" style={{ color: "rgb(107, 93, 81)", marginTop: "8px" }}>
-                Advanced therapies
-              </dt>
-            </div>
-            <div>
-              <dd className="dsp" style={{ margin: "0px", fontSize: "40px" }}>
-                1000+
-              </dd>
-              <dt className="lbl" style={{ color: "rgb(107, 93, 81)", marginTop: "8px" }}>
-                Transformations
-              </dt>
-            </div>
+          <dl className="mt-4 grid max-w-[520px] grid-cols-3 gap-6 border-t border-stone pt-6">
+            {STATS.map(([v, k]) => (
+              <div key={k} className="flex flex-col-reverse gap-1">
+                <dt><Label className="text-taupe">{k}</Label></dt>
+                <dd className="font-bodoni text-[clamp(28px,3vw,40px)] leading-none">{v}</dd>
+              </div>
+            ))}
           </dl>
         </div>
-        <div className="ph t1 sk-round sk-mh" style={{ flex: "1 1 480px", minWidth: "0px", minHeight: "680px", borderRadius: "280px 0px 0px" }}>
-          <img className="im" src="/v2/images/founder-23.jpg" alt="Srishti, seated, chin resting on her hand in warm light" style={{ objectPosition: "50% 25%" }} />
-        </div>
+        <Photo src="/v2/images/founder-23.jpg" alt="Srishti, seated, chin resting on her hand in warm light" priority className="min-h-[420px] md:min-h-[600px] md:flex-1 md:rounded-tl-[260px]" />
       </section>
-      <section className="sk-mvp" style={{ display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "flex-start", padding: "110px 5vw" }}>
-        <div style={{ flex: "1 1 360px", maxWidth: "460px", display: "flex", flexDirection: "column", gap: "22px" }}>
-          <p className="eb">
-            Meet Srishti
-          </p>
-          <h2 className="dsp" style={{ fontSize: "clamp(32px, 3.8vw, 54px)" }}>
-            Expertise, precision and care
-          </h2>
+
+      <section className="flex flex-col gap-12 px-[5vw] py-24 md:flex-row md:gap-16 md:py-28">
+        <div className="flex flex-col gap-6 md:flex-[1.3]">
+          <Intro eyebrow="Meet Srishti" title="Expertise, precision and care" />
+          <Body>Srishti is a cosmetology and aesthetic wellness professional focused on skin health, graceful ageing and confidence through evidence-based treatments. Her clientele includes entrepreneurs, corporate leaders, professionals and celebrities — people who see beauty as part of overall wellness.</Body>
+          <Body>Her approach was shaped by her own health journey: years of self-directed research, professional education and advanced training in skin science, aesthetic medicine, nutrition, regenerative wellness and preventive healthcare.</Body>
         </div>
-        <div style={{ flex: "1.4 1 480px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "22px" }}>
-          <p className="bd">
-            Srishti is a cosmetology and aesthetic wellness professional focused on skin health, graceful ageing and confidence through evidence-based treatments. Her clientele includes entrepreneurs, corporate leaders, professionals and celebrities — people who see beauty as part of overall wellness.
-          </p>
-          <p className="bd">
-            Her approach was shaped by her own health journey: years of self-directed research, professional education and advanced training in skin science, aesthetic medicine, nutrition, regenerative wellness and preventive healthcare.
-          </p>
-          <blockquote style={{ margin: "16px 0px 0px", padding: "28px 0px 0px 28px", borderLeft: "1px solid rgb(20, 17, 15)" }}>
-            <p className="dsp" style={{ fontSize: "clamp(22px, 2.2vw, 30px)", lineHeight: "1.2", textTransform: "none", fontStyle: "italic" }}>
-              “Because timeless beauty is not created by chance — it is cultivated through expertise, precision, and care.”
-            </p>
-            <p className="lbl" style={{ marginTop: "16px", color: "rgb(107, 93, 81)" }}>
-              — Srishti, Founder
-            </p>
-          </blockquote>
-        </div>
+        <blockquote className="flex flex-col justify-center gap-4 border-l border-clay pl-8 md:flex-1">
+          <p className="font-bodoni text-[clamp(22px,2.4vw,32px)] italic leading-snug">“Because timeless beauty is not created by chance — it is cultivated through expertise, precision, and care.”</p>
+          <footer><Label className="text-taupe">— Srishti, Founder</Label></footer>
+        </blockquote>
       </section>
-      <section className="sk-mvp" style={{ background: "rgb(20, 17, 15)", padding: "100px 5vw" }}>
-        <div className="sk-m1" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0px, 1fr))", gap: "2px", background: "rgb(42, 35, 31)" }}>
-          <article className="mv" style={{ background: "rgb(20, 17, 15)", padding: "8px 48px 8px 0px", display: "flex", flexDirection: "column", gap: "20px" }}>
-            <p className="eb" style={{ color: "rgb(205, 185, 162)" }}>
-              Our mission
-            </p>
-            <h2 className="dsp" style={{ fontSize: "clamp(28px, 3.2vw, 44px)", color: "rgb(244, 240, 234)" }}>
-              Empowering true transformation
-            </h2>
-            <p className="bd" style={{ color: "rgb(217, 207, 195)" }}>
-              To help every client build lasting confidence, optimal wellness and timeless beauty through science-backed aesthetic, regenerative and holistic health solutions — addressing what lies beneath, not only the visible signs of ageing.
-            </p>
+
+      <section className="grid gap-0.5 bg-char md:grid-cols-2">
+        {[
+          ["Our mission", "Empowering true transformation", "To help every client build lasting confidence, optimal wellness and timeless beauty through science-backed aesthetic, regenerative and holistic health solutions — addressing what lies beneath, not only the visible signs of ageing."],
+          ["Our vision", "Redefining modern aesthetics", "To become one of India’s most trusted destinations for aesthetic, regenerative and wellness solutions — including a vegan stem cell therapy derived from orchid flowers and apple."],
+        ].map(([k, t, d]) => (
+          <article key={k} className="flex flex-col gap-5 bg-ink px-[5vw] py-20 md:px-14">
+            <Eyebrow className="text-sand">{k}</Eyebrow>
+            <Display className="text-[clamp(30px,3.2vw,44px)] text-ivory">{t}</Display>
+            <Body className="text-smoke">{d}</Body>
           </article>
-          <article className="mv" style={{ background: "rgb(20, 17, 15)", padding: "8px 0px 8px 48px", display: "flex", flexDirection: "column", gap: "20px" }}>
-            <p className="eb" style={{ color: "rgb(205, 185, 162)" }}>
-              Our vision
-            </p>
-            <h2 className="dsp" style={{ fontSize: "clamp(28px, 3.2vw, 44px)", color: "rgb(244, 240, 234)" }}>
-              Redefining modern aesthetics
-            </h2>
-            <p className="bd" style={{ color: "rgb(217, 207, 195)" }}>
-              To become one of India’s most trusted destinations for aesthetic, regenerative and wellness solutions — including a vegan stem cell therapy derived from orchid flowers and apple.
-            </p>
-          </article>
-        </div>
+        ))}
       </section>
-      <section className="sk-mvp" style={{ padding: "110px 5vw", display: "flex", flexDirection: "column", gap: "56px" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "640px" }}>
-            <p className="eb">
-              Milestones
-            </p>
-            <h2 className="dsp" style={{ fontSize: "clamp(34px, 4vw, 56px)" }}>
-              From healing herself to helping others
-            </h2>
-          </div>
-          <p className="bd" style={{ maxWidth: "380px" }}>
-            Every step built on the last — personal experience, then study, then a practice built around clients’ lives.
-          </p>
+
+      <section className="flex flex-col gap-14 px-[5vw] py-24 md:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <Intro eyebrow="Milestones" title="From healing herself to helping others" className="max-w-[640px]" />
+          <Body className="max-w-[380px]">Every step built on the last — personal experience, then study, then a practice built around clients’ lives.</Body>
         </div>
-        <ol style={{ listStyle: "none", margin: "0px", padding: "0px", display: "flex", flexDirection: "column" }}>
-          <li className="tl">
-            <p className="dsp tl-year" style={{ fontSize: "28px", color: "rgb(138, 90, 62)", padding: "4px 0px 40px" }}>
-              <span className="sc-interp">
-                I
-              </span>
-            </p>
-            <div className="tl-rail" style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-              <span aria-hidden="true" style={{ position: "absolute", top: "0px", bottom: "0px", left: "50%", width: "1px", background: "rgb(207, 196, 182)" }} />
-              <span className="tl-dot" aria-hidden="true" />
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", padding: "0px 0px 48px" }}>
-              <div style={{ flex: "1 1 320px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-                  <span className="sc-interp">
-                    01
-                  </span>
-                  {" \u00b7 "}
-                  <span className="sc-interp">
-                    The beginning
-                  </span>
-                </p>
-                <h3 className="dsp" style={{ fontSize: "26px" }}>
-                  <span className="sc-interp">
-                    Healing herself first
-                  </span>
-                </h3>
-                <p className="bd" style={{ fontSize: "17px", maxWidth: "560px" }}>
-                  <span className="sc-interp">
-                    Living with PCOD — weight gain, persistent acne, hair loss and metabolic concerns — led Srishti to look for answers beyond quick fixes.
-                  </span>
-                </p>
+        <ol>
+          {MILESTONES.map((m, i) => (
+            <li key={m.title} className="grid grid-cols-[64px_1fr] gap-x-6 border-t border-stone py-10 md:grid-cols-[140px_1fr_200px] md:gap-x-10">
+              <p className="font-bodoni text-[28px] leading-none text-clay">{m.mark}</p>
+              <div className="flex flex-col gap-2.5">
+                <Label className="text-taupe">{STEP_NUMBER(i)} · {m.stage}</Label>
+                <Display as="h3" className="text-[26px]">{m.title}</Display>
+                <Body className="max-w-[560px] text-[17px]">{m.text}</Body>
               </div>
-              <div className="ph t3" style={{ flex: "0 0 160px", height: "120px" }}>
-                <img className="im" src="/v2/images/founder-19.jpg" alt="" />
-              </div>
-            </div>
-          </li>
-          <li className="tl">
-            <p className="dsp tl-year" style={{ fontSize: "28px", color: "rgb(138, 90, 62)", padding: "4px 0px 40px" }}>
-              <span className="sc-interp">
-                II
-              </span>
-            </p>
-            <div className="tl-rail" style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-              <span aria-hidden="true" style={{ position: "absolute", top: "0px", bottom: "0px", left: "50%", width: "1px", background: "rgb(207, 196, 182)" }} />
-              <span className="tl-dot" aria-hidden="true" />
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", padding: "0px 0px 48px" }}>
-              <div style={{ flex: "1 1 320px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-                  <span className="sc-interp">
-                    02
-                  </span>
-                  {" \u00b7 "}
-                  <span className="sc-interp">
-                    Study
-                  </span>
-                </p>
-                <h3 className="dsp" style={{ fontSize: "26px" }}>
-                  <span className="sc-interp">
-                    Learning the science
-                  </span>
-                </h3>
-                <p className="bd" style={{ fontSize: "17px", maxWidth: "560px" }}>
-                  <span className="sc-interp">
-                    Self-directed research and professional education in skin science, aesthetic medicine, nutrition and preventive healthcare.
-                  </span>
-                </p>
-              </div>
-              <div className="ph t3" style={{ flex: "0 0 160px", height: "120px" }}>
-                <img className="im" src="/v2/images/founder-21.jpg" alt="" />
-              </div>
-            </div>
-          </li>
-          <li className="tl">
-            <p className="dsp tl-year" style={{ fontSize: "28px", color: "rgb(138, 90, 62)", padding: "4px 0px 40px" }}>
-              <span className="sc-interp">
-                III
-              </span>
-            </p>
-            <div className="tl-rail" style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-              <span aria-hidden="true" style={{ position: "absolute", top: "0px", bottom: "0px", left: "50%", width: "1px", background: "rgb(207, 196, 182)" }} />
-              <span className="tl-dot" aria-hidden="true" />
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", padding: "0px 0px 48px" }}>
-              <div style={{ flex: "1 1 320px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-                  <span className="sc-interp">
-                    03
-                  </span>
-                  {" \u00b7 "}
-                  <span className="sc-interp">
-                    Accreditation
-                  </span>
-                </p>
-                <h3 className="dsp" style={{ fontSize: "26px" }}>
-                  <span className="sc-interp">
-                    USA–IAO accredited cosmetologist
-                  </span>
-                </h3>
-                <p className="bd" style={{ fontSize: "17px", maxWidth: "560px" }}>
-                  <span className="sc-interp">
-                    Advanced training and certification in non-invasive cosmetology and regenerative wellness.
-                  </span>
-                </p>
-              </div>
-              <div className="ph t3" style={{ flex: "0 0 160px", height: "120px" }}>
-                <img className="im" src="/v2/images/founder-28.jpg" alt="" />
-              </div>
-            </div>
-          </li>
-          <li className="tl">
-            <p className="dsp tl-year" style={{ fontSize: "28px", color: "rgb(138, 90, 62)", padding: "4px 0px 40px" }}>
-              <span className="sc-interp">
-                IV
-              </span>
-            </p>
-            <div className="tl-rail" style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-              <span aria-hidden="true" style={{ position: "absolute", top: "0px", bottom: "0px", left: "50%", width: "1px", background: "rgb(207, 196, 182)" }} />
-              <span className="tl-dot" aria-hidden="true" />
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", padding: "0px 0px 48px" }}>
-              <div style={{ flex: "1 1 320px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-                  <span className="sc-interp">
-                    04
-                  </span>
-                  {" \u00b7 "}
-                  <span className="sc-interp">
-                    Founding
-                  </span>
-                </p>
-                <h3 className="dsp" style={{ fontSize: "26px" }}>
-                  <span className="sc-interp">
-                    Skins by Srishti is born
-                  </span>
-                </h3>
-                <p className="bd" style={{ fontSize: "17px", maxWidth: "560px" }}>
-                  <span className="sc-interp">
-                    A premium, clinic-free cosmetology brand bringing clinic-grade equipment and one consistent practitioner into clients’ homes across Delhi NCR.
-                  </span>
-                </p>
-              </div>
-              <div className="ph t1" style={{ flex: "0 0 160px", height: "120px" }}>
-                <img className="im" src="/v2/images/founder-20.jpg" alt="" />
-              </div>
-            </div>
-          </li>
-          <li className="tl">
-            <p className="dsp tl-year" style={{ fontSize: "28px", color: "rgb(138, 90, 62)", padding: "4px 0px 40px" }}>
-              <span className="sc-interp">
-                Today
-              </span>
-            </p>
-            <div className="tl-rail" style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-              <span aria-hidden="true" style={{ position: "absolute", top: "0px", bottom: "0px", left: "50%", width: "1px", background: "rgb(207, 196, 182)" }} />
-              <span className="tl-dot" aria-hidden="true" />
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", padding: "0px 0px 48px" }}>
-              <div style={{ flex: "1 1 320px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-                  <span className="sc-interp">
-                    05
-                  </span>
-                  {" \u00b7 "}
-                  <span className="sc-interp">
-                    Regenerative wellness
-                  </span>
-                </p>
-                <h3 className="dsp" style={{ fontSize: "26px" }}>
-                  <span className="sc-interp">
-                    Beyond the skin
-                  </span>
-                </h3>
-                <p className="bd" style={{ fontSize: "17px", maxWidth: "560px" }}>
-                  <span className="sc-interp">
-                    16+ advanced therapies — from HIFU and laser toning to vegan stem cell IV drips — and more than 1000 transformations.
-                  </span>
-                </p>
-              </div>
-              <div className="ph t4" style={{ flex: "0 0 160px", height: "120px" }}>
-                <img className="im" src="/v2/images/founder-24.jpg" alt="" />
-              </div>
-            </div>
-          </li>
+              <Photo src={m.img} sizes="200px" className="col-start-2 mt-5 h-[120px] w-40 md:col-start-auto md:mt-0" />
+            </li>
+          ))}
         </ol>
       </section>
-      <section className="sk-mvp" style={{ background: "rgb(232, 225, 216)", padding: "100px 5vw", display: "flex", flexWrap: "wrap", gap: "56px" }}>
-        <div style={{ flex: "1 1 320px", maxWidth: "440px", display: "flex", flexDirection: "column", gap: "22px" }}>
-          <p className="eb">
-            Areas of expertise
-          </p>
-          <h2 className="dsp" style={{ fontSize: "clamp(32px, 3.6vw, 50px)" }}>
-            Five disciplines, one approach
-          </h2>
-          <p className="bd">
-            Beauty treated as a whole-body outcome — which is why her training goes beyond the skin.
-          </p>
+
+      <section className="flex flex-col gap-12 bg-linen px-[5vw] py-24 md:flex-row md:gap-16">
+        <div className="flex flex-col gap-8 md:flex-[1.4]">
+          <Intro eyebrow="Areas of expertise" title="Five disciplines, one approach">
+            <Body>Beauty treated as a whole-body outcome — which is why her training goes beyond the skin.</Body>
+          </Intro>
+          <ul>
+            {DISCIPLINES.map((d, i) => (
+              <li key={d} className="flex items-center justify-between border-t border-mist py-5 last:border-b">
+                <Display as="h3" className="text-2xl">{d}</Display>
+                <Label className="text-taupe">{STEP_NUMBER(i)}</Label>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div style={{ flex: "1.6 1 520px", minWidth: "0px", display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "22px 0px", borderTop: "1px solid rgb(20, 17, 15)" }}>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              Skin science
-            </h3>
-            <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-              01
-            </span>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "22px 0px", borderTop: "1px solid rgb(191, 178, 163)" }}>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              Aesthetic medicine
-            </h3>
-            <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-              02
-            </span>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "22px 0px", borderTop: "1px solid rgb(191, 178, 163)" }}>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              Nutrition
-            </h3>
-            <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-              03
-            </span>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "22px 0px", borderTop: "1px solid rgb(191, 178, 163)" }}>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              Regenerative wellness
-            </h3>
-            <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-              04
-            </span>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "22px 0px", borderTop: "1px solid rgb(191, 178, 163)", borderBottom: "1px solid rgb(191, 178, 163)" }}>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              Preventive healthcare
-            </h3>
-            <span className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-              05
-            </span>
-          </div>
-          <p className="lbl" style={{ margin: "36px 0px 14px", color: "rgb(107, 93, 81)" }}>
-            Signature protocols
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            <span className="pill">
-              Vegan stem cell IV drip
-            </span>
-            <span className="pill">
-              HIFU lifting
-            </span>
-            <span className="pill">
-              Carbon laser facial
-            </span>
-            <span className="pill">
-              Nd:YAG toning
-            </span>
-            <span className="pill">
-              Anti-ageing protocols
-            </span>
-            <span className="pill">
-              Non-invasive fat loss
-            </span>
-          </div>
+        <div className="flex flex-col gap-5 self-start bg-ink p-10 md:flex-1">
+          <Label className="text-sand">Signature protocols</Label>
+          <ul className="flex flex-col gap-3">
+            {PROTOCOLS.map((p) => <li key={p} className="font-bodoni text-xl uppercase text-ivory">{p}</li>)}
+          </ul>
         </div>
       </section>
-      <section className="sk-mvp" style={{ padding: "110px 5vw", display: "flex", flexDirection: "column", gap: "48px" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "640px" }}>
-          <p className="eb">
-            Credentials
-          </p>
-          <h2 className="dsp" style={{ fontSize: "clamp(32px, 3.6vw, 50px)" }}>
-            Accredited. Certified. Continually learning.
-          </h2>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "20px" }}>
-          <article style={{ border: "1px solid rgb(20, 17, 15)", padding: "32px 28px", display: "flex", flexDirection: "column", gap: "16px", minHeight: "230px" }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14110F" strokeWidth="1.2" aria-hidden="true">
-              <circle cx="12" cy="9" r="6" />
-              <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
-            </svg>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              USA–IAO accreditation
-            </h3>
-            <p className="bd" style={{ fontSize: "17px" }}>
-              Accredited and certified non-invasive cosmetologist.
-            </p>
-          </article>
-          <article style={{ border: "1px solid rgb(207, 196, 182)", padding: "32px 28px", display: "flex", flexDirection: "column", gap: "16px", minHeight: "230px" }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14110F" strokeWidth="1.2" aria-hidden="true">
-              <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z" />
-            </svg>
-            <h3 className="dsp" style={{ fontSize: "22px" }}>
-              First in India
-            </h3>
-            <p className="bd" style={{ fontSize: "17px" }}>
-              The first aesthetics brand in India to introduce Vegan Stem Cell (Placenta) therapy.
-            </p>
-          </article>
+
+      <section className="flex flex-col gap-12 px-[5vw] py-24 md:py-28">
+        <Intro eyebrow="Credentials" title="Accredited. Certified. Continually learning." className="max-w-[640px]" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:max-w-[880px]">
+          {CREDENTIALS.map(({ icon: Icon, title, text }, i) => (
+            <article key={title} className={`flex min-h-[230px] flex-col gap-4 border px-7 py-8 ${i === 0 ? "border-ink" : "border-stone"}`}>
+              <Icon className="size-[30px]" strokeWidth={1.2} />
+              <Display as="h3" className="text-[22px]">{title}</Display>
+              <Body className="text-[17px]">{text}</Body>
+            </article>
+          ))}
         </div>
       </section>
-      <section style={{ borderTop: "1px solid rgb(207, 196, 182)", borderBottom: "1px solid rgb(207, 196, 182)", padding: "40px 5vw", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "24px 40px" }}>
-        <p className="lbl" style={{ color: "rgb(107, 93, 81)" }}>
-          As featured in
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 44px" }}>
-          <span className="dsp" style={{ fontSize: "24px", letterSpacing: "0.04em" }}>
-            Forbes
-          </span>
-          <span className="dsp" style={{ fontSize: "18px", textTransform: "none", fontStyle: "italic" }}>
-            The Times of India
-          </span>
-          <span className="dsp" style={{ fontSize: "20px", textTransform: "none" }}>
-            The Hindu
-          </span>
-          <span className="dsp" style={{ fontSize: "18px" }}>
-            Hindustan Times
-          </span>
-          <span className="dsp" style={{ fontSize: "22px", textTransform: "none", fontWeight: "500" }}>
-            Mid-Day
-          </span>
+
+      <section className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-y border-stone px-[5vw] py-10">
+        <Label className="text-taupe">As featured in</Label>
+        <div className="flex flex-wrap items-center gap-x-12 gap-y-4">
+          {PRESS.map((p) => <span key={p} className="font-bodoni text-xl text-ink">{p}</span>)}
         </div>
-        <Link className="btn ol" href="/v2/magazines">
-          View press
-        </Link>
+        <PillLink href="/v2/magazines" tone="outline">View press</PillLink>
       </section>
-      <section style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", background: "rgb(205, 185, 162)" }}>
-        <div style={{ flex: "1 1 420px", minWidth: "0px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "24px", padding: "80px 5vw" }}>
-          <p className="eb" style={{ color: "rgb(42, 33, 27)" }}>
-            Your journey can begin too
-          </p>
-          <h2 className="dsp" style={{ fontSize: "clamp(36px, 4.6vw, 66px)" }}>
-            Begin your own transformation
-          </h2>
-          <p className="bd" style={{ maxWidth: "420px", color: "rgb(42, 33, 27)" }}>
-            Clinic-grade, non-invasive care at home across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-            <Link className="btn dk" href="/v2/book-consultation">
-              Book a consultation
-            </Link>
-            <a className="btn ol" href="https://wa.me/919773579126">
-              WhatsApp us
-            </a>
-          </div>
-        </div>
-        <div className="ph t4 sk-round" style={{ flex: "1.3 1 480px", minWidth: "0px", minHeight: "480px", borderRadius: "260px 0px 0px" }}>
-          <img className="im" src="/v2/images/founder-22.jpg" alt="Srishti seated in white beneath stone arches by a lake" />
-        </div>
-      </section>
+
+      <CtaBanner eyebrow="Your journey can begin too" title="Begin your own transformation"
+        copy="Clinic-grade, non-invasive care at home across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad."
+        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "https://wa.me/919773579126", label: "WhatsApp us" }}
+        image="/v2/images/founder-22.jpg" imageAlt="Srishti seated in white beneath stone arches by a lake" />
     </main>
   );
 }

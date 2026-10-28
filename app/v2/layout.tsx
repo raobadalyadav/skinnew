@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, EB_Garamond, Jost, Mrs_Saint_Delafield } from "next/font/google";
 import Header from "@/components/v2/Header";
 import Footer from "@/components/v2/Footer";
-import Interactions from "@/components/v2/Interactions";
-import "./v2.css";
 
 // Website v2 (new design), built alongside the live v1 site. Kept out of search
 // until it replaces v1, so the two never compete as duplicate content.
@@ -22,11 +20,10 @@ export const metadata: Metadata = {
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`v2 ${bodoni.variable} ${garamond.variable} ${jost.variable} ${script.variable}`}>
+    <div className={`${bodoni.variable} ${garamond.variable} ${jost.variable} ${script.variable} min-h-screen w-full bg-cream font-garamond text-ink antialiased`}>
       <Header />
       {children}
       <Footer />
-      <Interactions />
     </div>
   );
 }

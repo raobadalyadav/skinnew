@@ -1,7 +1,22 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest, NextFetchEvent } from 'next/server';
+import { getToken } from 'next-auth/jwt';
+import { trackKey, TRACK_KEY_HEADER } from '@/lib/track-key';
 
-export function proxy(req: NextRequest, event: NextFetchEvent) {
+export async function proxy(req: NextRequest, event: NextFetchEvent) {
+  // Admin area: require a staff session on the server (the layout's client-side check alone
+  // still sent the admin pages to anyone). APIs verify the session themselves as well.
+  if (req.nextUrl.pathname.startsWith('/wp-admin')) {
+    const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+    const role = String(token?.role ?? '').toUpperCase();
+    if (role !== 'ADMIN' && role !== 'STAFF') {
+      const login = new URL('/login', req.url);
+      login.searchParams.set('callbackUrl', req.nextUrl.pathname);
+      return NextResponse.redirect(login);
+    }
+    return NextResponse.next();
+  }
+
   // Only track GET requests to actual pages
   if (req.method !== 'GET') return NextResponse.next();
 
@@ -44,7 +59,7 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   event.waitUntil(
     fetch(trackUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', [TRACK_KEY_HEADER]: await trackKey() },
       body: JSON.stringify(analyticsData),
     }).catch((err) => console.error("Tracking error:", err))
   );
@@ -61,8 +76,8 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
-     * - wp-admin (admin dashboard)
+     * wp-admin is included so the admin session is checked on the server.
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|wp-admin|login).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico|login).*)',
   ],
 };

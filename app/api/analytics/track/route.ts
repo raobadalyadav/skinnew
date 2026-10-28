@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Analytics } from "@/models/Analytics";
 import mongoose from "mongoose";
+import { trackKey, TRACK_KEY_HEADER } from "@/lib/track-key";
+
+const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : undefined);
 
 const connectDB = async () => {
   if (mongoose.connection.readyState === 1) return;
@@ -8,6 +11,11 @@ const connectDB = async () => {
 };
 
 export async function POST(req: NextRequest) {
+  // Only our proxy may write analytics: a public endpoint let anyone flood it, and the cleanup
+  // below would then delete the real records.
+  if (req.headers.get(TRACK_KEY_HEADER) !== (await trackKey())) {
+    return NextResponse.json({ success: false }, { status: 403 });
+  }
   try {
     await connectDB();
     const body = await req.json();
@@ -36,17 +44,17 @@ export async function POST(req: NextRequest) {
     else if (ua.includes("firefox") || ua.includes("fxios")) browser = "Firefox";
 
     const analyticsData = {
-      ipAddress: body.ipAddress || "Unknown",
-      userAgent: body.userAgent,
+      ipAddress: clip(body.ipAddress, 64) || "Unknown",
+      userAgent: clip(body.userAgent, 512),
       deviceType,
       os,
       browser,
-      referrer: body.referrer || "Direct",
-      url: body.url,
-      pathname: body.pathname,
-      utmSource: body.utmSource,
-      utmMedium: body.utmMedium,
-      utmCampaign: body.utmCampaign,
+      referrer: clip(body.referrer, 512) || "Direct",
+      url: clip(body.url, 1024),
+      pathname: clip(body.pathname, 512),
+      utmSource: clip(body.utmSource, 120),
+      utmMedium: clip(body.utmMedium, 120),
+      utmCampaign: clip(body.utmCampaign, 120),
     };
 
     await Analytics.create(analyticsData);
@@ -61,6 +69,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error: any) {
     console.error("Analytics Tracking Error:", error);
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    return NextResponse.json({ success: false }, { status: 500 });
   }
 }

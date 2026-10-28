@@ -15,6 +15,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import multer from "multer";
+import { isRateLimited, requireStaff, tooManyRequests } from "@/lib/security";
 
 // Configure Cloudinary
 cloudinary.config({
@@ -59,6 +60,10 @@ async function uploadBufferToCloudinary(
 }
 
 export async function POST(req: NextRequest) {
+  // Staff only: uploads go to the paid Cloudinary account
+  const denied = await requireStaff();
+  if (denied) return denied;
+  if (isRateLimited(req, "upload", 60, 10 * 60_000)) return tooManyRequests();
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { sanitizeRichText } from "@/lib/security";
 import { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
@@ -150,7 +151,7 @@ export default async function BlogDetailPage({ params }: Props) {
           prose-img:rounded-2xl prose-img:shadow-lg prose-img:w-full
           prose-blockquote:border-l-primary prose-blockquote:bg-muted/30 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-foreground
           selection:bg-primary/20"
-          dangerouslySetInnerHTML={{ __html: blog.content.replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
+          dangerouslySetInnerHTML={{ __html: sanitizeRichText(blog.content).replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
         />
 
         {/* ── Author Bio Block ──────────────────────────────────────────────────── */}

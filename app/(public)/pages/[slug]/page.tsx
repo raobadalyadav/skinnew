@@ -1,4 +1,5 @@
 import { Page } from "@/models/Page";
+import { sanitizeRichText } from "@/lib/security";
 import mongoose from "mongoose";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -50,7 +51,7 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
         </h1>
         <div 
           className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-serif prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
-          dangerouslySetInnerHTML={{ __html: page.content.replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
+          dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.content).replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }}
         />
       </div>
     </main>

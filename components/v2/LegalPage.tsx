@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import dbConnect from "@/lib/db";
 import { Page } from "@/models/Page";
+import { sanitizeRichText } from "@/lib/security";
 import { Body, Display, Eyebrow } from "./ui";
 
 // Design's legal-page shell (pg-hero + pg-body) around the live policy text from the DB,
@@ -25,7 +26,7 @@ export default async function LegalPage({ slug }: { slug: string }) {
         <Body className="mt-4 text-taupe">Last updated: {updated}</Body>
       </div>
       <div className={`mx-auto max-w-[780px] px-[5vw] pb-20 pt-14 ${prose}`}
-        dangerouslySetInnerHTML={{ __html: page.content.replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }} />
+        dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.content).replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>") }} />
     </main>
   );
 }

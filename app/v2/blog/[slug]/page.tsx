@@ -3,11 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { getPost, getPosts, TOPIC_LABEL } from "@/lib/v2/blog";
+import { sanitizeRichText } from "@/lib/security";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import CopyLinkButton from "@/components/v2/CopyLinkButton";
 import { Display, Eyebrow, Label, Photo, PillLink } from "@/components/v2/ui";
 
 // Ported from design blog-acne-treatment-at-home-delhi.html, driven by published DB posts.
+
+// Cache each article for 5 minutes (was a DB hit on every request, incl. random slugs)
+export const revalidate = 300;
+// Empty list = render each article on first visit, then serve it from cache (ISR)
+export function generateStaticParams() {
+  return [];
+}
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,7 +31,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/
 // Demote <h1> (the page owns it), give every <h2> an id, and collect them for the table of contents
 function prepare(content: string) {
   const toc: { id: string; text: string }[] = [];
-  const html = content
+  const html = sanitizeRichText(content)
     .replace(/<h1/gi, "<h2").replace(/<\/h1>/gi, "</h2>")
     .replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs: string, inner: string) => {
       const text = inner.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();

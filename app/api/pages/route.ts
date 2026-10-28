@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Page } from "@/models/Page";
 import mongoose from "mongoose";
+import { requireStaff } from "@/lib/security";
 
 const connectDB = async () => {
   if (mongoose.connection.readyState === 1) return;
@@ -8,6 +9,8 @@ const connectDB = async () => {
 };
 
 export async function GET(req: NextRequest) {
+  const denied = await requireStaff();
+  if (denied) return denied;
   try {
     await connectDB();
     const url = new URL(req.url);
@@ -27,16 +30,19 @@ export async function GET(req: NextRequest) {
       meta: { currentPage: page, totalPages, totalCount } 
     }, { status: 200 });
   } catch (error: any) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    console.error("[PAGES_API_ERROR]", error);
+    return NextResponse.json({ success: false, message: "Something went wrong." }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireStaff();
+  if (denied) return denied;
   try {
     await connectDB();
     const { title, slug, content, seoTitle, seoDescription, isActive } = await req.json();
 
-    if (!title || !slug || !content) {
+    if (typeof title !== "string" || typeof slug !== "string" || typeof content !== "string" || !title || !slug || !content) {
       return NextResponse.json({ success: false, message: "Missing required fields" }, { status: 400 });
     }
 
@@ -56,6 +62,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, page: newPage }, { status: 201 });
   } catch (error: any) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    console.error("[PAGES_API_ERROR]", error);
+    return NextResponse.json({ success: false, message: "Something went wrong." }, { status: 500 });
   }
 }

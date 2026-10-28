@@ -1,4 +1,6 @@
 import { createYoga, createSchema } from "graphql-yoga";
+import { GraphQLError } from "graphql";
+import { getStaff, type Staff } from "@/lib/security";
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import Category from "@/models/Category";
@@ -40,7 +42,7 @@ const typeDefs = `
   type User {
     id: ID!
     name: String!
-    email: String!
+    email: String # null for anonymous callers
     role: String
     isActive: Boolean
     createdAt: String
@@ -520,6 +522,7 @@ const resolvers = {
 
   User: {
     id: (doc: any) => doc._id?.toString() ?? doc.id,
+    email: (doc: { email?: string }, _: unknown, ctx: Ctx) => (ctx.staff ? doc.email : null),
   },
 
   // ─── Query Resolvers ───────────────────────────────────────────────────────
@@ -568,10 +571,11 @@ const resolvers = {
     },
 
     // Blog queries
-    getBlogs: async (_: any, { status, categoryId, page = 1, limit = 10 }: any) => {
+    getBlogs: async (_: any, { status, categoryId, page = 1, limit = 10 }: any, ctx: Ctx) => {
       await dbConnect();
       const filter: any = {};
       if (status) filter.status = status;
+      if (!ctx.staff) filter.status = "PUBLISHED"; // drafts are staff-only
       if (categoryId) {
         const result = await Category.aggregate([
           { $match: { _id: new (await import("mongoose")).default.Types.ObjectId(categoryId) } },
@@ -608,9 +612,9 @@ const resolvers = {
       return { data, meta: { currentPage: page, totalPages: Math.ceil(totalCount / limit) || 1, totalCount } };
     },
 
-    getBlogBySlug: async (_: any, { slug }: any) => {
+    getBlogBySlug: async (_: any, { slug }: any, ctx: Ctx) => {
       await dbConnect();
-      return Blog.findOne({ slug })
+      return Blog.findOne(ctx.staff ? { slug } : { slug, status: "PUBLISHED" })
         .populate("author", "name email role")
         .populate("categories");
     },
@@ -623,11 +627,12 @@ const resolvers = {
     },
 
     // Service queries
-    getServices: async (_: any, { category, isActive, page = 1, limit = 10 }: any) => {
+    getServices: async (_: any, { category, isActive, page = 1, limit = 10 }: any, ctx: Ctx) => {
       await dbConnect();
       const filter: any = {};
       if (category) filter.category = category;
       if (isActive !== undefined) filter.isActive = isActive;
+      if (!ctx.staff) filter.isActive = true; // inactive services are staff-only
       
       const skip = (page - 1) * limit;
       const [data, totalCount] = await Promise.all([
@@ -641,9 +646,9 @@ const resolvers = {
       await dbConnect();
       return Service.findById(id);
     },
-    getServiceBySlug: async (_: any, { slug }: any) => {
+    getServiceBySlug: async (_: any, { slug }: any, ctx: Ctx) => {
       await dbConnect();
-      return Service.findOne({ slug });
+      return Service.findOne(ctx.staff ? { slug } : { slug, isActive: true });
     },
 
     // Consultation queries
@@ -930,19 +935,45 @@ const resolvers = {
   },
 };
 
+// ── Access control ───────────────────────────────────────────────────────────
+// The public site only reads published content (v1 /blog/[slug] uses getBlogBySlug server-side).
+// Everything else — leads, subscribers, analytics, users and every mutation — needs a signed-in
+// staff session; user management needs ADMIN.
+type Ctx = { staff: Staff | null };
+const PUBLIC_FIELDS = new Set([
+  "getCategories", "getCategoryTree", "getCategory", "getCategoryBySlug", "getSubcategories", "getCategoryAncestors",
+  "getBlogs", "getBlogBySlug", "getServices", "getServiceBySlug", "getTransformations", "getTransformationById",
+]);
+const ADMIN_FIELDS = new Set(["getUsers", "getUserById", "createUser", "updateUser", "deleteUser"]);
+
+type Resolver = (parent: unknown, args: Record<string, unknown>, ctx: Ctx, info: unknown) => unknown;
+function guard(name: string, fn: Resolver): Resolver {
+  if (PUBLIC_FIELDS.has(name)) return fn;
+  return (parent, args, ctx, info) => {
+    if (!ctx.staff) throw new GraphQLError("Unauthorized", { extensions: { code: "UNAUTHENTICATED", http: { status: 401 } } });
+    if (ADMIN_FIELDS.has(name) && ctx.staff.role !== "ADMIN") throw new GraphQLError("Forbidden", { extensions: { code: "FORBIDDEN", http: { status: 403 } } });
+    return fn(parent, args, ctx, info);
+  };
+}
+for (const type of ["Query", "Mutation"] as const) {
+  const fields = resolvers[type] as unknown as Record<string, Resolver>;
+  for (const name of Object.keys(fields)) fields[name] = guard(name, fields[name]);
+}
+
 const schema = createSchema({ typeDefs, resolvers });
 
-const { handleRequest } = createYoga({
+const { handleRequest } = createYoga<Ctx>({
   schema,
   graphqlEndpoint: "/api/graphql",
   fetchAPI: { Response },
-  maskedErrors: false,
+  // Hide internal error details (DB messages, stack traces); GraphQLErrors thrown above still show.
+  maskedErrors: true,
+  graphiql: false,
 });
 
-export async function GET(request: Request) {
-  return handleRequest(request, {});
+async function handle(request: Request) {
+  return handleRequest(request, { staff: await getStaff() } satisfies Ctx);
 }
 
-export async function POST(request: Request) {
-  return handleRequest(request, {});
-}
+export const GET = handle;
+export const POST = handle;

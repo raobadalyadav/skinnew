@@ -3,11 +3,15 @@
 
 export const SITE_FLAGS = {
   /** Main navigation bar on every page. */
-  showHeader: true,
+  showHeader: false,
   /** About / Blog / Services / Magazines / Science links. When false the bar keeps only logo, Home, HIM–HER, Book Now. */
   showFullNav: false,
+  /** Whole footer. When false nothing below the page content renders. */
+  showFooter: false,
   /** Footer newsletter + link columns. When false only the legal strip (© and policy links) shows. */
   showFullFooter: true,
+  /** Auto-appearing consultation popup (page load + every 2 minutes). */
+  autoConsultationPopup: false,
   footer: {
     /** "Navigation" link column. */
     navigation: false,
@@ -25,6 +29,8 @@ export const SITE_FLAGS = {
     moveBanner: false,
     /** ₹500 consultation booking section. */
     consultationFee: true,
+    /** Hero scroll animation frames. From ~50 onwards the capture dissolves into a full-screen syringe banner. */
+    heroFrameCount: 48,
   },
 } as const;
 

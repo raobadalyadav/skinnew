@@ -10,27 +10,10 @@ const FIRST_SHOW_DELAY_MS = 6 * 1000;   // first popup, shortly after the site l
 const REPEAT_INTERVAL_MS = 2 * 60 * 1000; // then every 2 minutes
 const STORAGE_KEY = "sbs_booking_popup_done";
 
-const CONCERN_OPTIONS = [
-  "Acne - All Types",
-  "Pigmentation",
-  "Acne Scars",
-  "HIFU - Non Invasive Fat loss Program",
-  "Pigmented Areas Care Program",
-  "Stretch Marks Healing Program",
-  "Hair Loss",
-  "Hair Growth",
-  "Hair Loss + Hair Growth",
-  "Fat loss (Inch loss) Program",
-  "Weight loss Program",
-  "Reversal of All Symptoms Program",
-  "Reversal of Symptoms + Fat loss",
-];
-
 export default function BookingPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [stopShowing, setStopShowing] = useState(false);
-  const [selectedConcern, setSelectedConcern] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -77,7 +60,7 @@ export default function BookingPopup() {
     e.preventDefault();
     setError("");
 
-    if (!formData.name || !formData.email || !formData.phone || !selectedConcern) {
+    if (!formData.name || !formData.email || !formData.phone) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -89,7 +72,7 @@ export default function BookingPopup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          serviceOfInterest: selectedConcern,
+          serviceOfInterest: "Consultation enquiry",
         }),
       });
       const data = await res.json();
@@ -196,18 +179,6 @@ export default function BookingPopup() {
                       className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-4 py-3 rounded-xl text-sm transition-all outline-none"
                     />
                   </div>
-                  <select
-                    required
-                    value={selectedConcern}
-                    onChange={(e) => setSelectedConcern(e.target.value)}
-                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-4 py-3 rounded-xl text-sm transition-all outline-none appearance-none"
-                  >
-                    <option value="" disabled>Concern of Interest...</option>
-                    {CONCERN_OPTIONS.map((concern) => (
-                      <option key={concern} value={concern}>{concern}</option>
-                    ))}
-                  </select>
-
                   {error && <p className="text-red-500 text-xs font-medium">{error}</p>}
 
                   <button

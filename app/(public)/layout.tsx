@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingPopup from "@/components/BookingPopup";
+import NoHeaderOffset from "@/components/NoHeaderOffset";
 import { SITE_FLAGS } from "@/lib/site-flags";
 
 export default function PublicLayout({
@@ -12,9 +13,9 @@ export default function PublicLayout({
   return (
     <>
       {SITE_FLAGS.showHeader && <Navbar />}
-      {children}
-      <Footer legalOnly={!SITE_FLAGS.showFullFooter} />
-      <BookingPopup />
+      {SITE_FLAGS.showHeader ? children : <NoHeaderOffset>{children}</NoHeaderOffset>}
+      {SITE_FLAGS.showFooter && <Footer legalOnly={!SITE_FLAGS.showFullFooter} />}
+      {SITE_FLAGS.autoConsultationPopup && <BookingPopup />}
     </>
   );
 }

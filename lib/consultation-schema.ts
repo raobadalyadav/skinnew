@@ -22,12 +22,11 @@ export const consultationSchema = z
     concern: text(200),
     areaOfConcern: text(200),
     callbackTime: text(100),
-  })
-  .refine((v) => !v.concern || v.message.length > 0, { path: ["message"], message: "Please tell us about your concern." });
+  });
 
 export const FIELD_MESSAGES: Record<string, string> = {
   name: "Please enter your name.",
   phone: "Please enter a valid phone number.",
   email: "Please enter a valid email address.",
-  message: "Please tell us about your concern.",
+  message: "Please keep your message under 3000 characters.",
 };

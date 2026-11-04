@@ -5,9 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { SITE_FLAGS } from "@/lib/site-flags";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,7 +16,8 @@ export default function Hero() {
   const chevronRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  const frameCount = 170; // 170 frames extracted via FFmpeg
+  // The capture dissolves into a full-screen syringe banner from frame ~50; the scrub stops before it.
+  const frameCount = SITE_FLAGS.home.heroFrameCount;
 
   useEffect(() => {
     if (typeof window === "undefined" || !canvasRef.current || !containerRef.current) return;
@@ -60,7 +59,7 @@ export default function Hero() {
       scrollTrigger: {
         trigger: containerRef.current, // Outer container triggers the scroll
         start: "top top",
-        end: "+=500%",
+        end: `+=${Math.round((frameCount - 1) * 2.96)}%`, // ~2.96% of scroll per frame
         scrub: 0.5,
         pin: true, // Pin the outer container
         pinSpacing: true,
@@ -114,11 +113,11 @@ export default function Hero() {
     <div className="relative w-full overflow-hidden bg-background z-0">
       <div
         ref={containerRef}
-        className="relative h-[100vh] w-full flex flex-col pt-[100px] overflow-hidden bg-background"
+        className={`relative h-[100vh] w-full flex flex-col overflow-hidden bg-background ${SITE_FLAGS.showHeader ? "pt-[100px]" : "pt-0"}`}
       >
         {/* Canvas Video Background (Starts below Navbar) */}
         {/*       <div className="absolute inset-0 z-0 overflow-hidden"> */}
-        <div className="absolute top-[80px] md:top-[110px] inset-x-0 bottom-0 z-0 overflow-hidden">
+        <div className={`absolute inset-x-0 bottom-0 z-0 overflow-hidden ${SITE_FLAGS.showHeader ? "top-[80px] md:top-[110px]" : "top-0"}`}>
           <canvas
             ref={canvasRef}
             className="absolute inset-0 w-full h-full object-cover"
@@ -153,25 +152,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.1, ease: "easeOut" }}
-              className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg mb-10 hidden sm:block drop-shadow-md"
+              className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg mb-0 hidden sm:block drop-shadow-md"
             >
               Experience the pinnacle of at-home clinical aesthetics. Skins by Srishti delivers premium, non-invasive therapies—from Vegan Stem Cell IV therapy to HIFU and advanced fat-loss protocols—directly to your doorstep across Delhi NCR.
             </motion.p>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.3 }}
-            >
-              <Link
-                href="/services"
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "border-white/40 text-white bg-transparent text-[10px] md:text-[11px] font-bold tracking-[0.2em] px-6 md:px-8 py-3.5 h-auto rounded-full no-underline transition-all text-black bg-white hover:bg-[#D3AD72] hover:text-white"
-                )}
-              >
-                EXPLORE SERVICES
-              </Link>
-            </motion.div>
           </div>
         </div>
 

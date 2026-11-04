@@ -42,7 +42,7 @@ export default function GlobalError({
         </div>
       </div>
 
-      <Footer legalOnly={!SITE_FLAGS.showFullFooter} />
+      {SITE_FLAGS.showFooter && <Footer legalOnly={!SITE_FLAGS.showFullFooter} />}
     </main>
   );
 }

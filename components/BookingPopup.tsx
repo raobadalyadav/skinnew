@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { X, Loader2, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { CONSULTATION_FEE_INR } from "@/lib/site-flags";
 
 const FIRST_SHOW_DELAY_MS = 6 * 1000;   // first popup, shortly after the site loads
 const REPEAT_INTERVAL_MS = 2 * 60 * 1000; // then every 2 minutes
@@ -168,13 +169,13 @@ export default function BookingPopup() {
             ) : (
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-primary text-[10px] font-bold uppercase tracking-[0.25em] mb-4">
-                  <Sparkles size={12} className="fill-current" /> Complimentary Consultation
+                  <Sparkles size={12} className="fill-current" /> Personal Consultation · ₹{CONSULTATION_FEE_INR}
                 </div>
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-tight mb-2">
                   Reserve Your Consultation
                 </h3>
                 <p className="text-muted-foreground text-sm mb-6">
-                  Let our specialists design a protocol tailored to you — no obligation.
+                  Let our specialists design a protocol tailored to you. A ₹{CONSULTATION_FEE_INR} fee applies to reserve your slot.
                 </p>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">

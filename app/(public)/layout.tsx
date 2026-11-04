@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingPopup from "@/components/BookingPopup";
+import { SITE_FLAGS } from "@/lib/site-flags";
 
 export default function PublicLayout({
   children,
@@ -10,9 +11,9 @@ export default function PublicLayout({
 }) {
   return (
     <>
-      <Navbar />
+      {SITE_FLAGS.showHeader && <Navbar />}
       {children}
-      <Footer />
+      <Footer legalOnly={!SITE_FLAGS.showFullFooter} />
       <BookingPopup />
     </>
   );

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Loader2, ArrowUpRight, Sparkles, CheckCircle2, Stethoscope } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { findConcern } from "@/lib/concerns";
+import { CONSULTATION_FEE_INR } from "@/lib/site-flags";
 
 const CALLBACK_TIMES = ["Morning (9am – 12pm)", "Afternoon (12pm – 4pm)", "Evening (4pm – 8pm)"];
 
@@ -164,7 +165,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-muted-foreground text-lg leading-relaxed mb-10 font-light max-w-md"
         >
-          Our clinical experts will carefully assess your needs and design a personalized protocol tailored precisely to your goals.
+          Our clinical experts will carefully assess your needs and design a personalized protocol tailored precisely to your goals. A ₹{CONSULTATION_FEE_INR} fee applies to reserve your consultation.
         </motion.p>
 
         <motion.div

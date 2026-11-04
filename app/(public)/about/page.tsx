@@ -88,16 +88,16 @@ export default function AboutPage() {
 
           <motion.div variants={fadeUp} className="text-muted-foreground space-y-6 text-sm md:text-base leading-relaxed max-w-xl">
             <p className="text-foreground font-medium text-lg border-l-2 border-primary pl-4">
-              At Skins By Srishti, beauty is not viewed as a temporary enhancement — it is a reflection of holistic wellness, scientific innovation, and personalized care. Founded by Srishti, a distinguished cosmetology and aesthetic wellness professional, the practice is dedicated to helping individuals achieve healthier skin, graceful aging, and enhanced confidence through evidence-based treatments and bespoke wellness protocols.
+              At Skins By Srishti, beauty is not viewed as a temporary enhancement — it is a reflection of holistic wellness, scientific innovation, and personalized care. Founded by Srishti, a distinguished cosmetology and aesthetic wellness professional, the practice is dedicated to helping individuals achieve healthier skin, graceful aging, and enhanced confidence through evidence-based therapies and bespoke wellness protocols.
             </p>
             <p>
               With a deep understanding of advanced cosmetology, regenerative aesthetics, skin rejuvenation, anti-aging therapies, and wellness optimization, Srishti has built a reputation for delivering highly personalized experiences tailored to the unique needs of every client. Her approach combines cutting-edge technology, medical-grade protocols, and a profound commitment to natural-looking results.
             </p>
             <p>
-              Serving an exclusive clientele that includes entrepreneurs, corporate leaders, professionals, celebrities, and discerning individuals, Srishti believes that true transformation begins from within. Every consultation, treatment, and wellness program is thoughtfully curated to support long-term skin health, vitality, and overall well-being.
+              Serving an exclusive clientele that includes entrepreneurs, corporate leaders, professionals, celebrities, and discerning individuals, Srishti believes that true transformation begins from within. Every consultation, therapy, and wellness program is thoughtfully curated to support long-term skin health, vitality, and overall well-being.
             </p>
             <p>
-              From advanced skin rejuvenation and aesthetic treatments to premium wellness therapies and regenerative protocols, Skins By Srishti represents a new era of luxury self-care — where science meets sophistication and every client receives the highest standard of personalized attention.
+              From advanced skin rejuvenation and aesthetic care to premium wellness therapies and regenerative protocols, Skins By Srishti represents a new era of luxury self-care — where science meets sophistication and every client receives the highest standard of personalized attention.
             </p>
           </motion.div>
 
@@ -169,7 +169,7 @@ export default function AboutPage() {
                 Inspired by founder Srishti's own journey of overcoming PCOD, metabolic challenges like — Thyroid issues, Diabetes, Fatty Liver, skin concerns (Dark, Active acne, Scars etc.), and lifestyle-related health issues, we believe that true transformation begins from within. Our purpose is to address not only the visible signs of aging and skin concerns but also the underlying factors that influence overall health, vitality, and well-being.
               </p>
               <p>
-                Through personalized care, advanced technologies, evidence-based treatments, and a commitment to excellence, we strive to deliver transformative experiences that help our clients look better, feel stronger, and live healthier.
+                Through personalized care, advanced technologies, evidence-based therapies, and a commitment to excellence, we strive to deliver transformative experiences that help our clients look better, feel stronger, and live healthier.
               </p>
               <p>
                 We are dedicated to redefining modern aesthetics by creating a space where beauty meets wellness, luxury meets science, and every individual is empowered to become the most confident and healthiest version of themselves.
@@ -201,7 +201,7 @@ export default function AboutPage() {
                 We are India's first aesthetics brand to introduce Vegan Stem Cell (Placenta)— it's the first time Indians are getting 100% Vegan, 100% Cruelty free, 100% Safe and a 1000% Effective Stem Cells (brilliantly derived from Orchid flowers & Apple) which have the power to regenerate cells: the building blocks of life!
               </p>
               <p>
-                We envision a future where beauty is no longer defined by appearance alone but is recognized as a reflection of overall wellness, vitality, and self-care. Through continuous innovation, scientific excellence, and personalized treatment experiences, we aspire to redefine the standards of modern aesthetics and preventive wellness.
+                We envision a future where beauty is no longer defined by appearance alone but is recognized as a reflection of overall wellness, vitality, and self-care. Through continuous innovation, scientific excellence, and personalized care experiences, we aspire to redefine the standards of modern aesthetics and preventive wellness.
               </p>
               <p>
                 Our vision is to create a world where every individual has access to holistic, evidence-based solutions that enhance not only how they look, but how they feel, perform, and live — enabling healthier, happier, and more confident lives.

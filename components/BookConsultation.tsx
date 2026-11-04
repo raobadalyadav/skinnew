@@ -14,7 +14,7 @@ const CONCERN_OPTIONS = [
   "Pigmentation",
   "Acne Scars",
   "HIFU - Non Invasive Fat loss Program",
-  "Treatment for Pigmented Areas",
+  "Pigmented Areas Care Program",
   "Stretch Marks Healing Program",
   "Hair Loss",
   "Hair Growth",
@@ -28,7 +28,7 @@ const CONCERN_OPTIONS = [
 function BookConsultationInner({ defaultService }: { defaultService?: string }) {
   const searchParams = useSearchParams();
 
-  // Structured booking context carried over from a treatment's detail page
+  // Structured booking context carried over from a service detail page
   const serviceId = defaultService ? undefined : searchParams.get("serviceId");
   const serviceName = defaultService || searchParams.get("serviceName");
   const serviceSlug = searchParams.get("serviceSlug") || "";
@@ -177,7 +177,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         >
           <h4 className="text-[10px] uppercase font-bold tracking-[0.2em] text-foreground mb-3">What to expect</h4>
           <ul className="space-y-3">
-            {["In-depth skin & hair analysis", "Personalized treatment roadmap", "Transparent pricing & sessions"].map((item, i) => (
+            {["In-depth skin & hair analysis", "Personalized care roadmap", "Transparent pricing & sessions"].map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
                 <CheckCircle2 size={16} className="text-primary shrink-0" />
                 <span>{item}</span>
@@ -329,7 +329,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Concern of Interest *</label>
                   <select
                     required
                     value={selectedConcern}

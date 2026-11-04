@@ -155,7 +155,7 @@ export default function Hero() {
               transition={{ duration: 1, delay: 1.1, ease: "easeOut" }}
               className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg mb-10 hidden sm:block drop-shadow-md"
             >
-              Experience the pinnacle of at-home clinical aesthetics. Skins by Srishti delivers premium, non-invasive treatments—from Vegan Stem Cell IV therapy to HIFU and advanced fat-loss protocols—directly to your doorstep across Delhi NCR.
+              Experience the pinnacle of at-home clinical aesthetics. Skins by Srishti delivers premium, non-invasive therapies—from Vegan Stem Cell IV therapy to HIFU and advanced fat-loss protocols—directly to your doorstep across Delhi NCR.
             </motion.p>
             <motion.div
               initial={{ opacity: 0 }}

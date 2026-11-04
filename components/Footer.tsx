@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle, Loader2 } from "lucide-react";
+import { SITE_FLAGS } from "@/lib/site-flags";
 import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaWhatsapp, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 
@@ -57,7 +58,7 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 Exclusive offers & wellness insights
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                New treatments, skin tips & members-only deals — delivered monthly.
+                New therapies, skin tips & members-only deals — delivered monthly.
               </p>
             </div>
 
@@ -128,6 +129,7 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
             </div>
 
             {/* Column 2: Navigation */}
+            {SITE_FLAGS.footer.navigation && (
             <div className="lg:col-span-2 lg:col-start-5">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
                 Navigation
@@ -155,8 +157,10 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 ))}
               </ul>
             </div>
+            )}
 
             {/* Column 3: Treatments */}
+            {SITE_FLAGS.footer.treatments && (
             <div className="lg:col-span-3">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
                 Treatments
@@ -181,6 +185,7 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 ))}
               </ul>
             </div>
+            )}
 
             {/* Column 4: Contact */}
             <div className="lg:col-span-3">

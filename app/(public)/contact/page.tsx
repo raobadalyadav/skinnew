@@ -12,7 +12,7 @@ export default function ContactPage() {
           Contact <span className="italic text-muted-foreground">Us.</span>
         </h1>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto font-light">
-          Have a question about our treatments or ready to begin your journey? Reach out to our concierge team.
+          Have a question about our therapies or ready to begin your journey? Reach out to our concierge team.
         </p>
       </div>
       

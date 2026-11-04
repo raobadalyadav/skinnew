@@ -127,7 +127,7 @@ export default function FounderPage() {
             </p>
 
             <p className="text-muted-foreground leading-loose">
-              Inspired by her journey and driven by a desire to help others facing similar challenges, Srishti dedicated her career to empowering individuals to achieve healthier skin, improved confidence, and enhanced well-being. Over the years, she refined her expertise in advanced cosmetology, regenerative aesthetics, anti-aging therapies, wellness optimization, and personalized treatment protocols.
+              Inspired by her journey and driven by a desire to help others facing similar challenges, Srishti dedicated her career to empowering individuals to achieve healthier skin, improved confidence, and enhanced well-being. Over the years, she refined her expertise in advanced cosmetology, regenerative aesthetics, anti-aging therapies, wellness optimization, and personalized care protocols.
             </p>
 
             <p className="text-foreground font-medium text-xl border-l-2 border-primary pl-6 my-12 italic leading-relaxed">
@@ -135,7 +135,7 @@ export default function FounderPage() {
             </p>
 
             <p className="text-muted-foreground leading-loose">
-              What sets Srishti apart is her ability to empathize with her clients on a deeply personal level. Having experienced her own struggles with PCOD-related skin and metabolic challenges, she understands that every transformation journey is unique. This perspective enables her to create highly personalized treatment plans that prioritize long-term wellness, natural-looking results, and sustainable outcomes.
+              What sets Srishti apart is her ability to empathize with her clients on a deeply personal level. Having experienced her own struggles with PCOD-related skin and metabolic challenges, she understands that every transformation journey is unique. This perspective enables her to create highly personalized care plans that prioritize long-term wellness, natural-looking results, and sustainable outcomes.
             </p>
 
             <p className="text-muted-foreground leading-loose">

@@ -15,7 +15,7 @@ const CONCERN_OPTIONS = [
   "Pigmentation",
   "Acne Scars",
   "HIFU - Non Invasive Fat loss Program",
-  "Treatment for Pigmented Areas",
+  "Pigmented Areas Care Program",
   "Stretch Marks Healing Program",
   "Hair Loss",
   "Hair Growth",

@@ -7,7 +7,13 @@ export const SITE_FLAGS = {
   /** About / Blog / Services / Magazines / Science links. When false the bar keeps only logo, Home, HIM–HER, Book Now. */
   showFullNav: false,
   /** Footer newsletter + link columns. When false only the legal strip (© and policy links) shows. */
-  showFullFooter: false,
+  showFullFooter: true,
+  footer: {
+    /** "Navigation" link column. */
+    navigation: false,
+    /** "Treatments" link column. */
+    treatments: false,
+  },
   home: {
     /** "Our Signature Therapies" image collage. */
     signatureSection: false,

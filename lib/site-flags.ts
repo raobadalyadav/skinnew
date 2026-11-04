@@ -3,11 +3,11 @@
 
 export const SITE_FLAGS = {
   /** Main navigation bar on every page. */
-  showHeader: false,
+  showHeader: true,
   /** About / Blog / Services / Magazines / Science links. When false the bar keeps only logo, Home, HIM–HER, Book Now. */
   showFullNav: false,
   /** Whole footer. When false nothing below the page content renders. */
-  showFooter: false,
+  showFooter: true,
   /** Footer newsletter + link columns. When false only the legal strip (© and policy links) shows. */
   showFullFooter: true,
   /** Auto-appearing consultation popup (page load + every 2 minutes). */

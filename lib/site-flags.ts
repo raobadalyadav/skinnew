@@ -29,8 +29,6 @@ export const SITE_FLAGS = {
     moveBanner: false,
     /** ₹500 consultation booking section. */
     consultationFee: true,
-    /** Hero scroll animation frames. From ~50 onwards the capture dissolves into a full-screen syringe banner. */
-    heroFrameCount: 48,
   },
 } as const;
 

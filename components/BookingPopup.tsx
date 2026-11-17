@@ -25,7 +25,7 @@ const CONCERN_OPTIONS = [
   "Reversal of Symptoms + Fat loss",
 ];
 
-export default function BookingPopup() {
+export default function BookingPopup({ fee }: { fee: number }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [stopShowing, setStopShowing] = useState(false);
@@ -89,9 +89,15 @@ export default function BookingPopup() {
         body: JSON.stringify({
           ...formData,
           serviceOfInterest: selectedConcern,
+          pay: "consultation",
         }),
       });
       const data = await res.json();
+      if (data.success && data.redirectUrl) {
+        localStorage.setItem(STORAGE_KEY, "true");
+        window.location.assign(data.redirectUrl); // PhonePe checkout; it returns to /payment/status
+        return;
+      }
       if (data.success) {
         setSubmitted(true);
         setStopShowing(true);
@@ -168,13 +174,13 @@ export default function BookingPopup() {
             ) : (
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-primary text-[10px] font-bold uppercase tracking-[0.25em] mb-4">
-                  <Sparkles size={12} className="fill-current" /> Complimentary Consultation
+                  <Sparkles size={12} className="fill-current" /> Consultation · ₹{fee.toLocaleString("en-IN")}
                 </div>
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-tight mb-2">
                   Reserve Your Consultation
                 </h3>
                 <p className="text-muted-foreground text-sm mb-6">
-                  Let our specialists design a protocol tailored to you — no obligation.
+                  Let our specialists design a protocol tailored to you. Secure payment via PhonePe — UPI, cards and net banking.
                 </p>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -216,7 +222,7 @@ export default function BookingPopup() {
                     {loading ? (
                       <Loader2 size={16} className="animate-spin" />
                     ) : (
-                      <>Book Now <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" /></>
+                      <>Pay ₹{fee.toLocaleString("en-IN")} & Book <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" /></>
                     )}
                   </button>
                 </form>

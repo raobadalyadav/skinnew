@@ -55,7 +55,6 @@ function BookConsultationInner({ defaultService, fee }: { defaultService?: strin
   const PAY_OPTIONS = [
     ...(fee ? [{ value: "consultation", label: `Pay ₹${fee.toLocaleString("en-IN")} consultation fee now` }] : []),
     ...(packagePrice > 0 ? [{ value: "package", label: `Pay full package ₹${packagePrice.toLocaleString("en-IN")} now` }] : []),
-    { value: "", label: "Pay later at the clinic" },
   ];
   // No fee passed (e.g. a page that doesn't offer payment) → the form stays a plain lead form
   const [pay, setPay] = useState(fee ? "consultation" : "");
@@ -384,7 +383,7 @@ function BookConsultationInner({ defaultService, fee }: { defaultService?: strin
                 </select>
               </div>
 
-              {PAY_OPTIONS.length > 1 && <fieldset className="flex flex-col gap-2">
+              {PAY_OPTIONS.length > 0 && <fieldset className="flex flex-col gap-2">
                 <legend className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1 mb-2">Payment</legend>
                 {PAY_OPTIONS.map((o) => (
                   <label key={o.value} className={`flex items-center gap-3 px-5 py-4 rounded-xl text-sm cursor-pointer border transition-all ${pay === o.value ? "bg-primary/5 border-primary/30" : "bg-muted/50 border-transparent"}`}>

@@ -11,6 +11,10 @@ const AUTH_URL = PROD
 const PG_BASE = PROD ? "https://api.phonepe.com/apis/pg" : "https://api-preprod.phonepe.com/apis/pg-sandbox";
 
 // INR. Set CONSULTATION_FEE in env to change it without a code change (redeploy needed).
+// PhonePe only accepts payments that return to the onboarded URL (localhost → INTERNAL_SECURITY_BLOCK_1).
+// The apex 308-redirects to www with the query intact.
+export const PAYMENT_RETURN_ORIGIN = process.env.PHONEPE_RETURN_ORIGIN || "https://skinsbysrishti.com";
+
 export const CONSULTATION_FEE = Number(process.env.CONSULTATION_FEE) || 2899;
 
 let token: { value: string; expiresAt: number } | undefined;

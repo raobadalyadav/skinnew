@@ -3,11 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, ArrowUpRight, ArrowRight, MailOpen, MessageCircle, Loader2 } from "lucide-react";
-import { SITE_FLAGS } from "@/lib/site-flags";
 import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaWhatsapp, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 
-export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = {}) {
+export default function Footer() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
@@ -43,11 +42,9 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
 
   return (
     <>
-      <footer className={`w-full bg-background border-t border-border/40 text-foreground pb-8 px-6 md:px-16 overflow-hidden ${legalOnly ? "pt-2" : "pt-16 md:pt-24"}`}>
+      <footer className="w-full bg-background border-t border-border/40 text-foreground pt-16 md:pt-24 pb-8 px-6 md:px-16 overflow-hidden">
         <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col gap-16">
 
-          {/* Newsletter + link columns — hidden while SITE_FLAGS.showFullFooter is false */}
-          {!legalOnly && (<>
           {/* Newsletter Section */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 border-b border-border/20 pb-16">
             <div className="flex flex-col gap-2 max-w-xl">
@@ -58,7 +55,7 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 Exclusive offers & wellness insights
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                New therapies, skin tips & members-only deals — delivered monthly.
+                New treatments, skin tips & members-only deals — delivered monthly.
               </p>
             </div>
 
@@ -129,7 +126,6 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
             </div>
 
             {/* Column 2: Navigation */}
-            {SITE_FLAGS.footer.navigation && (
             <div className="lg:col-span-2 lg:col-start-5">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
                 Navigation
@@ -157,10 +153,8 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 ))}
               </ul>
             </div>
-            )}
 
             {/* Column 3: Treatments */}
-            {SITE_FLAGS.footer.treatments && (
             <div className="lg:col-span-3">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.15em] text-foreground mb-8">
                 Treatments
@@ -185,7 +179,6 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
                 ))}
               </ul>
             </div>
-            )}
 
             {/* Column 4: Contact */}
             <div className="lg:col-span-3">
@@ -228,10 +221,8 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
             </div>
           </div>
 
-          </>)}
-
           {/* Bottom Bar */}
-          <div className={`flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] tracking-wider text-muted-foreground pb-4 ${legalOnly ? "pt-6" : "border-t border-border/20 pt-8 mt-4"}`}>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] tracking-wider text-muted-foreground border-t border-border/20 pt-8 pb-4 mt-4">
             <p className="order-2 md:order-1 text-center md:text-left">
               &copy; 2026 Skins By Srishti. All rights reserved.
             </p>
@@ -240,11 +231,9 @@ export default function Footer({ legalOnly = false }: { legalOnly?: boolean } = 
               <Link href="/pages/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
               <Link href="/pages/refund-policy" className="hover:text-primary transition-colors">Refund Policy</Link>
             </div>
-            {!legalOnly && (
-              <p className="order-3 flex items-center gap-2">
-                Made with <span className="text-destructive text-sm">♥</span> in India
-              </p>
-            )}
+            <p className="order-3 flex items-center gap-2">
+              Made with <span className="text-destructive text-sm">♥</span> in India
+            </p>
           </div>
         </div>
 

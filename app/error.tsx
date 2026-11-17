@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { SITE_FLAGS } from "@/lib/site-flags";
 import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,7 +20,7 @@ export default function GlobalError({
 
   return (
     <main className="min-h-screen overflow-x-hidden flex flex-col pt-[100px]">
-      {SITE_FLAGS.showHeader && <Navbar />}
+      <Navbar />
       
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center">
         <p className="text-red-500 text-xs uppercase tracking-[0.3em] font-bold mb-4">System Error</p>
@@ -42,7 +41,7 @@ export default function GlobalError({
         </div>
       </div>
 
-      {SITE_FLAGS.showFooter && <Footer legalOnly={!SITE_FLAGS.showFullFooter} />}
+      <Footer />
     </main>
   );
 }

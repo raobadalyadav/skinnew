@@ -49,7 +49,7 @@ export const CONCERNS: Record<string, ConcernCard[]> = {
     {
       id: "pigmented-areas",
       imageFrom: "carbon-facial-laser-body",
-      title: "Pigmented Areas Care Program",
+      title: "Treatment for Pigmented Areas",
       blurb: "Even out darkened skin on the body.",
       areas: ["Dark Neck", "Dark Underarms", "Dark Pubic Area", "Dark Back"],
     },

@@ -9,7 +9,6 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { useGender } from "@/context/GenderContext";
-import { SITE_FLAGS } from "@/lib/site-flags";
 const navLinks = [
   { name: "HOME", href: "/" },
   { name: "ABOUT", href: "/about" },
@@ -18,10 +17,6 @@ const navLinks = [
   { name: "MAGAZINES", href: "/magazines" },
   { name: "SCIENCE", href: "/science" },
 ];
-
-// Link names hidden while SITE_FLAGS.showFullNav is false (logo, Home, HIM–HER, Book Now stay)
-const HIDDEN_NAV = ["ABOUT", "BLOG", "SERVICES", "MAGAZINES", "SCIENCE"];
-const visibleNavLinks = navLinks.filter((l) => SITE_FLAGS.showFullNav || !HIDDEN_NAV.includes(l.name));
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +55,7 @@ export default function Navbar() {
           transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
           className="hidden lg:flex items-center gap-10"
         >
-          {visibleNavLinks.map((link, i) => (
+          {navLinks.map((link, i) => (
             <Link
               key={link.name}
               href={link.href}
@@ -100,11 +95,9 @@ export default function Navbar() {
               </span>
             </div>
             {/* Mobile-only: SERVICES text link (desktop already has it in the centre nav) */}
-            {SITE_FLAGS.showFullNav && (
             <Link href="/services" className="lg:hidden text-[9px] md:text-[10px] font-bold tracking-[0.1em] text-foreground hover:text-primary transition-colors">
               SERVICES
             </Link>
-            )}
           </div>
 
           {/* BOOK NOW visible on ALL devices */}
@@ -148,7 +141,7 @@ export default function Navbar() {
             </button>
 
             <div className="flex flex-col items-center gap-10">
-              {visibleNavLinks.map((link, i) => (
+              {navLinks.map((link, i) => (
                 <motion.div
                   key={link.name}
                   initial={{ opacity: 0, y: 20 }}

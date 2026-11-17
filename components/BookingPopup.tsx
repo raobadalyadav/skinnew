@@ -4,16 +4,32 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { X, Loader2, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
-import { CONSULTATION_FEE_INR } from "@/lib/site-flags";
 
 const FIRST_SHOW_DELAY_MS = 6 * 1000;   // first popup, shortly after the site loads
 const REPEAT_INTERVAL_MS = 2 * 60 * 1000; // then every 2 minutes
 const STORAGE_KEY = "sbs_booking_popup_done";
 
+const CONCERN_OPTIONS = [
+  "Acne - All Types",
+  "Pigmentation",
+  "Acne Scars",
+  "HIFU - Non Invasive Fat loss Program",
+  "Treatment for Pigmented Areas",
+  "Stretch Marks Healing Program",
+  "Hair Loss",
+  "Hair Growth",
+  "Hair Loss + Hair Growth",
+  "Fat loss (Inch loss) Program",
+  "Weight loss Program",
+  "Reversal of All Symptoms Program",
+  "Reversal of Symptoms + Fat loss",
+];
+
 export default function BookingPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [stopShowing, setStopShowing] = useState(false);
+  const [selectedConcern, setSelectedConcern] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -60,7 +76,7 @@ export default function BookingPopup() {
     e.preventDefault();
     setError("");
 
-    if (!formData.name || !formData.email || !formData.phone) {
+    if (!formData.name || !formData.email || !formData.phone || !selectedConcern) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -72,7 +88,7 @@ export default function BookingPopup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          serviceOfInterest: "Consultation enquiry",
+          serviceOfInterest: selectedConcern,
         }),
       });
       const data = await res.json();
@@ -152,13 +168,13 @@ export default function BookingPopup() {
             ) : (
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-primary text-[10px] font-bold uppercase tracking-[0.25em] mb-4">
-                  <Sparkles size={12} className="fill-current" /> Personal Consultation · ₹{CONSULTATION_FEE_INR}
+                  <Sparkles size={12} className="fill-current" /> Complimentary Consultation
                 </div>
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-tight mb-2">
                   Reserve Your Consultation
                 </h3>
                 <p className="text-muted-foreground text-sm mb-6">
-                  Let our specialists design a protocol tailored to you. A ₹{CONSULTATION_FEE_INR} fee applies to reserve your slot.
+                  Let our specialists design a protocol tailored to you — no obligation.
                 </p>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -179,6 +195,18 @@ export default function BookingPopup() {
                       className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-4 py-3 rounded-xl text-sm transition-all outline-none"
                     />
                   </div>
+                  <select
+                    required
+                    value={selectedConcern}
+                    onChange={(e) => setSelectedConcern(e.target.value)}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-4 py-3 rounded-xl text-sm transition-all outline-none appearance-none"
+                  >
+                    <option value="" disabled>Concern of Interest...</option>
+                    {CONCERN_OPTIONS.map((concern) => (
+                      <option key={concern} value={concern}>{concern}</option>
+                    ))}
+                  </select>
+
                   {error && <p className="text-red-500 text-xs font-medium">{error}</p>}
 
                   <button

@@ -5,14 +5,29 @@ import { motion } from "framer-motion";
 import { Loader2, ArrowUpRight, Sparkles, CheckCircle2, Stethoscope } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { findConcern } from "@/lib/concerns";
-import { CONSULTATION_FEE_INR } from "@/lib/site-flags";
 
 const CALLBACK_TIMES = ["Morning (9am – 12pm)", "Afternoon (12pm – 4pm)", "Evening (4pm – 8pm)"];
+
+const CONCERN_OPTIONS = [
+  "Acne - All Types",
+  "Pigmentation",
+  "Acne Scars",
+  "HIFU - Non Invasive Fat loss Program",
+  "Treatment for Pigmented Areas",
+  "Stretch Marks Healing Program",
+  "Hair Loss",
+  "Hair Growth",
+  "Hair Loss + Hair Growth",
+  "Fat loss (Inch loss) Program",
+  "Weight loss Program",
+  "Reversal of All Symptoms Program",
+  "Reversal of Symptoms + Fat loss",
+];
 
 function BookConsultationInner({ defaultService }: { defaultService?: string }) {
   const searchParams = useSearchParams();
 
-  // Structured booking context carried over from a service detail page
+  // Structured booking context carried over from a treatment's detail page
   const serviceId = defaultService ? undefined : searchParams.get("serviceId");
   const serviceName = defaultService || searchParams.get("serviceName");
   const serviceSlug = searchParams.get("serviceSlug") || "";
@@ -28,10 +43,12 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   // Concern-led lead flow: /contact?concern=<id>&area=<area>
   const concern = defaultService ? undefined : findConcern(searchParams.get("concern"));
   const initialArea = searchParams.get("area") || "";
-  const areaOfConcern = concern?.areas?.includes(initialArea)
-    ? initialArea
-    : concern?.areas?.[0] || "";
+  const [areaOfConcern, setAreaOfConcern] = useState(
+    concern?.areas?.includes(initialArea) ? initialArea : concern?.areas?.[0] || ""
+  );
   const [callbackTime, setCallbackTime] = useState("");
+
+  const [selectedConcern, setSelectedConcern] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -57,9 +74,11 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
       ? `${concern.title}${areaOfConcern ? ` — ${areaOfConcern}` : ""}`
       : hasLockedService
       ? `${serviceName}${variantName ? ` — ${variantName}` : ""}`
-      : "Other / Not Sure";
+      : selectedConcern || "Other / Not Sure";
 
-    const missing = !formData.name || !formData.phone || !formData.email;
+    const missing = concern
+      ? !formData.name || !formData.phone || !formData.message.trim()
+      : !formData.name || !formData.email || !formData.phone || (!hasLockedService && !selectedConcern);
     if (missing) {
       setError("Please fill in all required fields.");
       return;
@@ -100,6 +119,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
       if (data.success) {
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", message: "" });
+        setSelectedConcern("");
         setCallbackTime("");
       } else {
         setError(data.message || "Something went wrong.");
@@ -144,7 +164,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-muted-foreground text-lg leading-relaxed mb-10 font-light max-w-md"
         >
-          Our clinical experts will carefully assess your needs and design a personalized protocol tailored precisely to your goals. A ₹{CONSULTATION_FEE_INR} fee applies to reserve your consultation.
+          Our clinical experts will carefully assess your needs and design a personalized protocol tailored precisely to your goals.
         </motion.p>
 
         <motion.div
@@ -156,7 +176,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         >
           <h4 className="text-[10px] uppercase font-bold tracking-[0.2em] text-foreground mb-3">What to expect</h4>
           <ul className="space-y-3">
-            {["In-depth skin & hair analysis", "Personalized care roadmap", "Transparent pricing & sessions"].map((item, i) => (
+            {["In-depth skin & hair analysis", "Personalized treatment roadmap", "Transparent pricing & sessions"].map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
                 <CheckCircle2 size={16} className="text-primary shrink-0" />
                 <span>{item}</span>
@@ -251,9 +271,9 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address *</label>
+                <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Email Address {concern ? "(Optional)" : "*"}</label>
                 <input
-                  type="email" name="email" required
+                  type="email" name="email" required={!concern}
                   value={formData.email} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none"
                   placeholder="jane@example.com"
@@ -271,6 +291,19 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                       <p className="font-serif text-base font-medium text-foreground leading-snug">{concern.title}</p>
                     </div>
                   </div>
+                  {concern.areas && (
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="areaOfConcern" className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Area of Concern *</label>
+                      <select
+                        id="areaOfConcern" required
+                        value={areaOfConcern}
+                        onChange={(e) => setAreaOfConcern(e.target.value)}
+                        className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
+                      >
+                        {concern.areas.map((a) => <option key={a} value={a}>{a}</option>)}
+                      </select>
+                    </div>
+                  )}
                 </div>
               ) : hasLockedService ? (
                 <div className="flex flex-col gap-2">
@@ -293,14 +326,29 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                     </div>
                   </div>
                 </div>
-              ) : null}
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">Treatment of Interest *</label>
+                  <select
+                    required
+                    value={selectedConcern}
+                    onChange={(e) => setSelectedConcern(e.target.value)}
+                    className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none appearance-none"
+                  >
+                    <option value="" disabled>Select a concern...</option>
+                    {CONCERN_OPTIONS.map((concern) => (
+                      <option key={concern} value={concern}>{concern}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div className="flex flex-col gap-2">
                 <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1">
-                  Additional Notes (Optional)
+                  {concern ? "Tell us your concern in detail *" : "Additional Notes (Optional)"}
                 </label>
                 <textarea
-                  name="message" rows={4}
+                  name="message" rows={4} required={!!concern}
                   value={formData.message} onChange={handleChange}
                   className="w-full bg-muted/50 border border-transparent focus:bg-background focus:border-border px-5 py-4 rounded-xl text-sm transition-all outline-none resize-none"
                   placeholder={concern ? "How long, how severe, anything you have tried before..." : "Tell us a bit about your goals..."}
@@ -336,10 +384,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                   </span>
                 )}
               </button>
-              <p className="text-center text-[11px] text-muted-foreground mt-2">
-                A &#8377;{CONSULTATION_FEE_INR.toLocaleString("en-IN")} consultation fee is required to reserve your appointment.
-              </p>
-              <p className="text-center text-[10px] text-muted-foreground uppercase tracking-widest font-bold mt-1">
+              <p className="text-center text-[10px] text-muted-foreground uppercase tracking-widest font-bold mt-2">
                 Secure & Confidential
               </p>
 

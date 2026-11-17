@@ -2,12 +2,11 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { SITE_FLAGS } from "@/lib/site-flags";
 
 export default function NotFound() {
   return (
     <main className="min-h-screen overflow-x-hidden flex flex-col pt-[100px]">
-      {SITE_FLAGS.showHeader && <Navbar />}
+      <Navbar />
       
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center">
         <p className="text-[#2dd4bf] text-xs uppercase tracking-[0.3em] font-bold mb-4">Error 404</p>
@@ -23,7 +22,7 @@ export default function NotFound() {
         </Link>
       </div>
 
-      {SITE_FLAGS.showFooter && <Footer legalOnly={!SITE_FLAGS.showFullFooter} />}
+      <Footer />
     </main>
   );
 }

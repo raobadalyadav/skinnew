@@ -355,7 +355,7 @@ export default function CategoryClientView({ category, initialTreatments, concer
             className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-black dark:bg-white rounded-full hover:bg-black/90 dark:hover:bg-white/90 transition-all duration-300 hover:scale-[1.03] shadow-xl"
           >
             <span className="flex items-center gap-2 text-white dark:text-black font-bold text-xs uppercase tracking-widest">
-              Book a Consultation <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+              Book a Free Consultation <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
             </span>
           </Link>
         </div>

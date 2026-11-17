@@ -24,6 +24,15 @@ export interface IConsultation extends Document {
   areaOfConcern?: string;
   callbackTime?: string;
 
+  // PhonePe online payment (amount is always priced on the server, never taken from the client)
+  paymentPurpose?: "" | "consultation" | "package";
+  paymentAmount?: number;        // INR
+  paymentOrderId?: string;       // our merchantOrderId
+  paymentState?: "" | "PENDING" | "COMPLETED" | "FAILED";
+  paymentTxnId?: string;
+  paymentMode?: string;
+  paidAt?: Date;
+
   createdAt: Date;
 }
 
@@ -50,6 +59,13 @@ const ConsultationSchema = new Schema<IConsultation>({
   concern: { type: String, default: "" },
   areaOfConcern: { type: String, default: "" },
   callbackTime: { type: String, default: "" },
+  paymentPurpose: { type: String, enum: ["", "consultation", "package"], default: "" },
+  paymentAmount: { type: Number, default: null },
+  paymentOrderId: { type: String, index: { unique: true, sparse: true } },
+  paymentState: { type: String, enum: ["", "PENDING", "COMPLETED", "FAILED"], default: "" },
+  paymentTxnId: { type: String, default: "" },
+  paymentMode: { type: String, default: "" },
+  paidAt: { type: Date, default: null },
   createdAt: { type: Date, default: Date.now },
 });
 

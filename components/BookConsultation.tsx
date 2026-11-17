@@ -24,7 +24,7 @@ const CONCERN_OPTIONS = [
   "Reversal of Symptoms + Fat loss",
 ];
 
-function BookConsultationInner({ defaultService }: { defaultService?: string }) {
+function BookConsultationInner({ defaultService, fee }: { defaultService?: string; fee?: number }) {
   const searchParams = useSearchParams();
 
   // Structured booking context carried over from a treatment's detail page
@@ -49,6 +49,17 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   const [callbackTime, setCallbackTime] = useState("");
 
   const [selectedConcern, setSelectedConcern] = useState("");
+
+  // Online payment via PhonePe. The amount shown here is display-only; the server re-prices it.
+  const packagePrice = hasLockedService && !isCustomPricing ? Number(variantPrice) || 0 : 0;
+  const PAY_OPTIONS = [
+    ...(fee ? [{ value: "consultation", label: `Pay ₹${fee.toLocaleString("en-IN")} consultation fee now` }] : []),
+    ...(packagePrice > 0 ? [{ value: "package", label: `Pay full package ₹${packagePrice.toLocaleString("en-IN")} now` }] : []),
+    { value: "", label: "Pay later at the clinic" },
+  ];
+  // No fee passed (e.g. a page that doesn't offer payment) → the form stays a plain lead form
+  const [pay, setPay] = useState(fee ? "consultation" : "");
+  const payAmount = pay === "package" ? packagePrice : pay === "consultation" ? fee ?? 0 : 0;
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -91,6 +102,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
         ...formData,
         serviceOfInterest: effectiveServiceOfInterest,
         callbackTime,
+        pay: pay || undefined,
         ...(concern
           ? { concern: concern.title, areaOfConcern }
           : hasLockedService
@@ -116,6 +128,10 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
 
       const data = await res.json();
 
+      if (data.success && data.redirectUrl) {
+        window.location.assign(data.redirectUrl); // PhonePe checkout; it returns to /payment/status
+        return;
+      }
       if (data.success) {
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", message: "" });
@@ -368,6 +384,17 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                 </select>
               </div>
 
+              {PAY_OPTIONS.length > 1 && <fieldset className="flex flex-col gap-2">
+                <legend className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground ml-1 mb-2">Payment</legend>
+                {PAY_OPTIONS.map((o) => (
+                  <label key={o.value} className={`flex items-center gap-3 px-5 py-4 rounded-xl text-sm cursor-pointer border transition-all ${pay === o.value ? "bg-primary/5 border-primary/30" : "bg-muted/50 border-transparent"}`}>
+                    <input type="radio" name="pay" value={o.value} checked={pay === o.value} onChange={() => setPay(o.value)} className="accent-primary" />
+                    {o.label}
+                  </label>
+                ))}
+                {payAmount > 0 && <p className="text-[11px] text-muted-foreground ml-1">Secure payment via PhonePe — UPI, cards and net banking.</p>}
+              </fieldset>}
+
               {error && (
                 <p className="text-red-500 text-xs font-medium ml-1">{error}</p>
               )}
@@ -380,7 +407,7 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
                   <Loader2 size={18} className="animate-spin text-white !text-white dark:text-black dark:!text-black" />
                 ) : (
                   <span className="flex items-center gap-2 text-white !text-white dark:text-black dark:!text-black font-bold text-xs uppercase tracking-[0.2em]">
-                    Submit Request <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    {payAmount > 0 ? `Pay ₹${payAmount.toLocaleString("en-IN")} & Book` : "Submit Request"} <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </span>
                 )}
               </button>
@@ -397,14 +424,14 @@ function BookConsultationInner({ defaultService }: { defaultService?: string }) 
   );
 }
 
-export default function BookConsultation({ defaultService }: { defaultService?: string }) {
+export default function BookConsultation({ defaultService, fee }: { defaultService?: string; fee?: number }) {
   return (
     <section id="contact" className="py-24 md:py-32 bg-muted/30 border-t border-border/40 relative overflow-hidden">
       {/* Decorative Glow */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <Suspense fallback={<div className="h-[600px] w-full flex items-center justify-center"><Loader2 className="animate-spin text-primary" /></div>}>
-        <BookConsultationInner defaultService={defaultService} />
+        <BookConsultationInner defaultService={defaultService} fee={fee} />
       </Suspense>
     </section>
   );

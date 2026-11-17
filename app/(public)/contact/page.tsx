@@ -1,6 +1,7 @@
 import BookConsultation from "@/components/BookConsultation";
 import { Metadata } from "next";
 import { SeoContent, seoMetadata } from "@/lib/seo";
+import { CONSULTATION_FEE } from "@/lib/phonepe";
 
 export const metadata: Metadata = seoMetadata("/contact");
 
@@ -16,7 +17,7 @@ export default function ContactPage() {
         </p>
       </div>
       
-      <BookConsultation />
+      <BookConsultation fee={CONSULTATION_FEE} />
       <SeoContent path="/contact" />
     </main>
   );

@@ -63,6 +63,11 @@ export default function ConsultationsAdminPage() {
                   concern
                   areaOfConcern
                   callbackTime
+                  paymentPurpose
+                  paymentAmount
+                  paymentOrderId
+                  paymentState
+                  paymentTxnId
                 }
                 meta {
                   totalPages
@@ -266,6 +271,15 @@ export default function ConsultationsAdminPage() {
                     </TableCell>
                     <TableCell>
                       {getStatusBadge(c.status)}
+                      {c.paymentState && (
+                        <div
+                          className={`mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full w-fit ${c.paymentState === "COMPLETED" ? "bg-emerald-500/10 text-emerald-600" : c.paymentState === "FAILED" ? "bg-red-500/10 text-red-600" : "bg-amber-500/10 text-amber-600"}`}
+                          title={[c.paymentOrderId, c.paymentTxnId].filter(Boolean).join(" · ")}
+                        >
+                          {c.paymentState === "COMPLETED" ? "Paid" : c.paymentState === "FAILED" ? "Payment failed" : "Payment pending"} ₹{Number(c.paymentAmount).toLocaleString("en-IN")}
+                          {c.paymentPurpose === "consultation" ? " · fee" : " · package"}
+                        </div>
+                      )}
                     </TableCell>
                     <TableCell className="text-right">
                       <DropdownMenu>

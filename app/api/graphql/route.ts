@@ -254,6 +254,12 @@ const typeDefs = `
     concern: String
     areaOfConcern: String
     callbackTime: String
+    paymentPurpose: String
+    paymentAmount: Float
+    paymentOrderId: String
+    paymentState: String
+    paymentTxnId: String
+    paymentMode: String
     createdAt: String
   }
 

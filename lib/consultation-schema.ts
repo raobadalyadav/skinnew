@@ -22,6 +22,7 @@ export const consultationSchema = z
     concern: text(200),
     areaOfConcern: text(200),
     callbackTime: text(100),
+    pay: z.enum(["consultation", "package"]).optional().catch(undefined),
   })
   .refine((v) => !v.concern || v.message.length > 0, { path: ["message"], message: "Please tell us about your concern." });
 

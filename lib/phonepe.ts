@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 import dbConnect from "@/lib/db";
 import { Consultation } from "@/models/Consultation";
 
@@ -62,7 +62,12 @@ export async function createPayment(opts: { merchantOrderId: string; amountInr: 
       paymentFlow: { type: "PG_CHECKOUT", merchantUrls: { redirectUrl: opts.redirectUrl } },
     }),
   });
-  return { orderId: String(data.orderId ?? ""), redirectUrl: String(data.redirectUrl ?? "") };
+  // Only ever send the customer to PhonePe's own https pages
+  const url = URL.canParse(data.redirectUrl) ? new URL(data.redirectUrl) : null;
+  if (!url || url.protocol !== "https:" || !/(^|\.)phonepe\.com$/.test(url.hostname)) {
+    throw new Error("PhonePe returned an unexpected redirectUrl");
+  }
+  return { orderId: String(data.orderId ?? ""), redirectUrl: url.toString() };
 }
 
 export type OrderState = "PENDING" | "COMPLETED" | "FAILED";
@@ -78,6 +83,16 @@ export async function orderStatus(merchantOrderId: string) {
     transactionId: String(attempt?.transactionId ?? ""),
     paymentMode: String(attempt?.paymentMode ?? ""),
   };
+}
+
+/** Proof the status-page visitor is the payer: ObjectId-based order ids are partly guessable. */
+export function orderToken(merchantOrderId: string): string {
+  return createHmac("sha256", process.env.NEXTAUTH_SECRET ?? "").update(`payment:${merchantOrderId}`).digest("hex").slice(0, 32);
+}
+
+export function isValidOrderToken(merchantOrderId: string, token: string | undefined): boolean {
+  const expected = orderToken(merchantOrderId);
+  return !!token && token.length === expected.length && timingSafeEqual(Buffer.from(token), Buffer.from(expected));
 }
 
 /** Webhook "SHA (username & password)" auth: Authorization = SHA256(username:password). */

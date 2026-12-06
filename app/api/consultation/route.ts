@@ -4,7 +4,7 @@ import dbConnect from "@/lib/db";
 import { Consultation } from "@/models/Consultation";
 import Service, { type IService, type IServiceVariant } from "@/models/Service";
 import { isRateLimited, tooManyRequests } from "@/lib/security";
-import { CONSULTATION_FEE, PAYMENT_RETURN_ORIGIN, createPayment } from "@/lib/phonepe";
+import { CONSULTATION_FEE, PAYMENT_RETURN_ORIGIN, createPayment, orderToken } from "@/lib/phonepe";
 
 export async function POST(req: Request) {
   if (isRateLimited(req, "consultation", 5, 10 * 60_000)) return tooManyRequests();
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     const { redirectUrl } = await createPayment({
       merchantOrderId: c.paymentOrderId,
       amountInr: amount,
-      redirectUrl: `${PAYMENT_RETURN_ORIGIN}/payment/status?order=${c.paymentOrderId}`,
+      redirectUrl: `${PAYMENT_RETURN_ORIGIN}/payment/status?order=${c.paymentOrderId}&t=${orderToken(c.paymentOrderId)}`,
       udf1: pay,
     });
     if (!redirectUrl) throw new Error("PhonePe returned no redirectUrl");

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckCircle2, Clock, XCircle } from "lucide-react";
-import { syncPayment } from "@/lib/phonepe";
+import { isValidOrderToken, orderToken, syncPayment } from "@/lib/phonepe";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Payment Status | Skins By Srishti", robots: { index: false } };
@@ -12,9 +12,9 @@ const COPY = {
   FAILED: { Icon: XCircle, title: "Payment Failed.", body: "No money was taken, or any deducted amount will be refunded by your bank. Your request is saved — you can try again or our team will reach out." },
 } as const;
 
-export default async function PaymentStatus({ searchParams }: { searchParams: Promise<{ order?: string }> }) {
-  const { order } = await searchParams;
-  const c = order && /^SBS-[a-f\d]{24}$/i.test(order) ? await syncPayment(order).catch(() => null) : null;
+export default async function PaymentStatus({ searchParams }: { searchParams: Promise<{ order?: string; t?: string }> }) {
+  const { order, t } = await searchParams;
+  const c = order && /^SBS-[a-f\d]{24}$/i.test(order) && isValidOrderToken(order, t) ? await syncPayment(order).catch(() => null) : null;
   const state = (c?.paymentState || "PENDING") as keyof typeof COPY;
   const { Icon, title, body } = c ? COPY[state] : { Icon: XCircle, title: "Payment Not Found.", body: "We couldn't find this payment. If money was deducted, please contact us with your transaction details." };
 
@@ -29,14 +29,14 @@ export default async function PaymentStatus({ searchParams }: { searchParams: Pr
         {c && (
           <dl className="text-sm text-left bg-muted/50 rounded-2xl p-5 mb-8 space-y-2">
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Amount</dt><dd className="font-semibold">₹{Number(c.paymentAmount).toLocaleString("en-IN")}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">For</dt><dd className="font-semibold text-right">{c.paymentPurpose === "package" ? c.serviceOfInterest : "Consultation fee"}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">For</dt><dd className="font-semibold text-right">{c.paymentPurpose === "package" ? "Treatment package" : "Consultation fee"}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Order ID</dt><dd className="font-mono text-xs">{c.paymentOrderId}</dd></div>
             {c.paymentTxnId && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Transaction</dt><dd className="font-mono text-xs">{c.paymentTxnId}</dd></div>}
           </dl>
         )}
         <div className="flex flex-wrap justify-center gap-4">
           {state === "PENDING" && c && (
-            <Link href={`/payment/status?order=${c.paymentOrderId}`} className="text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-2xl bg-black text-white! dark:bg-white dark:text-black!">Refresh Status</Link>
+            <Link href={`/payment/status?order=${c.paymentOrderId}&t=${orderToken(c.paymentOrderId!)}`} className="text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-2xl bg-black text-white! dark:bg-white dark:text-black!">Refresh Status</Link>
           )}
           {state === "FAILED" && (
             <Link href="/contact" className="text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-2xl bg-black text-white! dark:bg-white dark:text-black!">Try Again</Link>

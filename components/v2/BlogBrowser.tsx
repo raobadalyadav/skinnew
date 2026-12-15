@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { Display, Label, Photo } from "./ui";
 
 const PER_PAGE = 9;
-const FALLBACK = "/v2/images/treatments-13.jpg";
+const FALLBACK = "/images/treatments-13.jpg";
 type Topic = BlogTopic | "all";
 
 // Search + topic filter + featured post + pagination (port of the design's blog script)
@@ -52,7 +52,7 @@ export default function BlogBrowser({ posts }: { posts: V2Post[] }) {
 
       {showFeatured && featured && (
         <section className="px-[5vw] pb-16">
-          <Link href={`/v2/blog/${featured.slug}`} className="group flex flex-col bg-ink text-ivory! md:flex-row">
+          <Link href={`/blog/${featured.slug}`} className="group flex flex-col bg-ink text-ivory! md:flex-row">
             <Photo src={featured.coverImage || FALLBACK} alt={featured.coverImageAlt || ""} priority className="min-h-[300px] md:min-h-[420px] md:flex-[1.3]" />
             <div className="flex flex-col justify-center gap-5 px-8 py-10 md:flex-1 md:px-11 md:py-12">
               <Label className="text-sand">Latest · {TOPIC_LABEL[featured.topic]}</Label>
@@ -82,7 +82,7 @@ export default function BlogBrowser({ posts }: { posts: V2Post[] }) {
         ) : (
           <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((p) => (
-              <Link key={p.slug} href={`/v2/blog/${p.slug}`} className="group flex flex-col gap-[18px] text-ink!">
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex flex-col gap-[18px] text-ink!">
                 <Photo src={p.coverImage || FALLBACK} alt={p.coverImageAlt || ""} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/3]" />
                 <div className="flex flex-col gap-2.5">
                   <Label className="text-taupe">{TOPIC_LABEL[p.topic]} · {p.date}</Label>

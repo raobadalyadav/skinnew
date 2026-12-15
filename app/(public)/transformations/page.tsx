@@ -46,7 +46,7 @@ export default async function TransformationsPage() {
                 <Label className="text-taupe">{hero.name}</Label>
                 <Body className="text-base">{hero.title}</Body>
               </div>
-              <Link href="/v2/treatments/reversal-of-symptoms" className="flex items-center gap-2.5 font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-ink!">
+              <Link href="/treatments/reversal-of-symptoms" className="flex items-center gap-2.5 font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-ink!">
                 View program <ArrowRight className="size-3.5" strokeWidth={1.5} />
               </Link>
             </div>
@@ -74,7 +74,7 @@ export default async function TransformationsPage() {
 
       {hero && (
         <section className="flex flex-col bg-ink md:flex-row">
-          <Photo src="/v2/images/founder-27.jpg" alt="A woman with her face turned to the sun among branches" className="min-h-[420px] md:min-h-[600px] md:flex-1">
+          <Photo src="/images/founder-27.jpg" alt="A woman with her face turned to the sun among branches" className="min-h-[420px] md:min-h-[600px] md:flex-1">
             <Label className="absolute bottom-10 left-[5vw] text-white">Featured story</Label>
           </Photo>
           <div className="flex flex-col justify-center gap-7 px-[5vw] py-20 md:flex-[1.15]">
@@ -85,7 +85,7 @@ export default async function TransformationsPage() {
                 <div key={k}><dt><Label className="text-dust">{k}</Label></dt><dd className="font-garamond text-[17px] text-ivory">{v}</dd></div>
               ))}
             </dl>
-            <div><PillLink href="/v2/experiences" tone="light" arrow>Client experiences</PillLink></div>
+            <div><PillLink href="/experiences" tone="light" arrow>Client experiences</PillLink></div>
           </div>
         </section>
       )}
@@ -104,8 +104,8 @@ export default async function TransformationsPage() {
 
       <CtaBanner eyebrow="Your story next" title="Begin your own transformation"
         copy="Tell us your concern and we’ll design a protocol around your unique biology."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "/v2/treatments", label: "Explore treatments" }}
-        image="/v2/images/book-16.jpg" imageAlt="Stone arches opening onto a lake at sunset" />
+        primary={{ href: "/book-consultation", label: "Book a consultation" }} secondary={{ href: "/treatments", label: "Explore treatments" }}
+        image="/images/book-16.jpg" imageAlt="Stone arches opening onto a lake at sunset" />
     </main>
   );
 }

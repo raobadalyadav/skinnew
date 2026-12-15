@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: "Skins by Srishti — At-Home Clinical Aesthetics in Delhi NCR", template: "%s | Skins by Srishti" },
   description: "Non-invasive regenerative aesthetics for skin, hair and body — delivered at home across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad.",
   robots: { index: false, follow: false },
-  icons: { icon: "/v2/favicon.svg" },
+  icons: { icon: "/favicon.svg" },
 };
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {

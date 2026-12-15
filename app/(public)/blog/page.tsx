@@ -25,8 +25,8 @@ export default async function BlogPage() {
       <BlogBrowser posts={posts} />
       <CtaBanner eyebrow="Not sure where to start?" title="Let an expert read your skin"
         copy="Articles help you understand. A consultation builds a plan around you."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "/v2/treatments", label: "Explore treatments" }}
-        image="/v2/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
+        primary={{ href: "/book-consultation", label: "Book a consultation" }} secondary={{ href: "/treatments", label: "Explore treatments" }}
+        image="/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
     </main>
   );
 }

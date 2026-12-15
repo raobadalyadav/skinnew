@@ -69,7 +69,7 @@ function Browser({ cards, total, intro, initial }: Props & { initial: Filter }) 
                 <Body className="mt-1 text-base leading-normal">{c.meta.blurb}</Body>
                 {c.price && <Label className="mt-1.5">Treatment starts from ₹{c.price.toLocaleString("en-IN")}</Label>}
               </div>
-              <CircleLink href={`/v2/treatments/${c.id}`} label={`View ${c.meta.name}`} />
+              <CircleLink href={`/treatments/${c.id}`} label={`View ${c.meta.name}`} />
             </div>
           </article>
         ))}

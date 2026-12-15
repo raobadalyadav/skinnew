@@ -26,20 +26,20 @@ export default function ExperiencesPage() {
           <Body className="max-w-[460px]">Client stories are shared here only with consent, in their own words. Until then, this is what the Skins experience looks like, start to finish.</Body>
           <div className="flex flex-wrap gap-3.5">
             <PillLink href="#experience">The experience</PillLink>
-            <PillLink href="/v2/book-consultation" tone="outline">Book a consultation</PillLink>
+            <PillLink href="/book-consultation" tone="outline">Book a consultation</PillLink>
           </div>
         </div>
         <div className="flex items-end gap-6 md:flex-[1.1]">
-          <Photo src="/v2/images/home-04.jpg" alt="A woman in profile with a long ponytail in warm light" priority className="aspect-[3/4.2] flex-[1.4] rounded-t-full" />
+          <Photo src="/images/home-04.jpg" alt="A woman in profile with a long ponytail in warm light" priority className="aspect-[3/4.2] flex-[1.4] rounded-t-full" />
           <div className="flex flex-1 flex-col gap-5">
             <span aria-hidden className="-rotate-[8deg] font-script text-[clamp(32px,3.4vw,48px)] leading-[0.95]">Real stories, real confidence</span>
-            <Photo src="/v2/images/home-00.jpg" alt="Potted plant casting shadows in window light" className="aspect-[3/4] rounded-t-full" />
+            <Photo src="/images/home-00.jpg" alt="Potted plant casting shadows in window light" className="aspect-[3/4] rounded-t-full" />
           </div>
         </div>
       </section>
 
       <section id="experience" className="flex scroll-mt-28 flex-col gap-10 pb-24 md:flex-row md:items-center md:gap-14 md:pb-28 md:pr-[5vw]">
-        <Photo src="/v2/images/book-18.jpg" alt="A soft linen sofa in a calm, warm room" className="min-h-[400px] md:min-h-[600px] md:flex-1 md:rounded-r-[280px]" />
+        <Photo src="/images/book-18.jpg" alt="A soft linen sofa in a calm, warm room" className="min-h-[400px] md:min-h-[600px] md:flex-1 md:rounded-r-[280px]" />
         <div className="flex flex-col gap-6 px-[5vw] md:flex-1 md:pr-0">
           <Eyebrow>What to expect</Eyebrow>
           <Display className="text-[clamp(34px,4vw,56px)]">The Skins experience, start to finish</Display>
@@ -65,8 +65,8 @@ export default function ExperiencesPage() {
 
       <CtaBanner eyebrow="Your story begins here" title="Beauty at home, on your terms"
         copy="World-class non-invasive cosmetology, in the comfort of your home or at our private studio."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "/v2/transformations", label: "View transformations" }}
-        image="/v2/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
+        primary={{ href: "/book-consultation", label: "Book a consultation" }} secondary={{ href: "/transformations", label: "View transformations" }}
+        image="/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
     </main>
   );
 }

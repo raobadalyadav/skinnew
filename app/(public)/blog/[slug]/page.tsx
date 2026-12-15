@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }: Params) {
       <section className="flex flex-col items-center gap-6 px-[5vw] py-12 text-center">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap justify-center gap-2.5">
-            <li><Link href="/v2/blog" className="font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-taupe!">Blog</Link></li>
+            <li><Link href="/blog" className="font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-taupe!">Blog</Link></li>
             <li aria-hidden className="text-[#9C8E80]">/</li>
             <li><Label className="text-taupe">{TOPIC_LABEL[post.topic]}</Label></li>
           </ol>
@@ -72,7 +72,7 @@ export default async function BlogPostPage({ params }: Params) {
         <Display as="h1" className="max-w-[1040px] text-[clamp(34px,4.6vw,68px)] leading-[1.05]">{post.title}</Display>
         <div className="flex flex-wrap items-center justify-center gap-x-[22px] gap-y-2.5">
           <span className="flex items-center gap-2.5">
-            <Photo src="/v2/images/founder-23.jpg" sizes="36px" className="size-9 rounded-full" />
+            <Photo src="/images/founder-23.jpg" sizes="36px" className="size-9 rounded-full" />
             <Label>By Srishti</Label>
           </span>
           <Label className="text-taupe">{post.date}</Label>
@@ -119,29 +119,29 @@ export default async function BlogPostPage({ params }: Params) {
               <Label className="text-sand">Get assessed properly</Label>
               <p className="mt-2.5 font-bodoni text-2xl uppercase leading-tight text-ivory">A plan built around you</p>
             </div>
-            <PillLink href="/v2/book-consultation" tone="light">Customised plan</PillLink>
+            <PillLink href="/book-consultation" tone="light">Customised plan</PillLink>
           </aside>
 
           <div className="mt-12 flex flex-wrap items-center gap-5 border-y border-stone py-8">
-            <Photo src="/v2/images/founder-23.jpg" alt="Srishti" sizes="72px" className="size-[72px] flex-none rounded-full" />
+            <Photo src="/images/founder-23.jpg" alt="Srishti" sizes="72px" className="size-[72px] flex-none rounded-full" />
             <div className="min-w-0 flex-[1_1_240px]">
               <Label className="text-taupe">Written by</Label>
               <p className="my-1.5 font-bodoni text-[22px] uppercase">Srishti</p>
               <p className="font-garamond text-[17px] text-bark">USA–IAO accredited, certified non-invasive cosmetologist and founder of Skins by Srishti.</p>
             </div>
-            <PillLink href="/v2/professional-journey" tone="outline">Her journey</PillLink>
+            <PillLink href="/professional-journey" tone="outline">Her journey</PillLink>
           </div>
 
           {(prev || next) && (
             <nav aria-label="More articles" className="flex flex-wrap justify-between gap-5 pt-7">
               {prev ? (
-                <Link href={`/v2/blog/${prev.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-ink!">
+                <Link href={`/blog/${prev.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-ink!">
                   <Label className="text-taupe">← Previous</Label>
                   <span className="font-bodoni text-lg uppercase leading-tight">{prev.title}</span>
                 </Link>
               ) : <span />}
               {next && (
-                <Link href={`/v2/blog/${next.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-right text-ink!">
+                <Link href={`/blog/${next.slug}`} className="flex flex-[1_1_240px] flex-col gap-2 text-right text-ink!">
                   <Label className="text-taupe">Next →</Label>
                   <span className="font-bodoni text-lg uppercase leading-tight">{next.title}</span>
                 </Link>
@@ -158,12 +158,12 @@ export default async function BlogPostPage({ params }: Params) {
               <Eyebrow>Keep reading</Eyebrow>
               <Display className="text-[clamp(30px,3.4vw,48px)]">Related articles</Display>
             </div>
-            <PillLink href="/v2/blog" tone="outline">All articles</PillLink>
+            <PillLink href="/blog" tone="outline">All articles</PillLink>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
-              <Link key={r.slug} href={`/v2/blog/${r.slug}`} className="group flex flex-col gap-4 text-ink!">
-                <Photo src={r.coverImage || "/v2/images/home-09.jpg"} alt={r.coverImageAlt || ""} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/3]" />
+              <Link key={r.slug} href={`/blog/${r.slug}`} className="group flex flex-col gap-4 text-ink!">
+                <Photo src={r.coverImage || "/images/home-09.jpg"} alt={r.coverImageAlt || ""} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/3]" />
                 <Label className="text-taupe">{TOPIC_LABEL[r.topic]} · {r.date}</Label>
                 <Display as="h3" className="text-[21px] leading-[1.18] group-hover:underline group-hover:underline-offset-4">{r.title}</Display>
               </Link>

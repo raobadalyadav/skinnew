@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 const PILLARS = ["Science led", "Personalised protocols", "At-home luxury", "Natural results"];
 const CATEGORIES = [
-  { title: "Face", items: ["Acne", "Pigmentation", "Acne scars", "Anti-ageing"], img: "/v2/images/home-05.jpg", alt: "Close-up of a face with glowing skin", cat: "skin" },
-  { title: "Hair", items: ["Hair loss", "Hair growth", "Scalp rejuvenation"], img: "/v2/images/home-04.jpg", alt: "Woman in profile with a long ponytail", cat: "hair" },
-  { title: "Body", items: ["Non-invasive fat loss", "Toning", "Sculpting"], img: "/v2/images/home-11.jpg", alt: "Bare shoulder in warm light", cat: "body" },
-  { title: "Specialised concerns", items: ["Dark neck", "Underarms", "Pubic area", "Dark back"], img: "/v2/images/home-09.jpg", alt: "Linen curtain beside a window with mountain view", cat: "pigmented" },
+  { title: "Face", items: ["Acne", "Pigmentation", "Acne scars", "Anti-ageing"], img: "/images/home-05.jpg", alt: "Close-up of a face with glowing skin", cat: "skin" },
+  { title: "Hair", items: ["Hair loss", "Hair growth", "Scalp rejuvenation"], img: "/images/home-04.jpg", alt: "Woman in profile with a long ponytail", cat: "hair" },
+  { title: "Body", items: ["Non-invasive fat loss", "Toning", "Sculpting"], img: "/images/home-11.jpg", alt: "Bare shoulder in warm light", cat: "body" },
+  { title: "Specialised concerns", items: ["Dark neck", "Underarms", "Pubic area", "Dark back"], img: "/images/home-09.jpg", alt: "Linen curtain beside a window with mountain view", cat: "pigmented" },
 ];
 const SCIENCE_POINTS = ["Regenerative cell science", "Natural bio-actives", "Personalised protocols", "Visible, lasting results"];
 
@@ -27,7 +27,7 @@ export default function HomePage() {
           <Eyebrow>Regenerative aesthetics</Eyebrow>
           <Display as="h1" className="text-[clamp(32px,9vw,48px)] md:text-[clamp(46px,6.2vw,92px)]">Skin that lives differently</Display>
           <Body className="max-w-[420px]">A non-invasive approach where science, artistry and personalised care come together to reveal your most radiant self.</Body>
-          <div><PillLink href="/v2/book-consultation" arrow>Begin your journey</PillLink></div>
+          <div><PillLink href="/book-consultation" arrow>Begin your journey</PillLink></div>
           <div className="mt-6 grid max-w-[520px] grid-cols-2 gap-x-9 gap-y-5 border-t border-stone pt-5 sm:grid-cols-4">
             {PILLARS.map((p, i) => (
               <div key={p}>
@@ -37,7 +37,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <Photo src="/v2/images/home-02.jpg" alt="Woman with eyes closed, face lifted to warm light" priority imgClassName="object-[50%_20%]"
+        <Photo src="/images/home-02.jpg" alt="Woman with eyes closed, face lifted to warm light" priority imgClassName="object-[50%_20%]"
           className="order-1 min-h-[380px] md:order-2 md:min-h-[640px] md:flex-[1.15] md:rounded-tl-[260px]">
           <div className="absolute right-[5vw] top-[120px] hidden flex-col items-end gap-3 md:flex">
             {["Science", "Artistry", "Wellness", "At-home luxury"].map((t) => <Label key={t} className="text-white">{t}</Label>)}
@@ -47,13 +47,13 @@ export default function HomePage() {
 
       {/* Personalised treatments */}
       <section className="mt-5 flex flex-col items-center md:flex-row md:gap-12 md:pr-[5vw]">
-        <Photo src="/v2/images/home-06.jpg" alt="Draped silk and a white flower on dark stone" className="min-h-[320px] w-full md:min-h-[420px] md:flex-1 md:rounded-r-[220px]" />
+        <Photo src="/images/home-06.jpg" alt="Draped silk and a white flower on dark stone" className="min-h-[320px] w-full md:min-h-[420px] md:flex-1 md:rounded-r-[220px]" />
         <div className="flex flex-col gap-[22px] px-[5vw] pb-12 pt-8 md:flex-1 md:px-0 md:py-10">
           <Eyebrow>Personalised treatments</Eyebrow>
           <Display className="text-[clamp(34px,4vw,56px)]">Crafted around your unique biology</Display>
           <Body className="max-w-[520px]">From advanced skin rejuvenation to hair restoration and body sculpting — every treatment is designed around your individual needs, lifestyle and goals.</Body>
           <div className="flex items-center gap-3.5">
-            <CircleLink href="/v2/treatments" label="Explore all treatments" />
+            <CircleLink href="/treatments" label="Explore all treatments" />
             <Label>Explore<br />all treatments</Label>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function HomePage() {
                 <Display as="h3" className="mb-3 mt-1.5 text-lg md:text-[22px]">{c.title}</Display>
                 <ul className="font-garamond text-sm leading-relaxed text-bark md:text-base">{c.items.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
-              <CircleLink href={`/v2/treatments?cat=${c.cat}`} label={`${c.title} treatments`} />
+              <CircleLink href={`/treatments?cat=${c.cat}`} label={`${c.title} treatments`} />
             </div>
           </article>
         ))}
@@ -78,7 +78,7 @@ export default function HomePage() {
 
       {/* Science */}
       <section id="science" className="flex flex-col bg-linen md:flex-row">
-        <Photo src="/v2/images/home-08.jpg" alt="Glass sphere holding a white flower against a dark ground" className="min-h-[360px] md:min-h-[540px] md:flex-1">
+        <Photo src="/images/home-08.jpg" alt="Glass sphere holding a white flower against a dark ground" className="min-h-[360px] md:min-h-[540px] md:flex-1">
           <div className="absolute bottom-10 left-[5vw] flex flex-col gap-3.5">
             {["Cellular renewal", "Natural bio-actives", "Visible results"].map((t) => <Label key={t} className="max-w-24 text-white">{t}</Label>)}
           </div>
@@ -88,7 +88,7 @@ export default function HomePage() {
             <Eyebrow>Our philosophy</Eyebrow>
             <Display className="text-[clamp(34px,4vw,56px)]">Science meets beauty</Display>
             <Body>We combine regenerative science, advanced formulations and personalised protocols to enhance your natural beauty — gracefully and safely.</Body>
-            <div><PillLink href="/v2/science" tone="outline" arrow>Explore our science</PillLink></div>
+            <div><PillLink href="/science" tone="outline" arrow>Explore our science</PillLink></div>
           </div>
           <ul className="flex flex-col gap-6 border-t border-mist pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
             {SCIENCE_POINTS.map((t) => <li key={t}><Label className="max-w-32">{t}</Label></li>)}
@@ -102,10 +102,10 @@ export default function HomePage() {
           <Eyebrow>Transformations</Eyebrow>
           <Display className="text-[clamp(34px,4vw,56px)]">Real people. Real results.</Display>
           <Body>Natural, healthy and long-lasting transformations designed around your unique biology.</Body>
-          <div><PillLink href="/v2/transformations" tone="outline">View transformations</PillLink></div>
+          <div><PillLink href="/transformations" tone="outline">View transformations</PillLink></div>
         </div>
         <div className="relative grid flex-[1.4] grid-cols-2 gap-0.5">
-          {[["/v2/images/home-10.jpg", "Before", "Skin around the eye before treatment"], ["/v2/images/home-07.jpg", "After", "Skin around the eye after treatment"]].map(([src, tag, alt]) => (
+          {[["/images/home-10.jpg", "Before", "Skin around the eye before treatment"], ["/images/home-07.jpg", "After", "Skin around the eye after treatment"]].map(([src, tag, alt]) => (
             <Photo key={tag} src={src} alt={alt} className="aspect-[4/3.6]">
               <span className={`absolute bottom-3.5 rounded-sm bg-ink px-2.5 py-1.5 font-jost text-[9px] font-medium uppercase tracking-[0.2em] text-ivory ${tag === "Before" ? "left-3.5" : "right-3.5"}`}>{tag}</span>
             </Photo>
@@ -119,14 +119,14 @@ export default function HomePage() {
       {/* Founder */}
       <section className="flex flex-col gap-7 px-[5vw] pb-12 pt-8 md:flex-row md:items-center md:gap-12 md:pb-20 md:pt-0">
         <div className="flex items-end gap-4 md:flex-1 md:gap-6">
-          <Photo src="/v2/images/home-12.jpg" alt="Portrait of a woman in warm light beside white flowers" className="aspect-[3/3.5] flex-[1.2] rounded-t-full md:aspect-[3/4.2]" />
-          <Photo src="/v2/images/home-03.jpg" alt="Black and white portrait from behind" className="aspect-[3/4] flex-1 rounded-t-full" />
+          <Photo src="/images/home-12.jpg" alt="Portrait of a woman in warm light beside white flowers" className="aspect-[3/3.5] flex-[1.2] rounded-t-full md:aspect-[3/4.2]" />
+          <Photo src="/images/home-03.jpg" alt="Black and white portrait from behind" className="aspect-[3/4] flex-1 rounded-t-full" />
         </div>
         <div className="relative flex flex-col gap-6 md:flex-1">
           <Eyebrow>About the founder</Eyebrow>
           <Display className="text-[clamp(34px,4vw,56px)]">A journey of healing and purpose</Display>
           <Body className="max-w-[520px]">From personal health challenges to a deeper understanding of regenerative wellness — this is a journey of science, self-belief and helping others rediscover their most confident selves.</Body>
-          <div><PillLink href="/v2/founder" tone="outline">Know the story</PillLink></div>
+          <div><PillLink href="/founder" tone="outline">Know the story</PillLink></div>
           <span aria-hidden className="block w-[120px] -rotate-[8deg] self-end font-script text-[34px] leading-[0.95] md:w-[160px] md:text-5xl">More Than Skin Deep</span>
         </div>
       </section>
@@ -137,9 +137,9 @@ export default function HomePage() {
         eyebrow="The Skins experience"
         title="Beauty at home, on your terms"
         copy="Experience world-class non-invasive cosmetology, in the comfort of your home or at our private studio."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }}
-        secondary={{ href: "/v2/experiences", label: "Explore the experience" }}
-        image="/v2/images/home-01.jpg"
+        primary={{ href: "/book-consultation", label: "Book a consultation" }}
+        secondary={{ href: "/experiences", label: "Explore the experience" }}
+        image="/images/home-01.jpg"
         imageAlt="Sunlit arched living room overlooking a lake"
       />
     </main>

@@ -58,7 +58,7 @@ export default async function ConcernPage({ params }: Params) {
 
   const ids = Object.keys(V2_CONCERNS);
   const groupLabel = V2_GROUPS.find((g) => g.id === meta.group)?.label ?? "";
-  const bookHref = (area?: string) => `/v2/book-consultation?${new URLSearchParams({ concern: id, ...(area ? { area } : {}) })}`;
+  const bookHref = (area?: string) => `/book-consultation?${new URLSearchParams({ concern: id, ...(area ? { area } : {}) })}`;
   const v1Category = Object.keys(CONCERNS).find((k) => CONCERNS[k].some((c) => c.id === id));
 
   const sessions = [...new Set((service?.variants ?? []).map((v) => v.sessions).filter(Boolean))].sort((a, b) => a! - b!);
@@ -79,9 +79,9 @@ export default async function ConcernPage({ params }: Params) {
     <main>
       <nav aria-label="Breadcrumb" className="px-[5vw] pb-2 pt-4">
         <ol className="flex flex-wrap items-center gap-2.5">
-          <li><Link href="/v2/treatments" className={crumb}>Treatments</Link></li>
+          <li><Link href="/treatments" className={crumb}>Treatments</Link></li>
           <li aria-hidden className="text-[#9C8E80]">/</li>
-          <li><Link href={`/v2/treatments?cat=${meta.group}`} className={crumb}>{groupLabel}</Link></li>
+          <li><Link href={`/treatments?cat=${meta.group}`} className={crumb}>{groupLabel}</Link></li>
           <li aria-hidden className="text-[#9C8E80]">/</li>
           <li aria-current="page"><Label>{meta.name}</Label></li>
         </ol>
@@ -105,7 +105,7 @@ export default async function ConcernPage({ params }: Params) {
           <div className="flex flex-wrap gap-3.5">
             <PillLink href={bookHref()} arrow>Customised plan</PillLink>
             {concern.serviceSlug && v1Category && <PillLink href={`/services/${v1Category}/${concern.serviceSlug}`} tone="outline">Treatment details</PillLink>}
-            <PillLink href="/v2/contact" tone="outline">Ask a question</PillLink>
+            <PillLink href="/contact" tone="outline">Ask a question</PillLink>
           </div>
           {stats.length > 0 && (
             <dl className="mt-4 grid max-w-[580px] grid-cols-2 gap-5 border-t border-stone pt-[22px] sm:grid-cols-4">
@@ -152,7 +152,7 @@ export default async function ConcernPage({ params }: Params) {
             ))}
             <div className="flex flex-col gap-2 border-t border-ink py-[22px]">
               <Display as="h3" className="text-xl">Pitted scars?</Display>
-              <Body className="text-[17px]">See our <Link href="/v2/treatments/acne-scars" className="underline underline-offset-[3px]">acne scars program</Link>.</Body>
+              <Body className="text-[17px]">See our <Link href="/treatments/acne-scars" className="underline underline-offset-[3px]">acne scars program</Link>.</Body>
             </div>
           </div>
         </section>
@@ -205,7 +205,7 @@ export default async function ConcernPage({ params }: Params) {
 
       {aftercare.length > 0 && (
         <section className="flex flex-col gap-10 pb-24 md:flex-row md:items-center md:gap-14 md:pb-28 md:pr-[5vw]">
-          <Photo src="/v2/images/home-09.jpg" alt="Linen curtain beside a window with a mountain view" className="min-h-[360px] md:min-h-[480px] md:flex-1 md:rounded-r-[240px]" />
+          <Photo src="/images/home-09.jpg" alt="Linen curtain beside a window with a mountain view" className="min-h-[360px] md:min-h-[480px] md:flex-1 md:rounded-r-[240px]" />
           <div className="flex flex-col gap-6 px-[5vw] md:flex-1 md:pr-0">
             <Intro eyebrow="Between sessions" title="Aftercare that protects your progress" />
             <div className="mt-2 grid grid-cols-2 gap-x-8 gap-y-7">
@@ -223,7 +223,7 @@ export default async function ConcernPage({ params }: Params) {
       {faqs.length > 0 && (
         <section className="flex flex-col gap-14 bg-linen px-[5vw] py-24 md:flex-row">
           <Intro eyebrow={`${meta.name} FAQs`} title="Good questions, honest answers" className="md:max-w-[420px] md:flex-1">
-            <div><PillLink href="/v2/contact" tone="outline">Ask something else</PillLink></div>
+            <div><PillLink href="/contact" tone="outline">Ask something else</PillLink></div>
           </Intro>
           <Faq items={faqs} className="md:flex-[2]" />
         </section>
@@ -233,7 +233,7 @@ export default async function ConcernPage({ params }: Params) {
       <section className="flex flex-col gap-12 px-[5vw] py-24 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Intro eyebrow="Often paired with" title="Related treatments" />
-          <PillLink href="/v2/treatments" tone="outline">All treatments</PillLink>
+          <PillLink href="/treatments" tone="outline">All treatments</PillLink>
         </div>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((r) => {
@@ -247,7 +247,7 @@ export default async function ConcernPage({ params }: Params) {
                     <Display as="h3" className="mb-2 mt-1.5 text-[22px]">{rm.name}</Display>
                     <Body className="text-base">{rm.blurb}</Body>
                   </div>
-                  <CircleLink href={`/v2/treatments/${r}`} label={`View ${rm.name}`} />
+                  <CircleLink href={`/treatments/${r}`} label={`View ${rm.name}`} />
                 </div>
               </article>
             );
@@ -256,7 +256,7 @@ export default async function ConcernPage({ params }: Params) {
       </section>
 
       <CtaBanner eyebrow="It starts with a conversation" title="Let’s design your plan"
-        primary={{ href: bookHref(), label: "Customised plan" }} secondary={{ href: "/v2/contact", label: "Talk to us first" }} />
+        primary={{ href: bookHref(), label: "Customised plan" }} secondary={{ href: "/contact", label: "Talk to us first" }} />
     </main>
   );
 }

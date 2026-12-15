@@ -1,7 +1,7 @@
 import { Display, Eyebrow, Photo, PillLink } from "./ui";
 
 // Closing band used across pages: sand panel + arched photo
-export default function CtaBanner({ eyebrow, title, copy, primary, secondary, image = "/v2/images/home-12.jpg", imageAlt = "A woman in warm light beside white flowers" }: {
+export default function CtaBanner({ eyebrow, title, copy, primary, secondary, image = "/images/home-12.jpg", imageAlt = "A woman in warm light beside white flowers" }: {
   eyebrow: string; title: string; copy?: string;
   primary: { href: string; label: string }; secondary?: { href: string; label: string };
   image?: string; imageAlt?: string;

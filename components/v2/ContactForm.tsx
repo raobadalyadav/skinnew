@@ -51,7 +51,7 @@ export default function ContactForm() {
         <Display as="h3" className="text-3xl">Thank you — message received</Display>
         <p className="font-garamond text-lg text-bark">We’ve received your message and will reply shortly. Ready to go further?</p>
         <div className="flex flex-wrap gap-3">
-          <PillLink href="/v2/book-consultation">Book a consultation</PillLink>
+          <PillLink href="/book-consultation">Book a consultation</PillLink>
           <button type="button" onClick={() => { reset(); setSent(false); }} className={pill({ tone: "outline" })}>Send another</button>
         </div>
       </div>

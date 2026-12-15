@@ -38,9 +38,9 @@ export default async function MagazinesPage() {
           </div>
         </div>
         <div className="relative min-h-[440px] md:min-h-[560px] md:flex-[1.1]">
-          <Photo src="/v2/images/home-03.jpg" className="absolute left-[4%] top-[14%] aspect-[3/4] w-[44%] -rotate-6 shadow-xl"><span className={mast}>Skins</span></Photo>
-          <Photo src="/v2/images/founder-27.jpg" className="absolute right-[4%] top-[10%] aspect-[3/4] w-[44%] rotate-[5deg] shadow-xl"><span className={mast}>Skins</span></Photo>
-          <Photo src={lead?.cover || "/v2/images/founder-23.jpg"} alt={lead ? `${lead.title} — ${lead.issue} cover` : ""} priority
+          <Photo src="/images/home-03.jpg" className="absolute left-[4%] top-[14%] aspect-[3/4] w-[44%] -rotate-6 shadow-xl"><span className={mast}>Skins</span></Photo>
+          <Photo src="/images/founder-27.jpg" className="absolute right-[4%] top-[10%] aspect-[3/4] w-[44%] rotate-[5deg] shadow-xl"><span className={mast}>Skins</span></Photo>
+          <Photo src={lead?.cover || "/images/founder-23.jpg"} alt={lead ? `${lead.title} — ${lead.issue} cover` : ""} priority
             className="absolute left-1/4 top-0 z-10 aspect-[3/4] w-1/2 shadow-2xl">
             {lead ? <Label className="absolute bottom-4 left-4 rounded-sm bg-ink/80 px-2.5 py-1.5 text-ivory">{lead.issue}</Label> : <span className={mast}>Skins</span>}
           </Photo>
@@ -74,14 +74,14 @@ export default async function MagazinesPage() {
       </section>
 
       <section id="press" className="flex scroll-mt-28 flex-col bg-linen md:flex-row">
-        <Photo src="/v2/images/founder-24.jpg" alt="A pale stone with a flowering branch in soft light" className="min-h-[360px] md:min-h-[460px] md:flex-1 md:rounded-r-[230px]" />
+        <Photo src="/images/founder-24.jpg" alt="A pale stone with a flowering branch in soft light" className="min-h-[360px] md:min-h-[460px] md:flex-1 md:rounded-r-[230px]" />
         <div className="flex flex-col justify-center gap-6 px-[5vw] py-20 md:flex-1">
           <Eyebrow>Press & collaborations</Eyebrow>
           <Display className="text-[clamp(32px,3.8vw,54px)]">Writing about regenerative aesthetics?</Display>
           <Body className="max-w-[460px]">For interviews, expert quotes and editorial collaborations with Srishti, write to us — we respond to press enquiries personally.</Body>
           <div className="flex flex-wrap gap-3">
             <PillLink href="mailto:info@skinsbysrishti.com?subject=Press%20enquiry">Email press team</PillLink>
-            <PillLink href="/v2/professional-journey" tone="outline">Srishti’s profile</PillLink>
+            <PillLink href="/professional-journey" tone="outline">Srishti’s profile</PillLink>
           </div>
         </div>
       </section>

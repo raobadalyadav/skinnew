@@ -26,7 +26,7 @@ export default async function TreatmentsPage() {
 
   return (
     <main>
-      <Photo src="/v2/images/treatments-13.jpg" alt="Woman with face lifted to the light" priority imgClassName="object-[70%_30%]"
+      <Photo src="/images/treatments-13.jpg" alt="Woman with face lifted to the light" priority imgClassName="object-[70%_30%]"
         className="flex min-h-[460px] flex-col justify-end bg-[#C9A47F] md:min-h-[560px]">
         <div className="relative flex max-w-[640px] flex-col gap-6 bg-linear-to-r from-[#EADBC8]/95 via-[#EADBC8]/70 to-transparent px-[5vw] py-14 md:py-20">
           <Eyebrow>Personalised treatments</Eyebrow>
@@ -46,7 +46,7 @@ export default async function TreatmentsPage() {
             </div>
             <div className="flex max-w-[420px] flex-col gap-5">
               <Body>Explore our specialised treatments designed for real concerns. Each program is personalised, non-invasive and backed by regenerative science.</Body>
-              <div><PillLink href="/v2/book-consultation" tone="outline" arrow>Book a consultation</PillLink></div>
+              <div><PillLink href="/book-consultation" tone="outline" arrow>Book a consultation</PillLink></div>
             </div>
           </div>
         }
@@ -61,7 +61,7 @@ export default async function TreatmentsPage() {
           <p className="flex flex-wrap items-center gap-3 font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-ivory">
             <BestSeller />{ALL.find((c) => c.id === BANNER_ID)?.priceText}
           </p>
-          <div><CircleLink href={`/v2/treatments/${BANNER_ID}`} label={`View ${banner.name}`} className="border-ivory text-ivory! hover:bg-ivory hover:text-ink!" /></div>
+          <div><CircleLink href={`/treatments/${BANNER_ID}`} label={`View ${banner.name}`} className="border-ivory text-ivory! hover:bg-ivory hover:text-ink!" /></div>
         </div>
         <div className="relative flex flex-col gap-3">
           {["Heal", "Balance", "Transform"].map((t) => <Label key={t} className="text-ivory">{t}</Label>)}

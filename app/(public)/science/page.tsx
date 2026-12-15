@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const PILLARS = [
-  { img: "/v2/images/home-05.jpg", alt: "Close-up of glowing facial skin", title: "Regenerative cell science", text: "We focus on signalling the skin’s own repair cycle — supporting collagen, barrier strength and healthy cell turnover rather than masking concerns on the surface." },
-  { img: "/v2/images/founder-29.jpg", alt: "A dried leaf in soft window light", title: "Natural bio-actives", text: "Advanced formulations built on ingredients the skin recognises, selected for compatibility with your skin type, sensitivity and climate." },
-  { img: "/v2/images/founder-24.jpg", alt: "A pale stone with a flowering branch", title: "Personalised protocols", text: "No two plans are the same. Frequency, intensity and home-care are set after your assessment and adjusted as your skin responds." },
+  { img: "/images/home-05.jpg", alt: "Close-up of glowing facial skin", title: "Regenerative cell science", text: "We focus on signalling the skin’s own repair cycle — supporting collagen, barrier strength and healthy cell turnover rather than masking concerns on the surface." },
+  { img: "/images/founder-29.jpg", alt: "A dried leaf in soft window light", title: "Natural bio-actives", text: "Advanced formulations built on ingredients the skin recognises, selected for compatibility with your skin type, sensitivity and climate." },
+  { img: "/images/founder-24.jpg", alt: "A pale stone with a flowering branch", title: "Personalised protocols", text: "No two plans are the same. Frequency, intensity and home-care are set after your assessment and adjusted as your skin responds." },
 ];
 const METHOD = [
   ["Assess", "An in-depth consultation and skin analysis — concerns, lifestyle, history and goals."],
@@ -50,7 +50,7 @@ export default function SciencePage() {
             ))}
           </div>
         </div>
-        <Photo src="/v2/images/home-08.jpg" alt="Glass sphere holding a white flower against a dark ground" priority className="min-h-[420px] md:min-h-[640px] md:flex-1" />
+        <Photo src="/images/home-08.jpg" alt="Glass sphere holding a white flower against a dark ground" priority className="min-h-[420px] md:min-h-[640px] md:flex-1" />
       </section>
 
       <section className="flex flex-wrap items-end justify-between gap-10 px-[5vw] pb-20 pt-24 md:pt-28">
@@ -89,7 +89,7 @@ export default function SciencePage() {
       </section>
 
       <section className="flex flex-col gap-10 py-24 md:flex-row md:items-center md:gap-14 md:py-28 md:pr-[5vw]">
-        <Photo src="/v2/images/home-06.jpg" alt="Draped silk and a white flower on dark stone" className="min-h-[380px] md:min-h-[520px] md:flex-1 md:rounded-r-[260px]" />
+        <Photo src="/images/home-06.jpg" alt="Draped silk and a white flower on dark stone" className="min-h-[380px] md:min-h-[520px] md:flex-1 md:rounded-r-[260px]" />
         <div className="flex flex-col gap-6 px-[5vw] md:flex-1 md:pr-0">
           <Intro eyebrow="Non-invasive by design" title="Gentle on you. Serious about results.">
             <Body>Every treatment we offer is non-surgical. That means you keep your routine, your natural expression and your peace of mind.</Body>
@@ -111,7 +111,7 @@ export default function SciencePage() {
             <Eyebrow className="text-sand">Technologies & modalities</Eyebrow>
             <Display className="text-[clamp(34px,4vw,56px)] text-ivory">The tools behind the transformation</Display>
           </div>
-          <PillLink href="/v2/treatments" tone="light" arrow>Browse treatments</PillLink>
+          <PillLink href="/treatments" tone="light" arrow>Browse treatments</PillLink>
         </div>
         <div className="grid gap-0.5 bg-char sm:grid-cols-2 lg:grid-cols-4">
           {TECH.map((t) => (
@@ -128,15 +128,15 @@ export default function SciencePage() {
       <section className="flex flex-col gap-14 px-[5vw] py-24 md:flex-row md:py-28">
         <Intro eyebrow="Questions about the science" title="What people ask us first" className="md:max-w-[420px] md:flex-1">
           <Body>Still curious? Bring every question to your consultation — that’s what it’s for.</Body>
-          <div><PillLink href="/v2/contact" tone="outline">Ask us directly</PillLink></div>
+          <div><PillLink href="/contact" tone="outline">Ask us directly</PillLink></div>
         </Intro>
         <Faq items={FAQS} className="md:flex-[2]" />
       </section>
 
       <CtaBanner eyebrow="Begin with understanding" title="Let science read your skin first"
         copy="A personalised consultation is where every protocol begins — online, at home or at our private studio."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "/v2/transformations", label: "See results" }}
-        image="/v2/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
+        primary={{ href: "/book-consultation", label: "Book a consultation" }} secondary={{ href: "/transformations", label: "See results" }}
+        image="/images/home-01.jpg" imageAlt="Sunlit arched living room overlooking a lake" />
     </main>
   );
 }

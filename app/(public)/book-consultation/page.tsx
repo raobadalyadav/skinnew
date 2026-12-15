@@ -29,8 +29,8 @@ const WHY = [
   ["Complete transparency", "Clear guidance on process, timeline and costs"],
 ];
 const MODES = [
-  { title: "Online consultation", sub: "From the comfort of your home", img: "/v2/images/book-15.jpg", alt: "Laptop on a marble table in warm light", points: ["Video consultation with your specialist", "Detailed discussion of your concerns", "Personalised treatment recommendations"] },
-  { title: "At-home consultation", sub: "For a more private experience", img: "/v2/images/book-18.jpg", alt: "Sofa and curtains in a private living room", points: ["Specialist visits your home", "Personalised assessment in your space", "Discreet and luxurious experience"] },
+  { title: "Online consultation", sub: "From the comfort of your home", img: "/images/book-15.jpg", alt: "Laptop on a marble table in warm light", points: ["Video consultation with your specialist", "Detailed discussion of your concerns", "Personalised treatment recommendations"] },
+  { title: "At-home consultation", sub: "For a more private experience", img: "/images/book-18.jpg", alt: "Sofa and curtains in a private living room", points: ["Specialist visits your home", "Personalised assessment in your space", "Discreet and luxurious experience"] },
 ];
 
 export default async function BookConsultationPage({ searchParams }: { searchParams: Promise<{ concern?: string; area?: string }> }) {
@@ -39,7 +39,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
 
   return (
     <main id="top">
-      <Photo src="/v2/images/home-02.jpg" alt="Woman with face lifted in dappled light" priority imgClassName="object-[70%_25%]" className="min-h-[520px] bg-[#C9A47F]">
+      <Photo src="/images/home-02.jpg" alt="Woman with face lifted in dappled light" priority imgClassName="object-[70%_25%]" className="min-h-[520px] bg-[#C9A47F]">
         <div className="relative flex max-w-[620px] flex-col gap-6 bg-linear-to-r from-[#E2CDB4]/95 via-[#E2CDB4]/75 to-transparent px-[5vw] py-16 md:py-24">
           <Eyebrow>Your journey begins here</Eyebrow>
           <Display as="h1" className="text-[clamp(40px,5.4vw,80px)]">Book your consultation</Display>
@@ -53,7 +53,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
       </Photo>
 
       <section className="flex flex-col bg-cream lg:flex-row">
-        <Photo src="/v2/images/book-14.jpg" alt="Face with glowing skin beside white petals" className="min-h-[360px] lg:min-h-[560px] lg:max-w-[520px] lg:flex-1 lg:rounded-tl-[260px]">
+        <Photo src="/images/book-14.jpg" alt="Face with glowing skin beside white petals" className="min-h-[360px] lg:min-h-[560px] lg:max-w-[520px] lg:flex-1 lg:rounded-tl-[260px]">
           <p className="absolute bottom-14 left-9 max-w-[180px] font-bodoni text-[15px] uppercase leading-normal text-ivory">A personalised approach, because you are unique.</p>
         </Photo>
         <BookingForm concerns={OPTIONS} initialConcern={initialConcern} initialArea={area} />
@@ -87,7 +87,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
             ))}
           </ul>
         </div>
-        <Photo src="/v2/images/book-17.jpg" alt="Black and white study of a shoulder in soft light" className="min-h-[420px] md:flex-1">
+        <Photo src="/images/book-17.jpg" alt="Black and white study of a shoulder in soft light" className="min-h-[420px] md:flex-1">
           <div className="absolute bottom-10 right-[5vw] flex flex-col items-end gap-3">
             {["Science", "Artistry", "Wellness", "You"].map((t) => <Label key={t} className="text-white">{t}</Label>)}
           </div>
@@ -119,7 +119,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
         </div>
       </section>
 
-      <Photo src="/v2/images/book-16.jpg" alt="Stone arch with an olive tree, lake and mountains" className="flex min-h-[420px] items-center px-[5vw] py-20">
+      <Photo src="/images/book-16.jpg" alt="Stone arch with an olive tree, lake and mountains" className="flex min-h-[420px] items-center px-[5vw] py-20">
         <div aria-hidden className="absolute inset-0 bg-linear-to-r from-cream/90 via-cream/60 to-transparent" />
         <div className="relative flex max-w-[460px] flex-col gap-5">
           <Eyebrow>Your transformation awaits</Eyebrow>

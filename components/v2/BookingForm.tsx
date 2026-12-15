@@ -69,7 +69,7 @@ export default function BookingForm({ concerns, initialConcern = "", initialArea
         <Display as="h2" className="text-3xl">Thank you — request received</Display>
         <p className="max-w-[460px] font-garamond text-lg text-bark">Our team will get in touch to confirm your consultation slot.</p>
         <div className="flex flex-wrap gap-3">
-          <PillLink href="/v2/treatments">Explore treatments</PillLink>
+          <PillLink href="/treatments">Explore treatments</PillLink>
           <button type="button" onClick={() => { reset(); setSent(false); }} className={pill({ tone: "outline" })}>Book another</button>
         </div>
       </div>

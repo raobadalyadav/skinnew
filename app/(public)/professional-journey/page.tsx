@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 const STATS = [["100%", "Non-invasive"], ["16+", "Advanced therapies"], ["1000+", "Transformations"]];
 const MILESTONES = [
-  { mark: "I", stage: "The beginning", title: "Healing herself first", text: "Living with PCOD — weight gain, persistent acne, hair loss and metabolic concerns — led Srishti to look for answers beyond quick fixes.", img: "/v2/images/founder-19.jpg" },
-  { mark: "II", stage: "Study", title: "Learning the science", text: "Self-directed research and professional education in skin science, aesthetic medicine, nutrition and preventive healthcare.", img: "/v2/images/founder-21.jpg" },
-  { mark: "III", stage: "Accreditation", title: "USA–IAO accredited cosmetologist", text: "Advanced training and certification in non-invasive cosmetology and regenerative wellness.", img: "/v2/images/founder-28.jpg" },
-  { mark: "IV", stage: "Founding", title: "Skins by Srishti is born", text: "A premium, clinic-free cosmetology brand bringing clinic-grade equipment and one consistent practitioner into clients’ homes across Delhi NCR.", img: "/v2/images/founder-20.jpg" },
-  { mark: "Today", stage: "Regenerative wellness", title: "Beyond the skin", text: "16+ advanced therapies — from HIFU and laser toning to vegan stem cell IV drips — and more than 1000 transformations.", img: "/v2/images/founder-24.jpg" },
+  { mark: "I", stage: "The beginning", title: "Healing herself first", text: "Living with PCOD — weight gain, persistent acne, hair loss and metabolic concerns — led Srishti to look for answers beyond quick fixes.", img: "/images/founder-19.jpg" },
+  { mark: "II", stage: "Study", title: "Learning the science", text: "Self-directed research and professional education in skin science, aesthetic medicine, nutrition and preventive healthcare.", img: "/images/founder-21.jpg" },
+  { mark: "III", stage: "Accreditation", title: "USA–IAO accredited cosmetologist", text: "Advanced training and certification in non-invasive cosmetology and regenerative wellness.", img: "/images/founder-28.jpg" },
+  { mark: "IV", stage: "Founding", title: "Skins by Srishti is born", text: "A premium, clinic-free cosmetology brand bringing clinic-grade equipment and one consistent practitioner into clients’ homes across Delhi NCR.", img: "/images/founder-20.jpg" },
+  { mark: "Today", stage: "Regenerative wellness", title: "Beyond the skin", text: "16+ advanced therapies — from HIFU and laser toning to vegan stem cell IV drips — and more than 1000 transformations.", img: "/images/founder-24.jpg" },
 ];
 const DISCIPLINES = ["Skin science", "Aesthetic medicine", "Nutrition", "Regenerative wellness", "Preventive healthcare"];
 const PROTOCOLS = ["Vegan stem cell IV drip", "HIFU lifting", "Carbon laser facial", "Nd:YAG toning", "Anti-ageing protocols", "Non-invasive fat loss"];
@@ -34,8 +34,8 @@ export default function ProfessionalJourneyPage() {
           <Display as="h1" className="text-[clamp(42px,5.4vw,84px)]">The professional journey of Srishti</Display>
           <Body className="max-w-[460px]">USA–IAO accredited and certified non-invasive celebrity cosmetologist, and founder of Skins by Srishti — at-home clinical aesthetics for Delhi NCR.</Body>
           <div className="flex flex-wrap gap-3.5">
-            <PillLink href="/v2/book-consultation" arrow>Book a consultation</PillLink>
-            <PillLink href="/v2/founder" tone="outline">Read her story</PillLink>
+            <PillLink href="/book-consultation" arrow>Book a consultation</PillLink>
+            <PillLink href="/founder" tone="outline">Read her story</PillLink>
           </div>
           <dl className="mt-4 grid max-w-[520px] grid-cols-3 gap-6 border-t border-stone pt-6">
             {STATS.map(([v, k]) => (
@@ -46,7 +46,7 @@ export default function ProfessionalJourneyPage() {
             ))}
           </dl>
         </div>
-        <Photo src="/v2/images/founder-23.jpg" alt="Srishti, seated, chin resting on her hand in warm light" priority className="min-h-[420px] md:min-h-[600px] md:flex-1 md:rounded-tl-[260px]" />
+        <Photo src="/images/founder-23.jpg" alt="Srishti, seated, chin resting on her hand in warm light" priority className="min-h-[420px] md:min-h-[600px] md:flex-1 md:rounded-tl-[260px]" />
       </section>
 
       <section className="flex flex-col gap-12 px-[5vw] py-24 md:flex-row md:gap-16 md:py-28">
@@ -134,13 +134,13 @@ export default function ProfessionalJourneyPage() {
         <div className="flex flex-wrap items-center gap-x-12 gap-y-4">
           {PRESS.map((p) => <span key={p} className="font-bodoni text-xl text-ink">{p}</span>)}
         </div>
-        <PillLink href="/v2/magazines" tone="outline">View press</PillLink>
+        <PillLink href="/magazines" tone="outline">View press</PillLink>
       </section>
 
       <CtaBanner eyebrow="Your journey can begin too" title="Begin your own transformation"
         copy="Clinic-grade, non-invasive care at home across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad."
-        primary={{ href: "/v2/book-consultation", label: "Book a consultation" }} secondary={{ href: "https://wa.me/919773579126", label: "WhatsApp us" }}
-        image="/v2/images/founder-22.jpg" imageAlt="Srishti seated in white beneath stone arches by a lake" />
+        primary={{ href: "/book-consultation", label: "Book a consultation" }} secondary={{ href: "https://wa.me/919773579126", label: "WhatsApp us" }}
+        image="/images/founder-22.jpg" imageAlt="Srishti seated in white beneath stone arches by a lake" />
     </main>
   );
 }

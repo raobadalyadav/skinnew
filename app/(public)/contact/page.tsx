@@ -31,7 +31,7 @@ export default function ContactPage() {
           <Display as="h1" className="text-[clamp(48px,6vw,92px)]">Let’s talk about you</Display>
           <Body className="max-w-[440px]">A question about a treatment, a home visit or your first consultation — we’re here, and we reply personally.</Body>
         </div>
-        <Photo src="/v2/images/founder-22.jpg" alt="A woman seated in white beneath stone arches by a lake" priority className="min-h-[380px] md:min-h-[520px] md:flex-[1.15] md:rounded-tl-[260px]" />
+        <Photo src="/images/founder-22.jpg" alt="A woman seated in white beneath stone arches by a lake" priority className="min-h-[380px] md:min-h-[520px] md:flex-[1.15] md:rounded-tl-[260px]" />
       </section>
 
       <section className="grid gap-4 px-[5vw] pt-[72px] sm:grid-cols-2 lg:grid-cols-4">
@@ -51,7 +51,7 @@ export default function ContactPage() {
           <ContactForm />
         </div>
         <aside className="flex flex-col gap-7 lg:flex-1">
-          <Photo src="/v2/images/home-09.jpg" alt="Linen curtain beside a window with a mountain view" className="aspect-[4/3]" />
+          <Photo src="/images/home-09.jpg" alt="Linen curtain beside a window with a mountain view" className="aspect-[4/3]" />
           <div className="border-b border-stone pb-5">
             <Label className="text-taupe">Consultations</Label>
             <Body className="mt-1.5">Start online or by phone — before you commit to any treatment.</Body>

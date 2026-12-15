@@ -24,10 +24,10 @@ export const V2_GROUPS: { id: V2Group | "all"; label: string }[] = [
 // Ordered as the design numbers them (01–13)
 export const V2_CONCERNS: Record<string, V2ConcernMeta> = {
   acne: { group: "skin", image: "/v2/images/home-05.jpg", tone: "t1", name: "Acne", sub: "All types", blurb: "Clearer, calmer, healthier skin with personalised protocols." },
-  pigmentation: { group: "skin", image: "/v2/images/home-07.jpg", tone: "t4", name: "Pigmentation", blurb: "Even skin tone and a radiant complexion." },
+  pigmentation: { group: "skin", image: "/v2/images/home-07.jpg", tone: "t4", name: "Pigmentation (Face)", blurb: "Even skin tone and a radiant complexion — melasma, sun damage, dark spots." },
   "acne-scars": { group: "skin", image: "/v2/images/home-02.jpg", tone: "t1", name: "Acne scars", blurb: "Smoother skin with advanced regenerative protocols." },
   "hifu-fat-loss": { group: "body", image: "/v2/images/home-06.jpg", tone: "t2", name: "HIFU", sub: "Non-invasive fat loss program", blurb: "Visible toning and sculpting without surgery." },
-  "pigmented-areas": { group: "pigmented", image: "/v2/images/founder-26.jpg", tone: "t2", name: "Treatment for pigmented areas", blurb: "Dark neck, underarms, pubic area, dark back and more." },
+  "pigmented-areas": { group: "pigmented", image: "/v2/images/founder-26.jpg", tone: "t2", name: "Pigmentation (Body)", blurb: "Dark neck, underarms, pubic area, dark back and more." },
   "stretch-marks": { group: "body", image: "/v2/images/home-11.jpg", tone: "t1", name: "Stretch marks healing program", blurb: "Smoother, stronger, more even skin." },
   "hair-loss": { group: "hair", image: "/v2/images/home-04.jpg", tone: "t4", name: "Hair loss", blurb: "Reduce hair fall and strengthen from the root." },
   "hair-growth": { group: "hair", image: "/v2/images/home-03.jpg", tone: "t3", name: "Hair growth", blurb: "Thicker, fuller, healthier hair with regenerative science." },

@@ -29,7 +29,7 @@ export const CONCERNS: Record<string, ConcernCard[]> = {
       serviceSlug: "carbon-facial-laser-therapy",
       priceFrom: { slug: "carbon-facial-laser-therapy", sessions: 6 },
     },
-    { id: "pigmentation", imageFrom: "carbon-facial-laser-therapy", title: "Pigmentation", blurb: "Dark spots, melasma, sun damage and uneven tone." },
+    { id: "pigmentation", imageFrom: "carbon-facial-laser-therapy", title: "Pigmentation (Face)", blurb: "Dark spots, melasma, sun damage and uneven tone." },
     { id: "acne-scars", imageFrom: "mnrf-prp-face", title: "Acne Scars", blurb: "Pitted, rolling and textural scarring left behind by acne." },
   ],
   hair: [
@@ -49,7 +49,7 @@ export const CONCERNS: Record<string, ConcernCard[]> = {
     {
       id: "pigmented-areas",
       imageFrom: "carbon-facial-laser-body",
-      title: "Treatment for Pigmented Areas",
+      title: "Pigmentation (Body)",
       blurb: "Even out darkened skin on the body.",
       areas: ["Dark Neck", "Dark Underarms", "Dark Pubic Area", "Dark Back"],
     },

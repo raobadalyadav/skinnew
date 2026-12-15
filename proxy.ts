@@ -6,15 +6,80 @@ import { trackKey, TRACK_KEY_HEADER } from '@/lib/track-key';
 export async function proxy(req: NextRequest, event: NextFetchEvent) {
   const { pathname, searchParams } = req.nextUrl;
 
-  // Redirect /services/* to /treatments/*
+  // Map old /services category names to new /treatments concern IDs
+  const OLD_TO_NEW: Record<string, string> = {
+    'face': 'acne',           // face -> first skin concern
+    'skin': 'hifu-fat-loss',  // body skin -> first body concern
+    'hair': 'hair-loss',      // hair -> first hair concern
+    'body': 'hifu-fat-loss',  // body -> first body concern
+    'fat-loss': 'inch-loss',  // fat-loss -> first fat-loss concern
+    'stem-cell-iv-drips': 'reversal-of-symptoms', // stem cell -> first wellness concern
+  };
+
+  // Map old /treatments category names to new concern IDs (for direct access)
+  const TREATMENTS_OLD_TO_NEW: Record<string, string> = {
+    'face': 'acne',
+    'skin': 'hifu-fat-loss',
+    'hair': 'hair-loss',
+    'body': 'hifu-fat-loss',
+    'fat-loss': 'inch-loss',
+    'stem-cell-iv-drips': 'reversal-of-symptoms',
+  };
+
+  // Map old /services/[category]/[slug] to new /treatments/[concern]
+  const SERVICE_SLUG_MAP: Record<string, string> = {
+    'face/carbon-facial-laser-therapy': 'acne',
+    'face/hifu-face-neck': 'pigmentation',
+    'skin/hifu': 'hifu-fat-loss',
+    'face/pigmentation': 'pigmentation',
+    'face/acne': 'acne',
+    'hair/gfc': 'hair-loss',
+    'hair/gfc-with-mnrf': 'hair-loss-growth',
+    'hair/gfc-with-amino-acids': 'hair-growth',
+    'hair/gfc-with-mnrf-amino-acids': 'hair-loss-growth',
+    'skin/carbon-laser-therapy': 'pigmentation',
+    'stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip': 'reversal-of-symptoms',
+    'skin/skin-lightening-iv-drip': 'pigmentation',
+    'hair/gfc-therapy-hair': 'hair-loss',
+    'hair/gfc-mnrf-hair': 'hair-loss-growth',
+    'hair/gfc-amino-acids-hair': 'hair-growth',
+    'hair/gfc-mnrf-amino-acids-hair': 'hair-loss-growth',
+    'iv-therapy/iv-drip-fat-loss': 'inch-loss',
+    'iv-therapy/cocktail-therapy-stem-cell': 'reversal-of-symptoms',
+    'iv-therapy/cocktail-therapy-injectables': 'weight-loss',
+    'iv-therapy/iv-drip-injectables': 'weight-loss',
+    'iv-therapy/anti-ageing-stem-cell-therapy': 'reversal-of-symptoms',
+    'iv-therapy/skin-lightening-iv-drip': 'pigmentation',
+  };
+
+  // Redirect /services/* to /treatments/* with category/slug mapping
   if (pathname.startsWith('/services/')) {
-    const newPath = pathname.replace('/services/', '/treatments/');
+    const rest = pathname.replace('/services/', '');
+    // Check for exact slug match first
+    if (SERVICE_SLUG_MAP[rest]) {
+      const newPath = `/treatments/${SERVICE_SLUG_MAP[rest]}`;
+      return NextResponse.redirect(new URL(newPath, req.url), 301);
+    }
+    // Fallback: category-only mapping
+    const category = rest.split('/')[0];
+    const newCategory = OLD_TO_NEW[category] || category;
+    const newPath = `/treatments/${newCategory}`;
     return NextResponse.redirect(new URL(newPath, req.url), 301);
   }
 
   // Redirect /services root to /treatments
   if (pathname === '/services') {
     return NextResponse.redirect(new URL('/treatments', req.url), 301);
+  }
+
+  // Redirect old /treatments category names to new concern IDs
+  if (pathname.startsWith('/treatments/')) {
+    const category = pathname.replace('/treatments/', '');
+    const newCategory = TREATMENTS_OLD_TO_NEW[category];
+    if (newCategory) {
+      const newPath = `/treatments/${newCategory}`;
+      return NextResponse.redirect(new URL(newPath, req.url), 301);
+    }
   }
 
   // Block /v0/* routes (old site) - return 404

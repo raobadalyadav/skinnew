@@ -15,7 +15,7 @@ const CHANNELS = [
   { href: "https://wa.me/919773579126", icon: MessageCircle, kicker: "Fastest", title: "WhatsApp", value: "+91 97735 79126" },
   { href: "tel:+919773579126", icon: Phone, kicker: "Speak to the team", title: "Call us", value: "+91 97735 79126" },
   { href: "mailto:info@skinsbysrishti.com", icon: Mail, kicker: "For detailed queries", title: "Email", value: "info@skinsbysrishti.com" },
-  { href: "https://www.instagram.com/skinsbysrishti/", icon: FaInstagram, kicker: "Daily skin notes", title: "Instagram", value: "@skinsbysrishti" },
+  { href: "https://www.instagram.com/cosmetologistsrishti/", icon: FaInstagram, kicker: "Daily skin notes", title: "Instagram", value: "@cosmetologistsrishti" },
 ];
 const FAQS = [
   { question: "How do I book my first consultation?", answer: "Use the Book a consultation form, or message us on WhatsApp. We'll confirm a slot — online or at home." },

@@ -27,74 +27,8 @@ const nextConfig: NextConfig = {
       },
       // Flat SEO-brief URLs -> real nested /services/[category]/[slug] pages
       {
-        source: '/services/vegan-stem-cell-iv-drip',
-        destination: '/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip',
-        permanent: true,
-      },
-      {
-        source: '/services/skin-brightening-iv-drip',
-        destination: '/services/skin/skin-lightening-iv-drip',
-        permanent: true,
-      },
-      {
-        source: '/services/gfc-hair-treatment',
-        destination: '/services/hair/gfc-therapy-hair',
-        permanent: true,
-      },
-      {
-        source: '/services/carbon-facial-laser-therapy',
-        destination: '/services/face/carbon-facial-laser-therapy',
-        permanent: true,
-      },
-      {
-        source: '/services/hifu-face-neck',
-        destination: '/services/face/hifu-face-neck',
-        permanent: true,
-      },
-      // Broken SEO URLs fixed via 301 Redirects
-      {
-        source: '/services/skin/hifu',
-        destination: '/services/face/hifu-face-neck',
-        permanent: true,
-      },
-      {
-        source: '/services/face/pigmentation',
-        destination: '/services/face/carbon-facial-laser-therapy',
-        permanent: true,
-      },
-      {
-        source: '/services/face/acne',
-        destination: '/services/face/carbon-facial-laser-therapy',
-        permanent: true,
-      },
-      {
-        source: '/services/hair/gfc',
-        destination: '/services/hair/gfc-therapy-hair',
-        permanent: true,
-      },
-      {
-        source: '/services/hair/gfc-with-mnrf',
-        destination: '/services/hair/gfc-mnrf-hair',
-        permanent: true,
-      },
-      {
-        source: '/services/hair/gfc-with-amino-acids',
-        destination: '/services/hair/gfc-amino-acids-hair',
-        permanent: true,
-      },
-      {
-        source: '/services/hair/gfc-with-mnrf-amino-acids',
-        destination: '/services/hair/gfc-mnrf-amino-acids-hair',
-        permanent: true,
-      },
-      {
-        source: '/services/skin/carbon-laser-therapy',
-        destination: '/services/face/carbon-facial-laser-therapy',
-        permanent: true,
-      },
-      {
         source: '/acne-treatment',
-        destination: '/services/face/carbon-facial-laser-therapy',
+        destination: '/treatments/acne',
         permanent: true,
       },
       // Removed 404 pages — redirect to closest valid section
@@ -104,28 +38,89 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/treatments/pigmentation',
-        destination: '/services/face',
-        permanent: true,
-      },
-      {
         source: '/body-contouring',
-        destination: '/services/fat-loss',
+        destination: '/treatments/inch-loss',
         permanent: true,
       },
       {
         source: '/treatments/chemical-peels',
-        destination: '/services/face',
+        destination: '/treatments/acne',
         permanent: true,
       },
       {
         source: '/anti-ageing',
-        destination: '/services/skin',
+        destination: '/treatments/pigmentation',
         permanent: true,
       },
       {
         source: '/hair-treatments',
-        destination: '/services/hair',
+        destination: '/treatments/hair-loss',
+        permanent: true,
+      },
+      // Old /services/* redirects -> new /treatments/*
+      {
+        source: '/services/vegan-stem-cell-iv-drip',
+        destination: '/treatments/reversal-of-symptoms',
+        permanent: true,
+      },
+      {
+        source: '/services/skin-brightening-iv-drip',
+        destination: '/treatments/pigmentation',
+        permanent: true,
+      },
+      {
+        source: '/services/gfc-hair-treatment',
+        destination: '/treatments/hair-loss',
+        permanent: true,
+      },
+      {
+        source: '/services/carbon-facial-laser-therapy',
+        destination: '/treatments/acne',
+        permanent: true,
+      },
+      {
+        source: '/services/hifu-face-neck',
+        destination: '/treatments/pigmentation',
+        permanent: true,
+      },
+      {
+        source: '/services/skin/hifu',
+        destination: '/treatments/hifu-fat-loss',
+        permanent: true,
+      },
+      {
+        source: '/services/face/pigmentation',
+        destination: '/treatments/pigmentation',
+        permanent: true,
+      },
+      {
+        source: '/services/face/acne',
+        destination: '/treatments/acne',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc',
+        destination: '/treatments/hair-loss',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-mnrf',
+        destination: '/treatments/hair-loss-growth',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-amino-acids',
+        destination: '/treatments/hair-growth',
+        permanent: true,
+      },
+      {
+        source: '/services/hair/gfc-with-mnrf-amino-acids',
+        destination: '/treatments/hair-loss-growth',
+        permanent: true,
+      },
+      {
+        source: '/services/skin/carbon-laser-therapy',
+        destination: '/treatments/pigmentation',
         permanent: true,
       },
     ];

@@ -12,9 +12,9 @@ const TREATMENTS = [
   ["/treatments?cat=hair", "Hair"], ["/treatments?cat=body", "Non-invasive fat loss"], ["/treatments", "All treatments"],
 ] as const;
 const SOCIAL = [
-  ["https://www.instagram.com/skinsbysrishti/", "Instagram", FaInstagram],
+  ["https://www.instagram.com/cosmetologistsrishti/", "Instagram", FaInstagram],
   ["https://www.youtube.com/@SkinsbySrishti", "YouTube", FaYoutube],
-  ["https://www.linkedin.com/company/skins-by-srishti/", "LinkedIn", FaLinkedinIn],
+  ["https://www.linkedin.com/in/srishti-non-invasive-cosmetologist-a5b127419/", "LinkedIn", FaLinkedinIn],
   ["https://wa.me/919773579126", "WhatsApp", FaWhatsapp],
 ] as const;
 

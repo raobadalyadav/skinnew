@@ -158,7 +158,7 @@ export default function RootLayout({
                 "closes": "23:59"
               },
               "sameAs": [
-                "https://www.instagram.com/skinsbysrishti/",
+                "https://www.instagram.com/cosmetologistsrishti/",
                 "https://www.youtube.com/@SkinsbySrishti",
                 "https://www.linkedin.com/company/skins-by-srishti/",
                 "https://www.skinsbysrishti.com/"
@@ -179,7 +179,7 @@ export default function RootLayout({
               "url": "https://www.skinsbysrishti.com",
               "image": "https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=1080&q=75",
               "sameAs": [
-                "https://www.instagram.com/skinsbysrishti/",
+                "https://www.instagram.com/cosmetologistsrishti/",
                 "https://www.youtube.com/@SkinsbySrishti",
                 "https://www.linkedin.com/company/skins-by-srishti/",
                 "https://www.skinsbysrishti.com/"

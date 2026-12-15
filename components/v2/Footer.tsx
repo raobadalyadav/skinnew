@@ -36,8 +36,9 @@ export default function Footer() {
       <div className="grid grid-cols-1 gap-9 px-[5vw] pb-10 pt-12 sm:grid-cols-2 sm:gap-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
         <div className="flex flex-col gap-[18px]">
           <div>
-            <Link href="/" aria-label="Skins by Srishti, home" className="font-bodoni text-[40px] uppercase leading-none tracking-[0.02em] text-ivory!">Skins</Link>
-            <p className="pl-0.5 font-jost text-[7px] font-medium uppercase leading-normal tracking-[0.3em] text-[#8C7F73]">by Srishti</p>
+            <Link href="/" aria-label="Skins by Srishti, home" className="flex items-center gap-2">
+              <img src="/logo.png" alt="Skins by Srishti" className="h-12 w-auto" />
+            </Link>
           </div>
           <p className="font-garamond text-[17px] leading-[1.55] text-mist">Advanced regenerative aesthetics and wellness — rooted in science, delivered with precision.</p>
           <p className="font-garamond text-xl italic leading-[1.35] text-ivory">“Timeless beauty begins with wellness.”</p>

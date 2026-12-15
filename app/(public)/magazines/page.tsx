@@ -1,143 +1,90 @@
-"use client";
+import type { Metadata } from "next";
+import { getMagazines } from "@/lib/v2/magazines";
+import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink } from "@/components/v2/ui";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-import { BookOpen, BookOpenCheck, Sparkles } from "lucide-react";
-import MagazineFlipbook from "@/components/MagazineFlipbook";
+// Ported from design magazines.html — the archive shows the brand's own magazines from the DB
+// (the design's press-feature placeholders had no real headlines or dates).
+export const metadata: Metadata = {
+  title: { absolute: "Magazines & Press | Skins by Srishti" },
+  description: "Print features covering clinical breakthroughs, signature protocols and the science behind Skins by Srishti.",
+};
 
-interface Magazine {
-  _id: string;
-  title: string;
-  issue: string;
-  description: string;
-  pdfUrl: string;
-  pageCount: number;
-  coverImage: string;
-  pages: string[];
-}
+// DB-backed: refresh at most every 5 minutes so admin edits show without a redeploy
+export const revalidate = 300;
 
-export default function MagazinesPage() {
-  const [magazines, setMagazines] = useState<Magazine[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [activeMagazine, setActiveMagazine] = useState<Magazine | null>(null);
+const PRESS = [
+  { name: "Forbes", className: "text-[26px] tracking-[0.04em]" },
+  { name: "The Times of India", className: "text-[19px] normal-case italic" },
+  { name: "The Hindu", className: "text-[21px] normal-case" },
+  { name: "Hindustan Times", className: "text-lg" },
+  { name: "Mid-Day", className: "text-[22px] normal-case font-medium" },
+];
+const mast = "absolute left-0 right-0 top-4 text-center font-bodoni text-[clamp(20px,2.4vw,34px)] uppercase tracking-[0.12em] text-ivory";
 
-  useEffect(() => {
-    async function fetchMagazines() {
-      try {
-        const res = await fetch("/api/magazines");
-        const data = await res.json();
-        setMagazines(Array.isArray(data.data) ? data.data : []);
-      } catch (err) {
-        console.error("Failed to load magazines:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchMagazines();
-  }, []);
+export default async function MagazinesPage() {
+  const magazines = await getMagazines();
+  const lead = magazines[0];
 
   return (
-    <main className="min-h-screen pt-28 pb-20 md:pt-40 md:pb-32 bg-background relative overflow-hidden">
-      {/* Background Accents */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
-
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-3xl mb-16 md:mb-24"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <BookOpen className="w-5 h-5 text-primary" />
-            <span className="text-sm font-bold tracking-[0.2em] uppercase text-primary">Publications</span>
+    <main>
+      <section className="flex flex-col gap-14 px-[5vw] pb-24 pt-[72px] md:flex-row md:items-center">
+        <div className="flex flex-col gap-6 md:flex-1">
+          <Eyebrow>Publications</Eyebrow>
+          <Display as="h1" className="text-[clamp(46px,6vw,92px)]">Explore our magazines</Display>
+          <Body className="max-w-[460px]">Print features covering clinical breakthroughs, signature protocols and the science behind Skins by Srishti.</Body>
+          <div className="flex flex-wrap gap-3">
+            <PillLink href="#archive">Browse features</PillLink>
+            <PillLink href="#press" tone="outline">Press enquiries</PillLink>
           </div>
-          <h1 className="text-4xl md:text-6xl font-serif text-foreground leading-[1.1] mb-6">
-            Explore our Magazines
-          </h1>
-          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-            Flip through our exclusive print features — clinical breakthroughs, signature protocols, and the science behind Skins By Srishti.
-          </p>
-        </motion.div>
+        </div>
+        <div className="relative min-h-[440px] md:min-h-[560px] md:flex-[1.1]">
+          <Photo src="/images/home-03.jpg" className="absolute left-[4%] top-[14%] aspect-[3/4] w-[44%] -rotate-6 shadow-xl"><span className={mast}>Skins</span></Photo>
+          <Photo src="/images/founder-27.jpg" className="absolute right-[4%] top-[10%] aspect-[3/4] w-[44%] rotate-[5deg] shadow-xl"><span className={mast}>Skins</span></Photo>
+          <Photo src={lead?.cover || "/images/founder-23.jpg"} alt={lead ? `${lead.title} — ${lead.issue} cover` : ""} priority
+            className="absolute left-1/4 top-0 z-10 aspect-[3/4] w-1/2 shadow-2xl">
+            {lead ? <Label className="absolute bottom-4 left-4 rounded-sm bg-ink/80 px-2.5 py-1.5 text-ivory">{lead.issue}</Label> : <span className={mast}>Skins</span>}
+          </Photo>
+        </div>
+      </section>
 
-        {/* Grid */}
-        {loading ? (
-          <div className="flex justify-center items-center h-40">
-            <div className="w-10 h-10 border-[3px] border-primary/30 border-t-primary rounded-full animate-spin" />
+      <section className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 bg-ink px-[5vw] py-11">
+        <Label className="text-dust">As featured in</Label>
+        <div className="flex flex-wrap items-center gap-x-12 gap-y-4">
+          {PRESS.map((p) => <span key={p.name} className={`font-bodoni uppercase text-ivory ${p.className}`}>{p.name}</span>)}
+        </div>
+      </section>
+
+      <section id="archive" className="flex scroll-mt-28 flex-col gap-10 px-[5vw] py-24 md:py-28">
+        <Intro eyebrow="The archive" title="Skins by Srishti, in print" />
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {magazines.map((m) => (
+            <article key={m.id} className="flex flex-col gap-[18px]">
+              <a href={m.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`Read ${m.title} — ${m.issue} (PDF)`} className="block transition-transform hover:-translate-y-1">
+                <Photo src={m.cover} alt={`${m.title} — ${m.issue} cover`} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[3/4] shadow-lg" />
+              </a>
+              <div className="flex flex-col gap-2">
+                <Label className="text-taupe">{m.issue} · {m.pageCount} pages</Label>
+                <Display as="h3" className="text-2xl">{m.title}</Display>
+                {m.description && <Body className="text-[17px]">{m.description}</Body>}
+                <a href={m.pdfUrl} target="_blank" rel="noopener noreferrer" className="mt-1.5 font-jost text-[10px] font-medium uppercase tracking-[0.2em] text-ink! underline underline-offset-4">Read the magazine</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="press" className="flex scroll-mt-28 flex-col bg-linen md:flex-row">
+        <Photo src="/images/founder-24.jpg" alt="A pale stone with a flowering branch in soft light" className="min-h-[360px] md:min-h-[460px] md:flex-1 md:rounded-r-[230px]" />
+        <div className="flex flex-col justify-center gap-6 px-[5vw] py-20 md:flex-1">
+          <Eyebrow>Press & collaborations</Eyebrow>
+          <Display className="text-[clamp(32px,3.8vw,54px)]">Writing about regenerative aesthetics?</Display>
+          <Body className="max-w-[460px]">For interviews, expert quotes and editorial collaborations with Srishti, write to us — we respond to press enquiries personally.</Body>
+          <div className="flex flex-wrap gap-3">
+            <PillLink href="mailto:info@skinsbysrishti.com?subject=Press%20enquiry">Email press team</PillLink>
+            <PillLink href="/professional-journey" tone="outline">Srishti’s profile</PillLink>
           </div>
-        ) : magazines.length === 0 ? (
-          <div className="text-center py-20 text-muted-foreground">
-            <Sparkles size={48} className="mx-auto mb-4 opacity-30" />
-            <p>No magazines available yet.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
-            {magazines.map((magazine, index) => (
-              <motion.div
-                key={magazine._id}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.2, ease: "easeOut" }}
-                className="group cursor-pointer flex flex-col"
-                onClick={() => setActiveMagazine(magazine)}
-              >
-                {/* Cover Image */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted/30 mb-6 border border-border/50 rounded-md">
-                  <Image
-                    src={magazine.coverImage}
-                    alt={magazine.title}
-                    fill
-                    unoptimized
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[2px]">
-                    <span className="flex items-center gap-2 bg-background text-foreground px-6 py-3 rounded-full font-medium tracking-wide group-hover:bg-primary group-hover:text-primary-foreground transition-colors transform translate-y-4 group-hover:translate-y-0 duration-500">
-                      <BookOpenCheck className="w-4 h-4" /> Read Issue
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold tracking-widest uppercase text-primary">{magazine.issue}</span>
-                    <span className="text-xs text-muted-foreground">{magazine.pageCount} Pages</span>
-                  </div>
-                  <h2 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">
-                    {magazine.title}
-                  </h2>
-                  {magazine.description && (
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {magazine.description}
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        )}
-
-      </div>
-
-      {/* Flipbook Reader */}
-      <AnimatePresence>
-        {activeMagazine && (
-          <MagazineFlipbook
-            title={activeMagazine.title}
-            issue={activeMagazine.issue}
-            pages={activeMagazine.pages}
-            pdfUrl={activeMagazine.pdfUrl}
-            onClose={() => setActiveMagazine(null)}
-          />
-        )}
-      </AnimatePresence>
+        </div>
+      </section>
     </main>
   );
 }

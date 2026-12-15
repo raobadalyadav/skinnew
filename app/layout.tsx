@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Skins by Srishti",
     images: [
       {
-        url: "https://www.skinsbysrishti.com/_next/image?url=%2FLogonew.png&w=828&q=75",
+        url: "https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=828&q=75",
         width: 1200,
         height: 630,
         alt: "Skins by Srishti",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Srishti Cosmetologist",
     description: "Premium clinic-free, at-home cosmetology brand in Delhi NCR.",
-    images: ["https://www.skinsbysrishti.com/_next/image?url=%2FLogonew.png&w=828&q=75"],
+    images: ["https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=828&q=75"],
   },
   robots: {
     index: true,
@@ -126,7 +126,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               "name": "Srishti Cosmetologist",
-              "image": "https://www.skinsbysrishti.com/_next/image?url=%2FLogonew.png&w=828&q=75",
+              "image": "https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=828&q=75",
               "@id": "",
               "url": "https://www.skinsbysrishti.com/",
               "telephone": "+91 97735 79126",
@@ -177,7 +177,7 @@ export default function RootLayout({
               "@type": "Person",
               "name": "Srishti Cosmetologist",
               "url": "https://www.skinsbysrishti.com",
-              "image": "https://www.skinsbysrishti.com/_next/image?url=%2Faboutimages.png&w=1080&q=75",
+              "image": "https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=1080&q=75",
               "sameAs": [
                 "https://www.instagram.com/skinsbysrishti/",
                 "https://www.youtube.com/@SkinsbySrishti",
@@ -207,7 +207,7 @@ export default function RootLayout({
               },
               "headline": "Srishti non invasive cosmetologist",
               "description": "Skins By Srishti: 30 target keywords across four buckets — at-home differentiator, city+treatment local intent, signature/branded treatments, and bottom-funnel cost/booking terms — to drive calls, clicks, and leads for this clinic-free, at-home cosmetology brand.",
-              "image": "https://www.skinsbysrishti.com/_next/image?url=%2FLogonew.png&w=828&q=75",  
+              "image": "https://www.skinsbysrishti.com/_next/image?url=%2Flogo.png&w=828&q=75",  
               "author": {
                 "@type": "Person",
                 "name": "Srishti",

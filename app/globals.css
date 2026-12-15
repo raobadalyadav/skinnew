@@ -162,3 +162,28 @@ a { color: inherit; }
 .animate-marquee {
   animation: marquee 30s linear infinite;
 }
+/* ── v2 design tokens (new names only — v1 classes are unaffected) ──
+   Fonts resolve to the next/font variables set on the v2 layout. */
+@theme inline {
+  --font-bodoni: var(--v2-bodoni), "Didot", serif;
+  --font-garamond: var(--v2-garamond), Georgia, serif;
+  --font-jost: var(--v2-jost), sans-serif;
+  --font-script: var(--v2-script), cursive;
+
+  --color-cream: #F2EEE8;   /* page */
+  --color-paper: #F7F4EF;   /* form panels */
+  --color-linen: #E8E1D8;   /* tinted sections */
+  --color-sand: #CDB9A2;    /* CTA bands */
+  --color-stone: #CFC4B6;   /* hairlines */
+  --color-silt: #B8AC9D;    /* input underline */
+  --color-mist: #BFB2A3;
+  --color-smoke: #D9CFC3;   /* text on dark */
+  --color-dust: #A8998B;
+  --color-taupe: #6B5D51;   /* muted labels */
+  --color-umber: #4A3F37;   /* eyebrows */
+  --color-bark: #3A322C;    /* body copy */
+  --color-clay: #8A5A3E;    /* accent */
+  --color-char: #2A231F;    /* dividers on dark */
+  --color-ink: #14110F;     /* primary dark */
+  --color-ivory: #F4F0EA;   /* text on dark */
+}

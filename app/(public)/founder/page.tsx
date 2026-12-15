@@ -1,196 +1,116 @@
-"use client";
+import type { Metadata } from "next";
+import { Body, Display, Eyebrow, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
 
-import React from "react";
-import { motion, Variants } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Quote, ArrowRight, Activity, ArrowDown } from "lucide-react";
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+// Ported from design founder.html
+export const metadata: Metadata = {
+  title: { absolute: "Her Journey — Srishti, Founder | Skins by Srishti" },
+  description: "From personal healing to a purpose: the story of Srishti, founder of Skins by Srishti.",
 };
 
-const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-};
+const PATH = [
+  { img: "/v2/images/founder-19.jpg", alt: "Black and white portrait", title: "The challenges", text: "Navigating PCOD, skin concerns, hair fall and metabolic health issues in my own life." },
+  { img: "/v2/images/founder-21.jpg", alt: "Writing notes at a desk", title: "The curiosity", text: "A deep interest in understanding skin science, regenerative aesthetics and holistic wellness." },
+  { img: "/v2/images/founder-28.jpg", alt: "Studying at a desk", title: "The learning", text: "Years of training, certifications and hands-on experience in non-invasive cosmetology." },
+  { img: "/v2/images/founder-20.jpg", alt: "Srishti today", title: "The purpose", text: "To help others through personalised, science-backed care that enhances their natural confidence." },
+];
+const VALUES = [
+  { img: "/v2/images/founder-26.jpg", alt: "Neck and shoulder in warm light", title: "Individuality", text: "Every person is unique, and so is their treatment journey." },
+  { img: "/v2/images/founder-29.jpg", alt: "Dried leaf against a stone wall", title: "Informed care", text: "We combine advanced science with personalised plans." },
+  { img: "/v2/images/founder-25.jpg", alt: "Shoulder with glowing skin", title: "Natural-looking results", text: "Enhancing your natural self, never changing who you are." },
+];
 
 export default function FounderPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden flex flex-col pt-[100px] relative bg-background">
-      {/* Subtle Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vh] bg-primary/10 blur-[120px] rounded-full -z-10 pointer-events-none" />
+    <main>
+      <Photo src="/v2/images/founder-23.jpg" alt="Srishti seated with chin on hand in a cream blazer, in warm light" priority imgClassName="object-[70%_30%]"
+        className="flex min-h-[600px] items-center bg-[#C9A47F]">
+        <div className="relative flex max-w-[600px] flex-col gap-6 bg-linear-to-r from-[#EADBC8]/95 via-[#EADBC8]/70 to-transparent px-[5vw] py-20">
+          <Eyebrow>Meet Srishti</Eyebrow>
+          <Display as="h1" className="text-[clamp(48px,6.4vw,100px)]">The founder</Display>
+          <Display as="p" className="text-[22px] normal-case italic">A journey that began with healing — and grew into a purpose.</Display>
+          <Body className="max-w-[440px]">What started as a personal journey through health and skin challenges, turned into a deep passion for understanding the science of regenerative aesthetics and helping others feel confident in their own skin.</Body>
+          <div><PillLink href="#story" arrow>Our story</PillLink></div>
+          <span aria-hidden className="w-40 -rotate-[8deg] font-script text-5xl leading-[0.95]">More Than Skin Deep</span>
+        </div>
+      </Photo>
 
-      {/* Hero Header */}
-      <section className="w-full max-w-[1000px] mx-auto px-6 md:px-16 py-16 md:py-24 text-center">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-        >
-          <motion.p variants={fadeUp} className="text-primary text-xs uppercase tracking-[0.3em] font-bold mb-6">
-            Professional Journey
-          </motion.p>
-          <motion.h1 variants={fadeUp} className="font-serif text-[clamp(40px,6vw,80px)] leading-[1.05] mb-8 text-foreground">
-            The Professional Journey of Srishti
-          </motion.h1>
-          <motion.div variants={fadeUp} className="w-24 h-[1px] bg-primary/50 mx-auto mt-8 mb-16" />
-        </motion.div>
+      <section id="story" className="flex scroll-mt-28 flex-col gap-10 px-[5vw] py-24 md:flex-row md:items-center md:gap-16 md:py-28">
+        <Photo src="/v2/images/founder-27.jpg" alt="Srishti in profile among sunlit leaves" className="aspect-[3/4] rounded-t-full md:flex-1" />
+        <div className="flex flex-col gap-6 md:flex-[1.2]">
+          <Display className="text-[clamp(32px,3.8vw,54px)]">From personal challenges to a bigger purpose</Display>
+          <Body>Like many, I faced a phase in my life where my health felt out of balance — dealing with PCOD, skin concerns, hair fall and several metabolic issues. It was during this time that I realised how deeply our inner health, outer appearance and self-confidence are connected.</Body>
+          <Body>This personal experience led me to explore cosmetology, skin science and regenerative wellness — not just for myself, but for everyone who feels unseen in their struggles.</Body>
+          <blockquote className="mt-4 border-l border-clay pl-6">
+            <p className="font-bodoni text-[clamp(22px,2.2vw,30px)] italic leading-snug">My journey started with healing myself. My purpose is to help others discover confidence in becoming the healthiest version of themselves.</p>
+            <footer className="mt-3"><Label className="text-taupe">— Srishti</Label></footer>
+          </blockquote>
+        </div>
       </section>
 
-      {/* Content Body */}
-      <section className="w-full max-w-[900px] mx-auto px-6 md:px-16 pb-24 md:pb-40">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="space-y-12"
-        >
-          <motion.div variants={fadeUp} className="prose prose-lg dark:prose-invert max-w-none">
-            <p className="text-xl md:text-2xl font-serif leading-relaxed text-foreground mb-8">
-              Srishti's journey into the world of aesthetics, cosmetology, and wellness began not in a classroom or clinic, but through her own personal health transformation.
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              Like millions of women worldwide, she faced the challenges of Polycystic Ovarian Disease (PCOD) — a condition that significantly impacted her physical health, confidence, and overall well-being. The effects extended beyond hormonal imbalance, leading to weight gain, persistent acne, skin concerns, insulin resistance resulting in high blood sugar (Diabetes), thyroid issues, and the development of fatty liver (Non-Alcoholic).
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              These challenges affected not only her appearance but also her quality of life — on top of a host of metabolic issues, she was going through a very serious hair fall problem too. Passing a comb meant losing a handful of hair.
-            </p>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="flex flex-col items-center justify-center my-12 w-full">
-            <div className="w-full relative rounded-3xl overflow-hidden shadow-2xl bg-card/50">
-              <Image
-                src="/founder2.png"
-                alt="Srishti Founder"
-                width={1200}
-                height={800}
-                className="w-full h-auto object-contain"
-                sizes="(max-width: 1024px) 100vw, 1000px"
-              />
-            </div>
-            <p className="text-muted-foreground text-sm md:text-base italic mt-6 font-serif">
-              The toll of PCOD, metabolic imbalance & severe hair fall
-            </p>
-          </motion.div>
-
-          {/* Transformation Highlight Block */}
-          <motion.div variants={fadeUp} className="my-20 relative">
-            <div className="absolute inset-0 bg-primary/5 rounded-[2.5rem] -z-10 blur-xl" />
-            <div className="bg-card border border-border/50 rounded-3xl p-10 md:p-16 shadow-2xl overflow-hidden relative">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-
-              <div className="text-center mb-12 relative z-10">
-                <h3 className="font-serif text-3xl md:text-4xl text-foreground">Srishti's Transformation</h3>
-              </div>
-
-              <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 relative z-10">
-                <div className="text-center">
-                  <div className="text-5xl md:text-7xl font-bold font-serif text-foreground mb-2">86</div>
-                  <div className="text-sm uppercase tracking-widest text-muted-foreground">Kgs — Before</div>
-                </div>
-
-                <div className="hidden md:flex flex-col items-center justify-center text-primary/50">
-                  <div className="w-16 h-[1px] bg-primary/50" />
-                  <ArrowRight className="absolute" size={24} />
-                </div>
-
-                <div className="md:hidden flex items-center justify-center text-primary/50 py-4">
-                  <ArrowDown size={32} />
-                </div>
-
-                <div className="text-center">
-                  <div className="text-5xl md:text-7xl font-bold font-serif text-primary mb-2">49</div>
-                  <div className="text-sm uppercase tracking-widest text-primary">Kgs — Today</div>
-                </div>
-              </div>
-
-              <p className="text-center text-muted-foreground mt-12 max-w-xl mx-auto italic relative z-10">
-                From 86 Kgs to a sharp 49 Kgs of weight — not just numbers, but a testament to her journey of resilience and proven non-invasive procedures.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="prose prose-lg dark:prose-invert max-w-none space-y-8">
-            <p className="text-muted-foreground leading-loose">
-              Determined to reclaim her health, Srishti embarked on a journey of self-discovery, learning, and transformation. What began as a personal quest to understand the root causes of her health concerns soon evolved into a deep passion for skin science, aesthetic medicine, nutrition, regenerative wellness, and preventive healthcare.
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              Through extensive research, professional education, advanced training, and practical application, she developed a profound understanding of the intricate relationship between hormones, metabolism, nutrition, skin health, aging, bio-hacking procedures, and overall wellness. Her own transformation became living proof that sustainable results are achieved not through temporary solutions, but through a comprehensive and science-backed approach to health and beauty.
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              Inspired by her journey and driven by a desire to help others facing similar challenges, Srishti dedicated her career to empowering individuals to achieve healthier skin, improved confidence, and enhanced well-being. Over the years, she refined her expertise in advanced cosmetology, regenerative aesthetics, anti-aging therapies, wellness optimization, and personalized treatment protocols.
-            </p>
-
-            <p className="text-foreground font-medium text-xl border-l-2 border-primary pl-6 my-12 italic leading-relaxed">
-              This vision ultimately led to the creation of Skins By Srishti — a premium destination where aesthetics and wellness converge. Today, the practice serves a discerning clientele seeking sophisticated, evidence-based solutions that address not only external concerns but also the internal factors influencing skin health and aging.
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              What sets Srishti apart is her ability to empathize with her clients on a deeply personal level. Having experienced her own struggles with PCOD-related skin and metabolic challenges, she understands that every transformation journey is unique. This perspective enables her to create highly personalized treatment plans that prioritize long-term wellness, natural-looking results, and sustainable outcomes.
-            </p>
-
-            <p className="text-muted-foreground leading-loose">
-              Today, through Skins By Srishti, she continues her mission of helping individuals look better, feel stronger, and live healthier — proving that true beauty begins with wellness, confidence, and self-care.
-            </p>
-          </motion.div>
-        </motion.div>
+      <section className="flex flex-col gap-8 bg-linen px-[5vw] py-20 md:flex-row md:items-center md:gap-14">
+        <div className="flex flex-col gap-5 md:flex-1">
+          <Eyebrow>Her own transformation</Eyebrow>
+          <Body className="max-w-[460px]">Through non-invasive procedures, nutrition and regenerative wellness, Srishti rebuilt her own health — the experience that shapes every protocol today.</Body>
+        </div>
+        <div className="flex items-end gap-10">
+          {[["Before", "86 kg"], ["Today", "49 kg"]].map(([k, v]) => (
+            <div key={k}><Label className="text-taupe">{k}</Label><p className="font-bodoni text-[clamp(44px,5vw,72px)] leading-none">{v}</p></div>
+          ))}
+        </div>
+        <PillLink href="/v2/professional-journey">Her professional journey</PillLink>
       </section>
 
-      {/* Quote Section */}
-      <section className="w-full relative py-32 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-muted -z-20" />
-        <Quote className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/5 w-64 h-64 -z-10" />
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="max-w-[900px] mx-auto text-center"
-        >
-          <p className="font-serif text-[clamp(28px,4vw,48px)] leading-[1.4] text-foreground relative z-10 italic">
-            &ldquo;My journey started with healing myself. My purpose is to help others discover the confidence that comes with becoming the healthiest version of themselves.&rdquo;
-          </p>
-          <div className="mt-12 flex items-center justify-center gap-4">
-            <div className="w-12 h-[1px] bg-primary/50" />
-            <p className="text-primary text-xs uppercase tracking-[0.3em] font-bold">
-              Srishti — Founder
-            </p>
-            <div className="w-12 h-[1px] bg-primary/50" />
+      <section className="flex flex-col gap-12 bg-ink px-[5vw] py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex max-w-[640px] flex-col gap-5">
+            <Eyebrow className="text-sand">My journey</Eyebrow>
+            <Display className="text-[clamp(34px,4vw,56px)] text-ivory">A path shaped by experience</Display>
           </div>
-        </motion.div>
+          <Body className="max-w-[440px] text-smoke">Every challenge taught me something — about the body, the mind and the power of personalised care. This journey continues to inspire me to create a space where science, empathy and aesthetics come together.</Body>
+        </div>
+        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {PATH.map((p) => (
+            <li key={p.title} className="flex flex-col gap-4">
+              <Photo src={p.img} alt={p.alt} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/3]" />
+              <Label className="text-sand">{p.title}</Label>
+              <Body className="text-[17px] text-smoke">{p.text}</Body>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="w-full py-32 px-6 text-center relative overflow-hidden">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="max-w-[800px] mx-auto flex flex-col items-center relative z-10"
-        >
-          <motion.h2 variants={fadeUp} className="font-serif text-4xl md:text-5xl leading-[1.1] mb-8 text-foreground">
-            Begin Your Own Transformation
-          </motion.h2>
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
-            <Link href="/contact" className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-foreground text-background px-10 py-6 h-auto rounded-full text-xs font-bold tracking-[0.2em] hover:scale-105 transition-all shadow-xl hover:shadow-primary/25 uppercase">
-                Book a Consultation
-              </Button>
-            </Link>
-          </motion.div>
-        </motion.div>
+      <section className="flex flex-col gap-12 px-[5vw] py-24 md:py-28">
+        <div className="flex flex-col gap-10 md:flex-row md:items-end md:gap-14">
+          <div className="flex flex-col gap-5 md:flex-1">
+            <Eyebrow>Our philosophy</Eyebrow>
+            <Display className="text-[clamp(32px,3.8vw,54px)]">Beauty, viewed through a wider lens</Display>
+            <Body className="max-w-[520px]">Beauty is not just about how you look — it’s about how you feel, how you function and how confidently you live your life. At Skins by Srishti, we take a holistic and individual approach to every journey.</Body>
+          </div>
+          <Photo src="/v2/images/founder-24.jpg" alt="Stone with dried botanicals in sunlight" className="aspect-[16/10] md:flex-1" />
+        </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {VALUES.map((v, i) => (
+            <article key={v.title} className="flex flex-col gap-4">
+              <Photo src={v.img} alt={v.alt} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/3.2] rounded-t-full" />
+              <Label className="text-taupe">{STEP_NUMBER(i)}</Label>
+              <Display as="h3" className="text-2xl">{v.title}</Display>
+              <Body className="text-[17px]">{v.text}</Body>
+            </article>
+          ))}
+        </div>
       </section>
+
+      <Photo src="/v2/images/founder-22.jpg" alt="Srishti seated on stone by the water beneath an arch" className="flex min-h-[520px] items-center bg-[#C9A47F]">
+        <div className="relative flex max-w-[600px] flex-col gap-6 bg-linear-to-r from-[#EADBC8]/95 via-[#EADBC8]/70 to-transparent px-[5vw] py-20">
+          <Eyebrow>Your journey can begin too</Eyebrow>
+          <Display className="text-[clamp(34px,4.2vw,60px)]">Let’s create a personalised plan for you</Display>
+          <Body className="max-w-[440px]">Book a one-on-one consultation to discuss your concerns, understand your goals and explore a treatment plan designed just for you.</Body>
+          <div className="flex flex-wrap gap-3.5">
+            <PillLink href="/v2/book-consultation" arrow>Book a consultation</PillLink>
+            <PillLink href="/v2/professional-journey" tone="outline">Professional journey</PillLink>
+          </div>
+        </div>
+      </Photo>
     </main>
   );
 }

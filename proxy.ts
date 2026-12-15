@@ -4,9 +4,27 @@ import { getToken } from 'next-auth/jwt';
 import { trackKey, TRACK_KEY_HEADER } from '@/lib/track-key';
 
 export async function proxy(req: NextRequest, event: NextFetchEvent) {
+  const { pathname, searchParams } = req.nextUrl;
+
+  // Redirect /services/* to /treatments/*
+  if (pathname.startsWith('/services/')) {
+    const newPath = pathname.replace('/services/', '/treatments/');
+    return NextResponse.redirect(new URL(newPath, req.url), 301);
+  }
+
+  // Redirect /services root to /treatments
+  if (pathname === '/services') {
+    return NextResponse.redirect(new URL('/treatments', req.url), 301);
+  }
+
+  // Block /v0/* routes (old site) - return 404
+  if (pathname.startsWith('/v0/')) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   // Admin area: require a staff session on the server (the layout's client-side check alone
   // still sent the admin pages to anyone). APIs verify the session themselves as well.
-  if (req.nextUrl.pathname.startsWith('/wp-admin')) {
+  if (pathname.startsWith('/wp-admin')) {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
     const role = String(token?.role ?? '').toUpperCase();
     if (role !== 'ADMIN' && role !== 'STAFF') {
@@ -19,8 +37,6 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
 
   // Only track GET requests to actual pages
   if (req.method !== 'GET') return NextResponse.next();
-
-  const { pathname, searchParams } = req.nextUrl;
 
   // Skip tracking for static files, API routes, and admin area
   if (

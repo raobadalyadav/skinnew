@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import { topicFor, type V2Post } from "./blog-topics";
 
-export { TOPIC_LABEL, topicFor, type BlogTopic, type V2Post } from "./blog-topics";
+export { TOPIC_LABEL } from "./blog-topics";
 
 // Read-only blog access for v2. The DB's categories are SEO keywords, so v2 groups posts into
 // the design's five topics by title keywords (first match wins).

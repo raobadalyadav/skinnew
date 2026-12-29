@@ -6,6 +6,7 @@ import Transformation from "@/models/Transformation";
 import CompareSlider from "@/components/v2/CompareSlider";
 import CtaBanner from "@/components/v2/CtaBanner";
 import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design transformations.html — real before/after entries from the DB only
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default async function TransformationsPage() {
 
   return (
     <main>
+      <PageSchema path="/transformations" />
       <section className="flex flex-col gap-14 px-[5vw] pb-24 pt-10 lg:flex-row lg:items-center">
         <div className="flex flex-col gap-6 lg:max-w-[460px] lg:flex-1">
           <Eyebrow>Transformations</Eyebrow>

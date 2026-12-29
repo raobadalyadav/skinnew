@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Body, Display, Eyebrow, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design founder.html
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ const VALUES = [
 export default function FounderPage() {
   return (
     <main>
+      <PageSchema path="/founder" />
       <Photo src="/images/founder-23.jpg" alt="Srishti seated with chin on hand in a cream blazer, in warm light" priority imgClassName="object-[70%_30%]"
         className="flex min-h-[600px] items-center bg-[#C9A47F]">
         <div className="relative flex max-w-[600px] flex-col gap-6 bg-linear-to-r from-[#EADBC8]/95 via-[#EADBC8]/70 to-transparent px-[5vw] py-20">

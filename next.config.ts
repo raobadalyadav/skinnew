@@ -31,10 +31,21 @@ const nextConfig: NextConfig = {
         destination: '/treatments/acne',
         permanent: true,
       },
+      // v1 URLs that the old sitemap submitted to Google
+      {
+        source: '/about',
+        destination: '/founder',
+        permanent: true,
+      },
+      {
+        source: '/pages/:slug(privacy-policy|terms-of-use|refund-policy)',
+        destination: '/:slug',
+        permanent: true,
+      },
       // Removed 404 pages — redirect to closest valid section
       {
         source: '/certifications',
-        destination: '/about',
+        destination: '/professional-journey',
         permanent: true,
       },
       {

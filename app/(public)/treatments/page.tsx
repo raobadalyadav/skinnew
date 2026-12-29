@@ -4,6 +4,7 @@ import { V2_CONCERNS } from "@/lib/v2/concern-meta";
 import { getAllConcernPrices } from "@/lib/v2/concern-data";
 import TreatmentsBrowser, { type TreatmentCard } from "@/components/v2/TreatmentsBrowser";
 import { BestSeller, Body, CircleLink, Display, Eyebrow, Label, Photo, PillLink } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design treatments.html
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default async function TreatmentsPage() {
 
   return (
     <main>
+      <PageSchema path="/treatments" />
       <Photo src="/images/treatments-13.jpg" alt="Woman with face lifted to the light" priority imgClassName="object-[70%_30%]"
         className="flex min-h-[460px] flex-col justify-end bg-[#C9A47F] md:min-h-[560px]">
         <div className="relative flex max-w-[640px] flex-col gap-6 bg-linear-to-r from-[#EADBC8]/95 via-[#EADBC8]/70 to-transparent px-[5vw] py-14 md:py-20">

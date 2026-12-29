@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChevronsLeftRight } from "lucide-react";
 import CtaBanner from "@/components/v2/CtaBanner";
 import { Body, CircleLink, Display, Eyebrow, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design index.html
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ const SCIENCE_POINTS = ["Regenerative cell science", "Natural bio-actives", "Per
 export default function HomePage() {
   return (
     <main>
+      <PageSchema path="/" />
       {/* Hero */}
       <section className="flex flex-col md:min-h-[720px] md:flex-row md:gap-10 md:pl-[5vw]">
         <div className="order-2 flex flex-col justify-center gap-7 px-[5vw] py-9 md:order-1 md:flex-1 md:px-0 md:py-10">

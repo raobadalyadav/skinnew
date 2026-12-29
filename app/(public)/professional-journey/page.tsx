@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Award, BadgeCheck } from "lucide-react";
 import CtaBanner from "@/components/v2/CtaBanner";
 import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design professional-journey.html (unknown years/certificates omitted; only verified facts)
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ const PRESS = ["Forbes", "The Times of India", "The Hindu", "Hindustan Times", "
 export default function ProfessionalJourneyPage() {
   return (
     <main>
+      <PageSchema path="/professional-journey" />
       <section className="flex flex-col md:min-h-[640px] md:flex-row md:gap-10 md:pl-[5vw]">
         <div className="flex flex-col justify-center gap-7 px-[5vw] py-10 md:flex-1 md:px-0">
           <Eyebrow>About · Professional journey</Eyebrow>

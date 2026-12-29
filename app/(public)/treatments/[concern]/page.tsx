@@ -9,6 +9,7 @@ import OfferBadge, { formatLakh } from "@/components/OfferBadge";
 import CtaBanner from "@/components/v2/CtaBanner";
 import Faq from "@/components/v2/Faq";
 import { BestSeller, Body, CircleLink, Display, Eyebrow, Intro, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Concern detail — ported from design treatments-acne.html, generalised to every concern.
 // Sections render only when there is real data behind them (no design placeholders on screen).
@@ -77,6 +78,7 @@ export default async function ConcernPage({ params }: Params) {
 
   return (
     <main>
+      <PageSchema path={`/treatments/${id}`} />
       <nav aria-label="Breadcrumb" className="px-[5vw] pb-2 pt-4">
         <ol className="flex flex-wrap items-center gap-2.5">
           <li><Link href="/treatments" className={crumb}>Treatments</Link></li>

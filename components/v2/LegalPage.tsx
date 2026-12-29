@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import dbConnect from "@/lib/db";
 import { Page } from "@/models/Page";
+import { PageSchema } from "@/lib/schema";
 import { sanitizeRichText } from "@/lib/security";
 import { Body, Display, Eyebrow } from "./ui";
 
@@ -20,6 +21,7 @@ export default async function LegalPage({ slug }: { slug: string }) {
   const updated = new Date(page.updatedAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   return (
     <main>
+      <PageSchema path={`/${slug}`} />
       <div className="mx-auto max-w-[780px] border-b border-[#E2DAD0] px-[5vw] pb-10 pt-14 sm:pb-14 sm:pt-20">
         <Eyebrow>Legal</Eyebrow>
         <Display as="h1" className="mt-3.5 text-[clamp(34px,4.5vw,60px)]">{page.title}</Display>

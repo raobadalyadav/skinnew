@@ -3,6 +3,7 @@ import { getPosts } from "@/lib/v2/blog";
 import BlogBrowser from "@/components/v2/BlogBrowser";
 import CtaBanner from "@/components/v2/CtaBanner";
 import { Body, Display, Eyebrow } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design blog.html — published posts from the DB
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default async function BlogPage() {
   const posts = await getPosts();
   return (
     <main>
+      <PageSchema path="/blog" />
       <section className="flex flex-col gap-5 px-[5vw] pb-10 pt-[72px]">
         <Eyebrow>The journal</Eyebrow>
         <Display as="h1" className="text-[clamp(46px,6vw,92px)]">The blog</Display>

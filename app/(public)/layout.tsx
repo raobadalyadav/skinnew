@@ -3,8 +3,7 @@ import { Bodoni_Moda, EB_Garamond, Jost, Mrs_Saint_Delafield } from "next/font/g
 import Header from "@/components/v2/Header";
 import Footer from "@/components/v2/Footer";
 
-// Website v2 (new design), built alongside the live v1 site. Kept out of search
-// until it replaces v1, so the two never compete as duplicate content.
+// Public website (v2 design), now the live site and open to search engines.
 
 const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "500"], variable: "--v2-bodoni" });
 const garamond = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--v2-garamond" });
@@ -14,7 +13,8 @@ const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable
 export const metadata: Metadata = {
   title: { default: "Skins by Srishti — At-Home Clinical Aesthetics in Delhi NCR", template: "%s | Skins by Srishti" },
   description: "Non-invasive regenerative aesthetics for skin, hair and body — delivered at home across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad.",
-  robots: { index: false, follow: false },
+  // "./" resolves to each page's own path on metadataBase, without query strings
+  alternates: { canonical: "./" },
   icons: { icon: "/favicon.svg" },
 };
 

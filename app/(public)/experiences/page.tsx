@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CtaBanner from "@/components/v2/CtaBanner";
 import { Body, Display, Eyebrow, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design experiences.html. Testimonial carousel, quotes and video stories are
 // hidden until real, consented testimonials exist (they were design placeholders).
@@ -19,6 +20,7 @@ const STEPS = [
 export default function ExperiencesPage() {
   return (
     <main>
+      <PageSchema path="/experiences" />
       <section className="flex flex-col gap-14 px-[5vw] pb-24 pt-8 md:flex-row md:items-center">
         <div className="flex flex-col gap-7 md:flex-1">
           <Eyebrow>Client experiences</Eyebrow>

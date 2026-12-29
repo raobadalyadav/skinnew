@@ -80,10 +80,6 @@ export function BestSeller({ className }: { className?: string }) {
   return <span className={cn("rounded-full bg-[#C62828] px-3.5 py-2 font-jost text-[9.5px] font-medium uppercase leading-none tracking-[0.2em] whitespace-nowrap text-white", className)}>Best seller</span>;
 }
 
-export function Section({ className, ...p }: React.ComponentProps<"section">) {
-  return <section className={cn("px-[5vw]", className)} {...p} />;
-}
-
 // Section intro: eyebrow + heading (+ optional copy), the design's most repeated block
 export function Intro({ eyebrow, title, children, className, dark }: { eyebrow: string; title: React.ReactNode; children?: React.ReactNode; className?: string; dark?: boolean }) {
   return (

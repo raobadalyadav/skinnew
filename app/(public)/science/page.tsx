@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CtaBanner from "@/components/v2/CtaBanner";
 import Faq from "@/components/v2/Faq";
 import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink, STEP_NUMBER } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design science.html (technology cards filled from the client's SEO brief)
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ const FAQS = [
 export default function SciencePage() {
   return (
     <main>
+      <PageSchema path="/science" />
       <section className="flex flex-col bg-ink md:flex-row">
         <div className="flex flex-col justify-center gap-7 px-[5vw] py-16 md:flex-1 md:py-24">
           <Eyebrow className="text-sand">Our science</Eyebrow>

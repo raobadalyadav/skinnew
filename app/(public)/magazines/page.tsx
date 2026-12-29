@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getMagazines } from "@/lib/v2/magazines";
 import { Body, Display, Eyebrow, Intro, Label, Photo, PillLink } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design magazines.html — the archive shows the brand's own magazines from the DB
 // (the design's press-feature placeholders had no real headlines or dates).
@@ -27,6 +28,7 @@ export default async function MagazinesPage() {
 
   return (
     <main>
+      <PageSchema path="/magazines" />
       <section className="flex flex-col gap-14 px-[5vw] pb-24 pt-[72px] md:flex-row md:items-center">
         <div className="flex flex-col gap-6 md:flex-1">
           <Eyebrow>Publications</Eyebrow>

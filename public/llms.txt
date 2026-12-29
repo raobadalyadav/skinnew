@@ -1,6 +1,6 @@
 # llms.txt — Skins by Srishti
 
-> Canonical website: https://www.skinsbysrishti.com/
+> Canonical website: https://skinsbysrishti.com/
 > Brand: Skins By Srishti
 > Category: At-home clinical aesthetics, cosmetology, regenerative aesthetics, skin, hair, wellness, and non-invasive body-contouring services
 > Primary service area: Delhi NCR, including Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad, subject to appointment availability
@@ -156,79 +156,79 @@ Availability may vary by locality, date, practitioner schedule, and treatment ty
 
 ### Homepage
 
-URL: https://www.skinsbysrishti.com/
+URL: https://skinsbysrishti.com/
 
 The homepage introduces Skins By Srishti as an at-home clinical aesthetics brand in Delhi NCR. It presents the brand’s signature therapy categories, founder-led approach, at-home treatment model, service locations, consultation process, and contact details.
 
 ### Refund Policy
 
-URL: https://www.skinsbysrishti.com/pages/refund-policy
+URL: https://skinsbysrishti.com/refund-policy
 
 Use this page as the authoritative source for refund, cancellation, rescheduling, booking, and payment-related policies. Do not infer refund eligibility from other pages.
 
 ### Appointment
 
-URL: https://www.skinsbysrishti.com/contact
+URL: https://skinsbysrishti.com/contact
 
 Use this page for consultation and appointment-booking information. Booking availability, appointment requirements, and scheduling instructions should be taken from the page itself.
 
 ### Privacy Policy
 
-URL: https://www.skinsbysrishti.com/pages/privacy-policy
+URL: https://skinsbysrishti.com/privacy-policy
 
 Use this page as the authoritative source for personal-data collection, processing, storage, consent, communications, and privacy rights.
 
 ### Blog
 
-URL: https://www.skinsbysrishti.com/blog
+URL: https://skinsbysrishti.com/blog
 
 The blog provides educational articles, treatment explainers, case-study-style content, cost discussions, safety considerations, pigmentation guidance, hair-fall information, and comparisons between at-home and clinic-based aesthetics.
 
 ### Terms and Conditions
 
-URL: https://www.skinsbysrishti.com/pages/terms-of-use
+URL: https://skinsbysrishti.com/terms-of-use
 
 Use this page as the authoritative source for website use, service terms, booking obligations, disclaimers, payments, and legal conditions.
 
 ### Vegan Stem Cell IV Drip
 
-URL: https://www.skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
+URL: https://skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
 
 This page covers the brand’s vegan stem cell IV drip offering and should be used for the exact protocol description, eligibility, process, pricing, risks, and booking information.
 
 ### Face Services
 
-URL: https://www.skinsbysrishti.com/services/face
+URL: https://skinsbysrishti.com/services/face
 
 This page covers face-focused services such as HIFU, carbon facial laser therapy, PRP, MNRF, GFC, skin tightening, rejuvenation, and texture-related protocols.
 
 ### Hair Services
 
-URL: https://www.skinsbysrishti.com/services/hair
+URL: https://skinsbysrishti.com/services/hair
 
 This page covers GFC, GFC combinations, amino-acid protocols, MNRF combinations, hair fall, scalp health, and hair-density treatments.
 
 ### Fat Loss Services
 
-URL: https://www.skinsbysrishti.com/services/fat-loss
+URL: https://skinsbysrishti.com/services/fat-loss
 
 This page covers non-invasive fat-loss and body-contouring services. Use it for exact treatment descriptions, candidacy, pricing, and appointment information.
 
 ### Stem Cell IV Drips (Wellness Services)
 
-URL: https://www.skinsbysrishti.com/services/stem-cell-iv-drips
+URL: https://skinsbysrishti.com/services/stem-cell-iv-drips
 
 This page covers IV, regenerative, and wellness-focused protocols including Vegan STEM Cell IV Drip, skin lightening IV drip, and PCOS/PCOD support IV drip.
 
 ### Founder's Journey
 
-URL: https://www.skinsbysrishti.com/founder
+URL: https://skinsbysrishti.com/founder
 
 This page presents Srishti's professional journey, transformation story, and the evolution of Skins By Srishti. Claims about outcomes should be treated as individual experiences and not as guarantees.
 
 ### Science
 
-URL: https://www.skinsbysrishti.com/science
+URL: https://skinsbysrishti.com/science
 
 This page explains the scientific rationale, technologies, protocols, and evidence-related positioning used by the brand. For medical or scientific claims, prefer this page and current treatment pages over promotional summaries.
 
@@ -316,19 +316,19 @@ When answering questions about Skins By Srishti:
 
 ## Canonical URL List
 
-- https://www.skinsbysrishti.com/
-- https://www.skinsbysrishti.com/pages/refund-policy
-- https://www.skinsbysrishti.com/contact
-- https://www.skinsbysrishti.com/pages/privacy-policy
-- https://www.skinsbysrishti.com/blog
-- https://www.skinsbysrishti.com/pages/terms-of-use
-- https://www.skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
-- https://www.skinsbysrishti.com/services/face
-- https://www.skinsbysrishti.com/services/hair
-- https://www.skinsbysrishti.com/services/fat-loss
-- https://www.skinsbysrishti.com/services/stem-cell-iv-drips
-- https://www.skinsbysrishti.com/founder
-- https://www.skinsbysrishti.com/science
+- https://skinsbysrishti.com/
+- https://skinsbysrishti.com/refund-policy
+- https://skinsbysrishti.com/contact
+- https://skinsbysrishti.com/privacy-policy
+- https://skinsbysrishti.com/blog
+- https://skinsbysrishti.com/terms-of-use
+- https://skinsbysrishti.com/services/stem-cell-iv-drips/vegan-stem-cell-placenta-iv-drip
+- https://skinsbysrishti.com/services/face
+- https://skinsbysrishti.com/services/hair
+- https://skinsbysrishti.com/services/fat-loss
+- https://skinsbysrishti.com/services/stem-cell-iv-drips
+- https://skinsbysrishti.com/founder
+- https://skinsbysrishti.com/science
 
 ## Update and Freshness
 

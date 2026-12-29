@@ -4,6 +4,7 @@ import { CONCERNS } from "@/lib/concerns";
 import { V2_CONCERNS } from "@/lib/v2/concern-meta";
 import BookingForm, { type ConcernOption } from "@/components/v2/BookingForm";
 import { Body, CircleLink, Display, Eyebrow, Label, Photo, PillLink } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design book-consultation.html
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
 
   return (
     <main id="top">
+      <PageSchema path="/book-consultation" />
       <Photo src="/images/home-02.jpg" alt="Woman with face lifted in dappled light" priority imgClassName="object-[70%_25%]" className="min-h-[520px] bg-[#C9A47F]">
         <div className="relative flex max-w-[620px] flex-col gap-6 bg-linear-to-r from-[#E2CDB4]/95 via-[#E2CDB4]/75 to-transparent px-[5vw] py-16 md:py-24">
           <Eyebrow>Your journey begins here</Eyebrow>

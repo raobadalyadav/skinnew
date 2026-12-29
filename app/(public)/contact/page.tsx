@@ -4,6 +4,7 @@ import { FaInstagram } from "react-icons/fa";
 import ContactForm from "@/components/v2/ContactForm";
 import Faq from "@/components/v2/Faq";
 import { Body, Display, Eyebrow, Intro, Label, Photo } from "@/components/v2/ui";
+import { PageSchema } from "@/lib/schema";
 
 // Ported from design contact.html (studio address/hours, map and unknown policies omitted until provided)
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ const FAQS = [
 export default function ContactPage() {
   return (
     <main>
+      <PageSchema path="/contact" />
       <section className="flex flex-col md:min-h-[560px] md:flex-row md:gap-10 md:pl-[5vw]">
         <div className="flex flex-col justify-center gap-6 px-[5vw] py-10 md:flex-1 md:px-0">
           <Eyebrow>Get in touch</Eyebrow>

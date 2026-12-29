@@ -7,6 +7,8 @@ import { sanitizeRichText } from "@/lib/security";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import CopyLinkButton from "@/components/v2/CopyLinkButton";
 import { Display, Eyebrow, Label, Photo, PillLink } from "@/components/v2/ui";
+import { BlogPostSchema } from "@/lib/schema";
+import { absoluteUrl } from "@/lib/site";
 
 // Ported from design blog-acne-treatment-at-home-delhi.html, driven by published DB posts.
 
@@ -56,11 +58,12 @@ export default async function BlogPostPage({ params }: Params) {
   const prev = posts[i + 1];
   const next = i > 0 ? posts[i - 1] : undefined;
   const related = [...posts.filter((p) => p.slug !== slug && p.topic === post.topic), ...posts.filter((p) => p.slug !== slug && p.topic !== post.topic)].slice(0, 3);
-  const shareUrl = `https://www.skinsbysrishti.com/blog/${post.slug}`;
+  const shareUrl = absoluteUrl(`/blog/${post.slug}`);
   const tocLinks = toc.map((t) => <a key={t.id} href={`#${t.id}`} className={tocLink}>{t.text}</a>);
 
   return (
     <main>
+      <BlogPostSchema slug={post.slug} title={post.title} published={post.publishedAt ?? post.createdAt} />
       <section className="flex flex-col items-center gap-6 px-[5vw] py-12 text-center">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap justify-center gap-2.5">
